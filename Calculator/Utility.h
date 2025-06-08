@@ -1,0 +1,45 @@
+#pragma once
+#include <crtdbg.h>
+
+enum : uint16_t
+{
+    KEYPAD_0_ID = 10000,
+    KEYPAD_1_ID = 10001,
+    KEYPAD_2_ID = 10002,
+    KEYPAD_3_ID = 10003,
+    KEYPAD_4_ID = 10004,
+    KEYPAD_5_ID = 10005,
+    KEYPAD_6_ID = 10006,
+    KEYPAD_7_ID = 10007,
+    KEYPAD_8_ID = 10008,
+    KEYPAD_9_ID = 10009,
+    KEYPAD_ADD_ID = 10010,
+    KEYPAD_SUBTRACT_ID = 10011,
+    KEYPAD_MULTIPLY_ID = 10012,
+    KEYPAD_DIVIDE_ID = 10013,
+    KEYPAD_MODULO_ID = 10014,
+    KEYPAD_SIN_ID = 10015,
+    KEYPAD_COS_ID = 10016,
+    KEYPAD_TAN_ID = 10017,
+    KEYPAD_EQUAL_ID = 10018,
+    KEYPAD_CLEAR_ID = 10019,
+    KEYPAD_BACKSPACE_ID = 10020,
+};
+
+/**
+ * @brief Memory leak detector code from previous FS classes.
+ */
+inline void MemoryLeakDetector()
+{
+    #if defined _MSC_VER && defined _DEBUG
+
+        // Change this number to the line number the Output window shows you
+        // to follow a memory leak. Put -1 to disable.
+        #define MEMORY_LEAK_LINE (-1)
+
+        _CrtSetDbgFlag(_CRTDBG_ALLOC_MEM_DF | _CRTDBG_LEAK_CHECK_DF);
+        _CrtSetReportMode(_CRT_WARN, _CRTDBG_MODE_DEBUG);
+        _CrtSetBreakAlloc(MEMORY_LEAK_LINE);
+
+    #endif
+}
