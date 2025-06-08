@@ -1,0 +1,86 @@
+name: SWE Calculator Build
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Checkout WxWidgets
+        uses: actions/checkout@v4
+        with:
+          repository: WxWidgets/WxWidgets
+          ref: v3.2.7
+          path: wxWidgets
+          submodules: 'true'
+
+      - name: Add msbuild to PATH
+        uses: microsoft/setup-msbuild@v2
+
+      - name: Setup Developer Command Prompt
+        uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x64
+
+      - name: Cache WxWidgets
+        id: cache-wx
+        uses: actions/cache@v4
+        with:
+          path: |
+            wxWidgets/lib
+            wxWidgets/include
+          key: wx-3.2.7-${{ runner.os }}-x64
+
+      - name: Build WX 64-bit
+        if: steps.cache-wx.outputs.cache-hit != 'true'
+        shell: pwsh
+        run: |
+          & "C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Auxiliary\Build\vcvarsall.bat" x64
+          msbuild "wxWidgets\build\msw\wx_vc17.sln" /p:Configuration="DLL RELEASE" /p:Platform=x64
+
+      - name: Copy wxWidgets setup.h
+        shell: pwsh
+        run: |
+          Copy-Item "$env:GITHUB_WORKSPACE\wxWidgets\include\msvc\wx\setup.h" "$env:GITHUB_WORKSPACE\wxWidgets\include\wx\setup.h" -Force
+
+      - name: Build Calculator 64-bit
+        shell: pwsh
+        run: |
+          & "C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Auxiliary\Build\vcvarsall.bat" x64
+
+          $env:INCLUDE = "$env:GITHUB_WORKSPACE\wxWidgets\include;$env:GITHUB_WORKSPACE\wxWidgets\lib\vc_x64_lib\mswu;$env:INCLUDE"
+          $env:LIB = "$env:GITHUB_WORKSPACE\wxWidgets\lib\vc_x64_lib;$env:LIB"
+
+          Write-Host "INCLUDE is: $env:INCLUDE"
+          Write-Host "LIB is: $env:LIB"
+          msbuild Calculator\Calculator.vcxproj /t:Rebuild /p:Configuration=Release /p:Platform=x64
+
+      - name: Copy wxWidgets DLLs
+        shell: pwsh
+        run: |
+          Write-Host "Copying wxWidgets DLLs..."
+          Copy-Item "$env:GITHUB_WORKSPACE\wxWidgets\lib\vc_x64_dll\*.dll" "$env:GITHUB_WORKSPACE\Calculator\x64\Release\" -Force
+
+      - name: List build artifacts
+        shell: pwsh
+        run: |
+          Write-Host "Listing artifacts in Calculator\x64\Release folder:"
+          Get-ChildItem -Path "Calculator\x64\Release" -Recurse
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: MDOMMER_Calculator-win-x64
+          path: Calculator\x64\Release
+          retention-days: ${{ github.event_name == 'push' && 7 || 1 }}

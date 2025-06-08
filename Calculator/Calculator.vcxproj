@@ -18,6 +18,15 @@
       <Platform>x64</Platform>
     </ProjectConfiguration>
   </ItemGroup>
+  <PropertyGroup Label="WxWidgets" Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <WxInclude Condition="'$(GITHUB_ACTIONS)' == 'true'">
+      $(ProjectDir)..\wxWidgets\include;$(ProjectDir)..\wxWidgets\lib\vc_x64_dll\mswu;
+    </WxInclude>
+    <WxLibPath Condition="'$(GITHUB_ACTIONS)' == 'true'">
+      $(ProjectDir)..\wxWidgets\lib\vc_x64_dll;
+    </WxLibPath>
+    <WxUsingDLL Condition="'$(GITHUB_ACTIONS)' == 'true'">WXUSINGDLL</WxUsingDLL>
+  </PropertyGroup>
   <PropertyGroup Label="Globals">
     <VCProjectVersion>16.0</VCProjectVersion>
     <Keyword>Win32Proj</Keyword>
@@ -131,15 +140,21 @@
       <FunctionLevelLinking>true</FunctionLevelLinking>
       <IntrinsicFunctions>true</IntrinsicFunctions>
       <SDLCheck>true</SDLCheck>
-      <PreprocessorDefinitions>NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <PreprocessorDefinitions>NDEBUG;_CONSOLE;$(WxUsingDLL);%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp20</LanguageStandard>
+      <AdditionalIncludeDirectories>
+        $(WxInclude)%(AdditionalIncludeDirectories)
+      </AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Windows</SubSystem>
       <EnableCOMDATFolding>true</EnableCOMDATFolding>
       <OptimizeReferences>true</OptimizeReferences>
       <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalLibraryDirectories>
+        $(WxLibPath)%(AdditionalLibraryDirectories)
+      </AdditionalLibraryDirectories>
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
