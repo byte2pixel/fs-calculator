@@ -16,6 +16,7 @@ MainWindow::~MainWindow() = default;
  */
 void MainWindow::Initialize()
 {
+	this->SetIcon(wxICON(IDI_ICON1)); // Set the icon for the main window
     this->Layout(); // <-- virtual function, can be bad to call in the constructor
 }
 
