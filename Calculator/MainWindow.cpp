@@ -1,11 +1,45 @@
 #include "MainWindow.h"
+#include "CalcButtonBase.h"
+#include "CalculatorDisplay.h"
 #include "utility.h"
 
 wxBEGIN_EVENT_TABLE(MainWindow, wxFrame)
   // TODO: register events here...
 wxEND_EVENT_TABLE()
 
-MainWindow::MainWindow() : wxFrame(nullptr, wxID_ANY, "Mel's Calculator", wxPoint(0, 0), wxSize(500, 800))
+static const ButtonLayout Col1Buttons[] = {
+    { "SIN", KEYPAD_SIN_ID, CALCULATOR_BUTTON_TYPE::UNARY_OPERATOR },
+    { "%", KEYPAD_MODULO_ID, CALCULATOR_BUTTON_TYPE::BINARY_OPERATOR },
+    { "7", KEYPAD_7_ID, CALCULATOR_BUTTON_TYPE::NUMBER },
+    { "4", KEYPAD_4_ID, CALCULATOR_BUTTON_TYPE::NUMBER },
+    { "1", KEYPAD_1_ID, CALCULATOR_BUTTON_TYPE::NUMBER },
+    { "+/-", KEYPAD_NEGATIVE_ID, CALCULATOR_BUTTON_TYPE::NEGATIVE },
+};
+static const ButtonLayout Col2Buttons[] = {
+    { "COS", KEYPAD_COS_ID, CALCULATOR_BUTTON_TYPE::UNARY_OPERATOR },
+    { "/", KEYPAD_DIVIDE_ID, CALCULATOR_BUTTON_TYPE::BINARY_OPERATOR },
+    { "8", KEYPAD_8_ID, CALCULATOR_BUTTON_TYPE::NUMBER },
+    { "5", KEYPAD_5_ID, CALCULATOR_BUTTON_TYPE::NUMBER },
+    { "2", KEYPAD_2_ID, CALCULATOR_BUTTON_TYPE::NUMBER },
+    { "0", KEYPAD_0_ID, CALCULATOR_BUTTON_TYPE::NUMBER },
+};
+static const ButtonLayout Col3Buttons[] = {
+    { "TAN", KEYPAD_TAN_ID, CALCULATOR_BUTTON_TYPE::UNARY_OPERATOR },
+    { "*", KEYPAD_MULTIPLY_ID, CALCULATOR_BUTTON_TYPE::BINARY_OPERATOR },
+    { "9", KEYPAD_9_ID, CALCULATOR_BUTTON_TYPE::NUMBER },
+    { "6", KEYPAD_6_ID, CALCULATOR_BUTTON_TYPE::NUMBER },
+    { "3", KEYPAD_3_ID, CALCULATOR_BUTTON_TYPE::NUMBER },
+    { ".", KEYPAD_DECIMAL_ID, CALCULATOR_BUTTON_TYPE::DECIMAL },
+};
+static const ButtonLayout Col4Buttons[] = {
+    { "C", KEYPAD_CLEAR_ID, CALCULATOR_BUTTON_TYPE::CLEAR},
+    { "DEL", KEYPAD_BACKSPACE_ID, CALCULATOR_BUTTON_TYPE::BACKSPACE },
+    { "-", KEYPAD_SUBTRACT_ID, CALCULATOR_BUTTON_TYPE::BINARY_OPERATOR },
+    { "+", KEYPAD_ADD_ID, CALCULATOR_BUTTON_TYPE::BINARY_OPERATOR },
+    { "=", KEYPAD_EQUAL_ID, CALCULATOR_BUTTON_TYPE::EQUAL }
+};
+
+MainWindow::MainWindow() : wxFrame(nullptr, wxID_ANY, "Mel's Calculator")
 {
 }
 
@@ -16,62 +50,41 @@ MainWindow::~MainWindow() = default;
  */
 void MainWindow::Initialize()
 {
+    this->SetBackgroundColour(*wxBLACK);
     wxBoxSizer *topSizer = new wxBoxSizer(wxVERTICAL);
     wxBoxSizer *bottomSizer = new wxBoxSizer(wxHORIZONTAL);
-    wxTextCtrl *display = new wxTextCtrl(this, wxID_ANY, "", wxDefaultPosition, wxSize(500, 100), wxTE_RIGHT | wxTE_READONLY);
-    topSizer->Add(display, 1, wxEXPAND | wxALL, 2);
-    topSizer->Add(bottomSizer, 5, wxEXPAND | wxALL, 2);
+    CalculatorDisplay *display = new CalculatorDisplay(this, DISPLAY_ID, "12345678901234567890");
+    topSizer->Add(display, 0, wxEXPAND | wxALL, 2);
+    topSizer->Add(bottomSizer, 1, wxEXPAND | wxALL, 2);
     wxBoxSizer *column1Sizer = new wxBoxSizer(wxVERTICAL);
     wxBoxSizer *column2Sizer = new wxBoxSizer(wxVERTICAL);
     wxBoxSizer *column3Sizer = new wxBoxSizer(wxVERTICAL);
     wxBoxSizer *column4Sizer = new wxBoxSizer(wxVERTICAL);
-    const wxFont buttonFont(36, wxFONTFAMILY_MODERN, wxFONTSTYLE_NORMAL, wxFONTWEIGHT_BOLD);
-    const wxSize buttonSize(100, 100);
-    wxString col1Labels[6] = {
-        "SIN", "%", "7", "4", "1", "+/-",
-    };
-    wxString col2Labels[6] = {
-        "COS", "/", "8", "5", "2", "0",
-    };
-    wxString col3Labels[6] = {
-        "TAN", "*", "9", "6", "3", ".",
-    };
-    for (const auto& label : col1Labels) {
-        wxButton *button = new wxButton(this, wxID_ANY, label);
-        button->SetMinSize(buttonSize);
-        button->SetFont(buttonFont);
-        column1Sizer->Add(button, 1, wxEXPAND | wxALL, 4);
-    }
-    for (const auto& label : col2Labels) {
-        wxButton *button = new wxButton(this, wxID_ANY, label);
-        button->SetMinSize(buttonSize);
-        button->SetFont(buttonFont);
-        column2Sizer->Add(button, 1, wxEXPAND | wxALL, 4);
-    }
-    for (const auto& label : col3Labels) {
-        wxButton *button = new wxButton(this, wxID_ANY, label);
-        button->SetMinSize(wxSize(100, 100));
-        button->SetFont(buttonFont);
-        column3Sizer->Add(button, 1, wxEXPAND | wxALL, 4);
-    }
-    for (int row = 0; row < 5; row++)
-    {
-        const wxString col4Labels[5] = {
-            "C", "DEL", "-", "+", "=",
-        };
-        wxButton *button = new wxButton(this, wxID_ANY, col4Labels[row]);
-        button->SetMinSize(wxSize(100, 100));
-        button->SetFont(buttonFont);
-        if (row < 4)
-            column4Sizer->Add(button, 1, wxEXPAND | wxALL, 4);
-        else
-            column4Sizer->Add(button, 2, wxEXPAND | wxALL, 4);
-    }
-    bottomSizer->Add(column1Sizer, 1, wxEXPAND | wxALL, 2);
-    bottomSizer->Add(column2Sizer, 1, wxEXPAND | wxALL, 2);
-    bottomSizer->Add(column3Sizer, 1, wxEXPAND | wxALL, 2);
-    bottomSizer->Add(column4Sizer, 1, wxEXPAND | wxALL, 2);
 
+    for (const auto& buttonLayout : Col1Buttons)
+    {
+        column1Sizer->Add(new CalcButtonBase(this, buttonLayout, display), 1, wxEXPAND | wxALL, 2);
+    }
+    for (const auto& buttonLayout : Col2Buttons)
+    {
+        column2Sizer->Add(new CalcButtonBase(this, buttonLayout, display), 1, wxEXPAND | wxALL, 2);
+    }
+    for (const auto& buttonLayout : Col3Buttons)
+    {
+        column3Sizer->Add(new CalcButtonBase(this, buttonLayout, display), 1, wxEXPAND | wxALL, 2);
+    }
+    for (const auto& buttonLayout : Col4Buttons)
+    {
+        const int portion = buttonLayout.Type == CALCULATOR_BUTTON_TYPE::EQUAL ? 2 : 1;
+        column4Sizer->Add(new CalcButtonBase(this, buttonLayout, display), portion, wxEXPAND | wxALL, 2);
+    }
+
+    bottomSizer->Add(column1Sizer, 1, wxEXPAND | wxALL, 0);
+    bottomSizer->Add(column2Sizer, 1, wxEXPAND | wxALL, 0);
+    bottomSizer->Add(column3Sizer, 1, wxEXPAND | wxALL, 0);
+    bottomSizer->Add(column4Sizer, 1, wxEXPAND | wxALL, 0);
+
+    this->SetMinClientSize(wxSize(850, 800));
     topSizer->SetSizeHints(this);
     this->SetIcon(wxICON(IDI_ICON1));
     this->SetSizer(topSizer);
