@@ -29,6 +29,13 @@ private:
     CalculatorDisplay *_display = nullptr;
     CALCULATOR_BUTTON_TYPE _type = CALCULATOR_BUTTON_TYPE::OTHER;
     int _buttonId = 0;
+    wxString _label;
+    int _cachedFontSize = 24;
+    wxSize _lastSize;
+    wxString _lastLabel;
+    bool _isMouseOver = false;
+    void UpdateFontSize();
+    static int GetFontSizeForButton(const wxSize& size);
 public:
     CalcButtonBase(wxFrame *frame, const ButtonLayout& layout, CalculatorDisplay *display);
     ~CalcButtonBase() override = default;
@@ -37,4 +44,10 @@ public:
     CalcButtonBase& operator=(const CalcButtonBase&) = delete;
     CalcButtonBase(CalcButtonBase&&) = delete;
     CalcButtonBase& operator=(CalcButtonBase&&) = delete;
+    void OnMouseEnter(wxMouseEvent& event);
+    void OnMouseLeave(wxMouseEvent& event);
+    void OnCustomPaint(wxPaintEvent& event);
+    void OnResize(wxSizeEvent& event);
+
+    wxDECLARE_EVENT_TABLE();
 };
