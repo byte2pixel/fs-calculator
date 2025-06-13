@@ -26,7 +26,6 @@ struct ButtonLayout {
 class CalcButtonBase : public wxButton
 {
 private:
-    CalculatorDisplay *_display = nullptr;
     CALCULATOR_BUTTON_TYPE _type = CALCULATOR_BUTTON_TYPE::OTHER;
     int _buttonId = 0;
     wxString _label;
@@ -36,6 +35,8 @@ private:
     bool _isMouseOver = false;
     void UpdateFontSize();
     static int GetFontSizeForButton(const wxSize& size);
+protected:
+    CalculatorDisplay *_display = nullptr;
 public:
     CalcButtonBase(wxFrame *frame, const ButtonLayout& layout, CalculatorDisplay *display);
     ~CalcButtonBase() override = default;

@@ -1,6 +1,8 @@
 #include "MainWindow.h"
 #include "CalcButtonBase.h"
 #include "CalculatorDisplay.h"
+#include "ClearButton.h"
+#include "DeleteButton.h"
 #include "utility.h"
 
 wxBEGIN_EVENT_TABLE(MainWindow, wxFrame)
@@ -75,7 +77,18 @@ void MainWindow::Initialize()
     }
     for (const auto& buttonLayout : Col4Buttons)
     {
+        // TODO: need to pull all this code into a button factory that will create the buttons based on the type
         const int portion = buttonLayout.Type == CALCULATOR_BUTTON_TYPE::EQUAL ? 2 : 1;
+        if (buttonLayout.Type == CALCULATOR_BUTTON_TYPE::BACKSPACE)
+        {
+            column4Sizer->Add(new DeleteButton(this, display), portion, wxEXPAND | wxALL, 2);
+            continue;
+        }
+        if (buttonLayout.Type == CALCULATOR_BUTTON_TYPE::CLEAR)
+        {
+            column4Sizer->Add(new ClearButton(this, display), portion, wxEXPAND | wxALL, 2);
+            continue;
+        }
         column4Sizer->Add(new CalcButtonBase(this, buttonLayout, display), portion, wxEXPAND | wxALL, 2);
     }
 

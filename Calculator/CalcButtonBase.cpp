@@ -31,7 +31,7 @@ static constexpr int NumBreakpoints = sizeof(FontBreakpoints) / sizeof(FontSizeB
 
 CalcButtonBase::CalcButtonBase(wxFrame* frame, const ButtonLayout& layout,
     CalculatorDisplay* display) : wxButton(frame, layout.Id, "", wxDefaultPosition, wxDefaultSize, wxBORDER_NONE),
-    _display(display), _type(layout.Type), _buttonId(layout.Id), _label(layout.Label)
+    _type(layout.Type), _buttonId(layout.Id), _label(layout.Label), _display(display)
 {
     this->wxButton::SetBackgroundStyle(wxBG_STYLE_PAINT);
     const wxFont buttonFont(24, wxFONTFAMILY_DEFAULT, wxFONTSTYLE_SLANT, wxFONTWEIGHT_BOLD);
