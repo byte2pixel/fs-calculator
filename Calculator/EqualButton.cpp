@@ -1,6 +1,4 @@
 #include "EqualButton.h"
-
-#include "B2PMath.h"
 #include "Utility.h"
 
 wxBEGIN_EVENT_TABLE(EqualButton, CalcButtonBase)
@@ -8,9 +6,8 @@ wxBEGIN_EVENT_TABLE(EqualButton, CalcButtonBase)
 wxEND_EVENT_TABLE()
 
 EqualButton::EqualButton(wxFrame* frame, CalculatorDisplay* display, EquationProvider* equationProvider)
-    : CalcButtonBase(frame, EqualButtonData, display)
+    : CalcButtonBase(frame, EqualButtonData, display), _equationProvider(equationProvider)
 {
-    _solver = new B2PMath(equationProvider);
     this->SetToolTip("Calculate");
 }
 
@@ -18,7 +15,7 @@ void EqualButton::OnClick(wxCommandEvent& event)
 {
     if (_display)
     {
-        if (const wxString result = _solver->EvaluateExpression() ; !result.IsEmpty())
+        if (const wxString result = _equationProvider->EvaluateExpression() ; !result.IsEmpty())
         {
             _display->SetSolved(result);
         }

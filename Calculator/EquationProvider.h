@@ -1,12 +1,14 @@
 #pragma once
 #include <deque>
 #include <wx/string.h>
-
 #include "Utility.h"
 
 
 class EquationProvider
 {
+private:
+    std::deque<Token> _holdingQueue;
+    std::deque<Token> _outputQueue;
     wxString _equation = "";
     std::unordered_map<wxString, Operator> _operatorMap = {
         {"+", {1, 2}},
@@ -19,6 +21,8 @@ class EquationProvider
         {"TAN", {4, 1}},
         {"+/-", {0, 1}}, // Special case for negation
     };
+    wxString Solve();
+    [[nodiscard]] std::deque<Token> GetTokens();
 
 public:
     EquationProvider() = default;
@@ -32,5 +36,5 @@ public:
     [[nodiscard]] wxString DeleteLastCharacter();
     void ClearEquation();
     void SetEquation(const wxString& equation);
-    [[nodiscard]] std::deque<Token> GetTokens();
+    wxString EvaluateExpression();
 };

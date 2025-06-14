@@ -1,12 +1,11 @@
 #pragma once
-#include "B2PMath.h"
 #include "CalcButtonBase.h"
 
 static ButtonData EqualButtonData = { KEYPAD_EQUAL_ID, "=", "=", BUTTON_TYPE::EQUAL };
 class EqualButton final : public CalcButtonBase
 {
 private:
-    B2PMath* _solver;
+    EquationProvider* _equationProvider = nullptr;
 public:
     EqualButton(wxFrame* frame, CalculatorDisplay* display, EquationProvider* equationProvider);
     ~EqualButton() override = default;

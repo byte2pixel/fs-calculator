@@ -159,7 +159,6 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="App.cpp" />
-    <ClCompile Include="B2PMath.cpp" />
     <ClCompile Include="CalcButtonBase.cpp" />
     <ClCompile Include="CalculatorDisplay.cpp" />
     <ClCompile Include="ClearButton.cpp" />
@@ -171,7 +170,6 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="App.h" />
-    <ClInclude Include="B2PMath.h" />
     <ClInclude Include="CalcButtonBase.h" />
     <ClInclude Include="CalculatorDisplay.h" />
     <ClInclude Include="ClearButton.h" />
