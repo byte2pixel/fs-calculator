@@ -7,6 +7,10 @@ on:
     branches: [ "main" ]
   workflow_dispatch:
 
+concurrency:
+  group: ${{ github.workflow }} # typically you would use -${{ github.ref }} as well, but since I am solo developer, I don't need that
+  cancel-in-progress: true
+
 permissions:
   contents: read
 
