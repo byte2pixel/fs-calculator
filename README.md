@@ -11,6 +11,16 @@ This project is a desktop calculator app featuring a custom user interface and e
 
 ---
 
+## Getting Started
+1. Clone the repository
+2. Open `SWE_Calculator.sln` in Visual Studio
+3. Build and run the project
+
+Or:
+1. Download the latest artifacts from the Actions tab on the main branch.
+
+---
+
 ## Roadmap
 
 ### Part One: User Interface
@@ -39,21 +49,28 @@ This project is a desktop calculator app featuring a custom user interface and e
 - Exception handling for invalid input and edge cases
 - Merge event branch to main after completion
 
----
-
-## Status
+### Status
 - [x] UI Design
-- [ ] UI Implementation
-- [ ] Event Handling
-- [ ] Exception Handling
-- [ ] Final Testing
+- [x] UI Implementation
+- [x] Event Handling
+- [x] Exception Handling
+- [x] Final Testing
 
 ---
 
-## Getting Started
-1. Clone the repository
-2. Open `SWE_Calculator.sln` in Visual Studio
-3. Build and run the project
+### Part Three: Factory
+
+- [x] Button Factory
+  - Implement factory pattern for button creation
+  - Ensure consistent styling across button types
+  - Support customization options
+
+### Part Four: Processor
+
+- [ ] Processor Singleton
+  - Create singleton implementation for processor class
+  - Add thread safety mechanisms
+  - Implement resource management functionality
 
 ---
 
