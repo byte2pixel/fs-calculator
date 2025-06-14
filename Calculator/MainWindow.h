@@ -16,8 +16,4 @@ public:
     MainWindow& operator=(MainWindow&&) = delete;
 
     void Initialize();
-private:
-    // Event handlers
-    // TODO: Add event handler(s) for the buttons.
-    wxDECLARE_EVENT_TABLE();
 };

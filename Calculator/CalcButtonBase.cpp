@@ -34,6 +34,7 @@ CalcButtonBase::CalcButtonBase(wxFrame* frame, const ButtonData& button,
                                CalculatorDisplay* display) : wxButton(frame, button.Id, "", wxDefaultPosition, wxDefaultSize, wxBORDER_NONE),
                                                              _button(button), _display(display)
 {
+    SetToolTip(button.Label);
     this->wxButton::SetBackgroundStyle(wxBG_STYLE_PAINT);
     const wxFont buttonFont(24, wxFONTFAMILY_DEFAULT, wxFONTSTYLE_SLANT, wxFONTWEIGHT_BOLD);
     this->wxButton::SetMinSize(wxSize(100,100));

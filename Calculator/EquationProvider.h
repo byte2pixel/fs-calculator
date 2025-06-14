@@ -22,6 +22,7 @@ private:
         {"+/-", {0, 1}}, // Special case for negation
     };
     wxString Solve();
+    Token SolveUnary(const Token& operand, const wxString& operatorValue);
     [[nodiscard]] std::deque<Token> GetTokens();
 
 public:

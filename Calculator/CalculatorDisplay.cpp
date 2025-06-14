@@ -20,8 +20,6 @@ CalculatorDisplay::CalculatorDisplay(wxFrame* frame, const int id, EquationProvi
 
 void CalculatorDisplay::DeleteLastCharacter()
 {
-    // TODO verify this is working again and
-    // move this to the EquationProvider
     const wxString label = _equationProvider->DeleteLastCharacter();
     SetLabel(Sanitize(label));
 }

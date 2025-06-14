@@ -162,22 +162,28 @@
     <ClCompile Include="CalcButtonBase.cpp" />
     <ClCompile Include="CalculatorDisplay.cpp" />
     <ClCompile Include="ClearButton.cpp" />
+    <ClCompile Include="CosButton.cpp" />
     <ClCompile Include="DeleteButton.cpp" />
     <ClCompile Include="EqualButton.cpp" />
     <ClCompile Include="EquationProvider.cpp" />
     <ClCompile Include="MainWindow.cpp" />
     <ClCompile Include="NegateButton.cpp" />
+    <ClCompile Include="SinButton.cpp" />
+    <ClCompile Include="TanButton.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="App.h" />
     <ClInclude Include="CalcButtonBase.h" />
     <ClInclude Include="CalculatorDisplay.h" />
     <ClInclude Include="ClearButton.h" />
+    <ClInclude Include="CosButton.h" />
     <ClInclude Include="DeleteButton.h" />
     <ClInclude Include="EqualButton.h" />
     <ClInclude Include="EquationProvider.h" />
     <ClInclude Include="MainWindow.h" />
     <ClInclude Include="NegateButton.h" />
+    <ClInclude Include="SinButton.h" />
+    <ClInclude Include="TanButton.h" />
     <ClInclude Include="Utility.h" />
   </ItemGroup>
   <ItemGroup>

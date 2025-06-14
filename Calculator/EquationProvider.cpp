@@ -10,7 +10,7 @@ wxString EquationProvider::AddToEquation(const ButtonData& data)
 
     if (data.Type == BUTTON_TYPE::NEGATE)
     {
-        if (lastToken.Type == Token::TYPE::NUMBER || lastToken.Type == Token::TYPE::UNKNOWN)
+        if (lastToken.IsNumber() || lastToken.IsUnknown())
         {
             Token newToken;
             newToken.Type = Token::TYPE::NUMBER;
@@ -25,7 +25,7 @@ wxString EquationProvider::AddToEquation(const ButtonData& data)
             }
             tokens.push_back(newToken);
         }
-        else if (lastToken.Type == Token::TYPE::OPERATOR)
+        else if (lastToken.IsOperator())
         {
             // negate the previous number and add it to the equation
             Token previousNumber = tokens.back();
@@ -40,10 +40,9 @@ wxString EquationProvider::AddToEquation(const ButtonData& data)
             // TODO not sure....
         }
     }
-    else if (data.Type == BUTTON_TYPE::BINARY_OPERATOR
-        || data.Type == BUTTON_TYPE::UNARY_OPERATOR)
+    else if (data.Type == BUTTON_TYPE::BINARY_OPERATOR)
     {
-        if (lastToken.Type == Token::TYPE::OPERATOR)
+        if (lastToken.IsBinary())
         {
             // replace the last operator with the new one
             Token newToken;
@@ -60,6 +59,38 @@ wxString EquationProvider::AddToEquation(const ButtonData& data)
             newToken.Value = data.Value;
             newToken.Operator = _operatorMap[data.Value];
             tokens.push_back(newToken);
+        }
+    }
+    else if (data.Type == BUTTON_TYPE::UNARY_OPERATOR)
+    {
+        if (lastToken.IsNumber())
+        {
+            // solve the last number with the unary operator
+            // put this toke and the number into the queue and solve
+            Token solvedUnary = SolveUnary(lastToken, data.Value);
+            tokens.push_back(solvedUnary);
+        }
+        else
+        {
+            // skip the operator and apply to the token before it
+            if (tokens.empty())
+            {
+                return _equation; // nothing to apply to
+            }
+            Token previousToken = tokens.back();
+            tokens.pop_back();
+            Token solvedUnary = SolveUnary(previousToken, data.Value);
+            tokens.push_back(previousToken);
+            tokens.push_back(lastToken);
+            tokens.push_back(solvedUnary);
+        }
+    }
+    else if (data.Type == BUTTON_TYPE::EQUAL)
+    {
+        // If the last token is an operator, remove it
+        if (lastToken.IsOperator())
+        {
+            tokens.pop_back();
         }
     }
     else if (data.Type == BUTTON_TYPE::NUMBER || data.Type == BUTTON_TYPE::DECIMAL)
@@ -120,7 +151,11 @@ wxString EquationProvider::DeleteLastCharacter()
     if (!_equation.IsEmpty())
     {
         _equation.RemoveLast();
-        if (_equation.Last() == ' ')
+        if (_equation.IsEmpty())
+        {
+            _equation.Append("0");
+        }
+        else if (_equation.Last() == ' ')
         {
             _equation.RemoveLast(); // Remove the space before the operator
         }
@@ -211,12 +246,12 @@ wxString EquationProvider::Solve()
 {
     std::deque<double> solutionStack;
 
-    for (const auto& [Value, Type, Operator] : _outputQueue)
+    for (const auto& output : _outputQueue)
     {
-        if (Type == Token::TYPE::NUMBER)
+        if (output.IsNumber())
         {
             double value;
-            if (Value.ToDouble(&value))
+            if (output.Value.ToDouble(&value))
             {
                 solutionStack.push_front(value);
             }
@@ -225,27 +260,28 @@ wxString EquationProvider::Solve()
                 return "Error";
             }
         }
-        else if (Type == Token::TYPE::OPERATOR)
+        else if (output.IsOperator())
         {
-            if (solutionStack.size() < Operator.AppliesTo)
+            if (solutionStack.size() < output.Operator.AppliesTo)
             {
                 return "Error";
             }
 
-            if (Operator.AppliesTo == 2)
+            if (output.IsBinary())
             {
+
                 const double second = solutionStack.front(); solutionStack.pop_front();
                 const double first = solutionStack.front(); solutionStack.pop_front();
                 double result = 0;
 
-                if (Value == "+") result = first + second;
-                else if (Value == "-") result = first - second;
-                else if (Value == "*") result = first * second;
-                else if (Value == "/") {
+                if (output.Value == "+") result = first + second;
+                else if (output.Value == "-") result = first - second;
+                else if (output.Value == "*") result = first * second;
+                else if (output.Value == "/") {
                     if (second == 0) return "Error";  // NOLINT(clang-diagnostic-float-equal)
                     result = first / second;
                 }
-                else if (Value == "%") {
+                else if (output.Value == "%") {
                     if (second == 0) return "Error"; // NOLINT(clang-diagnostic-float-equal)
                     result = fmod(first, second);
                 }
@@ -253,16 +289,15 @@ wxString EquationProvider::Solve()
 
                 solutionStack.push_front(result);
             }
-
-            else if (Operator.AppliesTo == 1)
+            else if (output.IsUnary())
             {
                 const double number = solutionStack.front(); solutionStack.pop_front();
                 double result = 0;
 
-                if (Value == "SIN") result = sin(number);
-                else if (Value == "COS") result = cos(number);
-                else if (Value == "TAN") result = tan(number);
-                else if (Value == "+/-") result = -number;
+                if (output.Value == "SIN") result = sin(number);
+                else if (output.Value == "COS") result = cos(number);
+                else if (output.Value == "TAN") result = tan(number);
+                else if (output.Value == "+/-") result = -number;
                 else return "Error";
 
                 solutionStack.push_front(result);
@@ -291,4 +326,26 @@ wxString EquationProvider::Solve()
     _holdingQueue.clear();
 
     return result;
+}
+
+Token EquationProvider::SolveUnary(const Token& operand, const wxString& operatorValue)
+{
+    Token operatorToken;
+    operatorToken.Type = Token::TYPE::OPERATOR;
+    operatorToken.Value = operatorValue;
+    operatorToken.Operator = _operatorMap[operatorValue];
+
+    _outputQueue.clear();
+    _holdingQueue.clear();
+
+    _outputQueue.push_back(operand);
+    _outputQueue.push_back(operatorToken);
+
+    wxString result = Solve();
+
+    Token resultToken;
+    resultToken.Type = Token::TYPE::NUMBER;
+    resultToken.Value = result;
+
+    return resultToken;
 }

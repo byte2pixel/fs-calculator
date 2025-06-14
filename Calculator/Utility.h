@@ -66,6 +66,27 @@ struct Token
     };
     TYPE Type = TYPE::UNKNOWN;
     Operator Operator;
+
+    [[nodiscard]] bool IsOperator() const
+    {
+        return Type == TYPE::OPERATOR;
+    }
+    [[nodiscard]] bool IsBinary() const
+    {
+        return Type == TYPE::OPERATOR && Operator.AppliesTo == 2;
+    }
+    [[nodiscard]] bool IsUnary() const
+    {
+        return Type == TYPE::OPERATOR && Operator.AppliesTo == 1;
+    }
+    [[nodiscard]] bool IsUnknown() const
+    {
+        return Type == TYPE::UNKNOWN;
+    }
+    [[nodiscard]] bool IsNumber() const
+    {
+        return Type == TYPE::NUMBER;
+    }
 };
 
 /**
