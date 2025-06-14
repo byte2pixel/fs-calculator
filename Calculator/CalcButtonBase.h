@@ -4,31 +4,10 @@
 
 #include "CalculatorDisplay.h"
 
-enum class CALCULATOR_BUTTON_TYPE : uint8_t
-{
-    NUMBER,
-    UNARY_OPERATOR,
-    BINARY_OPERATOR,
-    DECIMAL,
-    NEGATIVE,
-    CLEAR,
-    BACKSPACE,
-    EQUAL,
-    OTHER
-};
-
-struct ButtonLayout {
-    wxString Label;
-    int Id;
-    CALCULATOR_BUTTON_TYPE Type;
-};
-
 class CalcButtonBase : public wxButton
 {
 private:
-    CALCULATOR_BUTTON_TYPE _type = CALCULATOR_BUTTON_TYPE::OTHER;
-    int _buttonId = 0;
-    wxString _label;
+    ButtonData _button;
     int _cachedFontSize = 24;
     wxSize _lastSize;
     wxString _lastLabel;
@@ -39,7 +18,7 @@ protected:
     CalculatorDisplay *_display = nullptr;
     virtual void OnClick(wxCommandEvent& event);
 public:
-    CalcButtonBase(wxFrame *frame, const ButtonLayout& layout, CalculatorDisplay *display);
+    CalcButtonBase(wxFrame *frame, const ButtonData& button, CalculatorDisplay *display);
     ~CalcButtonBase() override = default;
 
     CalcButtonBase(const CalcButtonBase&) = delete;

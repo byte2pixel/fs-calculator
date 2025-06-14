@@ -8,7 +8,7 @@ wxBEGIN_EVENT_TABLE(EqualButton, CalcButtonBase)
 wxEND_EVENT_TABLE()
 
 EqualButton::EqualButton(wxFrame* frame, CalculatorDisplay* display)
-    : CalcButtonBase(frame, { "=", KEYPAD_EQUAL_ID, CALCULATOR_BUTTON_TYPE::EQUAL }, display)
+    : CalcButtonBase(frame, EqualButtonData, display)
 {
     this->SetToolTip("Calculate");
 }
@@ -21,6 +21,7 @@ void EqualButton::OnClick(wxCommandEvent& event)
         {
             const wxString evaluated = _solver.EvaluateExpression(result);
             _display->SetLabel(evaluated);
+            _display->SetSolved();
         }
     }
 }

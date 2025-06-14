@@ -1,8 +1,10 @@
 #pragma once
 #include "CalcButtonBase.h"
 
+static ButtonData ClearButtonData = { KEYPAD_CLEAR_ID, "C", "C", BUTTON_TYPE::OTHER };
 class ClearButton final : public CalcButtonBase
 {
+private:
 public:
     ClearButton(wxFrame* frame, CalculatorDisplay* display);
     ~ClearButton() override = default;

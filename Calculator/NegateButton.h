@@ -3,6 +3,8 @@
 
 class NegateButton final : public CalcButtonBase
 {
+private:
+    ButtonData _button = { KEYPAD_NEGATIVE_ID, "+/-", "-", BUTTON_TYPE::NEGATIVE };
 public:
     NegateButton(wxFrame* frame, CalculatorDisplay* display);
     ~NegateButton() override = default;

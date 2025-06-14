@@ -7,7 +7,7 @@ wxBEGIN_EVENT_TABLE(DeleteButton, CalcButtonBase)
 wxEND_EVENT_TABLE()
 
 DeleteButton::DeleteButton(wxFrame* frame, CalculatorDisplay* display)
-    : CalcButtonBase(frame, { "Del", KEYPAD_BACKSPACE_ID, CALCULATOR_BUTTON_TYPE::BACKSPACE }, display)
+    : CalcButtonBase(frame, DeleteButtonData, display)
 {
     this->SetToolTip("Delete");
 }

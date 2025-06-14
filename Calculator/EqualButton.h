@@ -2,6 +2,7 @@
 #include "B2PMath.h"
 #include "CalcButtonBase.h"
 
+static ButtonData EqualButtonData = { KEYPAD_EQUAL_ID, "=", "=", BUTTON_TYPE::EQUAL };
 class EqualButton final : public CalcButtonBase
 {
 private:

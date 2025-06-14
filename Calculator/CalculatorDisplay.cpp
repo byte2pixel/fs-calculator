@@ -1,5 +1,7 @@
 #include "CalculatorDisplay.h"
 
+#include "Utility.h"
+
 CalculatorDisplay::CalculatorDisplay(wxFrame* frame, const int id, const wxString& initialText) :
     wxTextCtrl(frame, id, initialText, wxDefaultPosition, wxDefaultSize, wxTE_RIGHT | wxTE_NO_VSCROLL | wxTE_READONLY),
     _displayText(initialText)
@@ -29,13 +31,21 @@ void CalculatorDisplay::ClearDisplay()
     this->SetLabel(_displayText);
 }
 
-void CalculatorDisplay::AppendToDisplay(const wxString& text)
+void CalculatorDisplay::AppendToDisplay(const ButtonData& button)
 {
     // TODO handle clearing if last button was equal
+    if (_hasSolved)
+    {
+        ClearDisplay();
+        _hasSolved = false; // Reset the solved state
+    }
+    const wxString& text = button.Label;
     _displayText.append(text);
     this->SetLabel(_displayText);
 
-    const bool isNumberOrDecimal = text[0] >= '0' && text[0] <= '9' || text[0] == '.';
+    const bool isNumberOrDecimal = button.Type == BUTTON_TYPE::NUMBER ||
+                                         button.Type == BUTTON_TYPE::DECIMAL ||
+                                         button.Type == BUTTON_TYPE::NEGATIVE;
 
     if (!_equationText.IsEmpty() && !isNumberOrDecimal &&
         (_equationText.Last() != ' '))
@@ -55,4 +65,9 @@ void CalculatorDisplay::AppendToDisplay(const wxString& text)
 const wxString& CalculatorDisplay::GetEquationText() const
 {
     return _equationText;
+}
+
+void CalculatorDisplay::SetSolved()
+{
+    _hasSolved = true;
 }

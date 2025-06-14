@@ -30,6 +30,25 @@ enum : uint16_t
     DISPLAY_ID = 20000,
 };
 
+enum class BUTTON_TYPE : uint8_t
+{
+    NUMBER,
+    DECIMAL,
+    NEGATIVE,
+    OTHER,
+    UNARY_OPERATOR,
+    BINARY_OPERATOR,
+    EQUAL,
+};
+
+struct ButtonData
+{
+    int Id;
+    wxString Value;
+    wxString Label;
+    BUTTON_TYPE Type = BUTTON_TYPE::NUMBER;
+};
+
 /**
  * @brief Memory leak detector code from previous FS classes.
  */

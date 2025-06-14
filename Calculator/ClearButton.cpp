@@ -7,7 +7,7 @@ wxBEGIN_EVENT_TABLE(ClearButton, CalcButtonBase)
 wxEND_EVENT_TABLE()
 
 ClearButton::ClearButton(wxFrame* frame, CalculatorDisplay* display)
-    : CalcButtonBase(frame, { "C", KEYPAD_CLEAR_ID, CALCULATOR_BUTTON_TYPE::CLEAR }, display)
+    : CalcButtonBase(frame, ClearButtonData, display)
 {
     this->SetToolTip("Clear");
 }

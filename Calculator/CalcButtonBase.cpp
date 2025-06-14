@@ -30,36 +30,32 @@ static constexpr int NumBreakpoints = sizeof(FontBreakpoints) / sizeof(FontSizeB
 
 #pragma endregion
 
-CalcButtonBase::CalcButtonBase(wxFrame* frame, const ButtonLayout& layout,
-                               CalculatorDisplay* display) : wxButton(frame, layout.Id, "", wxDefaultPosition, wxDefaultSize, wxBORDER_NONE),
-                                                             _type(layout.Type), _buttonId(layout.Id), _label(layout.Label), _display(display)
+CalcButtonBase::CalcButtonBase(wxFrame* frame, const ButtonData& button,
+                               CalculatorDisplay* display) : wxButton(frame, button.Id, "", wxDefaultPosition, wxDefaultSize, wxBORDER_NONE),
+                                                             _button(button), _display(display)
 {
     this->wxButton::SetBackgroundStyle(wxBG_STYLE_PAINT);
     const wxFont buttonFont(24, wxFONTFAMILY_DEFAULT, wxFONTSTYLE_SLANT, wxFONTWEIGHT_BOLD);
     this->wxButton::SetMinSize(wxSize(100,100));
     this->wxButton::SetFont(buttonFont);
-    switch (_type)
+    switch (_button.Type)
     {
-        case CALCULATOR_BUTTON_TYPE::NUMBER:
-        case CALCULATOR_BUTTON_TYPE::DECIMAL:
-        case CALCULATOR_BUTTON_TYPE::NEGATIVE:
+        case BUTTON_TYPE::NUMBER:
+        case BUTTON_TYPE::DECIMAL:
+        case BUTTON_TYPE::NEGATIVE:
             this->wxButton::SetBackgroundColour(wxColor(50, 50, 50));
             break;
-        case CALCULATOR_BUTTON_TYPE::BINARY_OPERATOR:
+        case BUTTON_TYPE::BINARY_OPERATOR:
             this->wxButton::SetBackgroundColour(wxColor(50, 50, 150));
             break;
-        case CALCULATOR_BUTTON_TYPE::UNARY_OPERATOR:
+        case BUTTON_TYPE::UNARY_OPERATOR:
             this->wxButton::SetBackgroundColour(wxColor(150, 100, 50));
             break;
-        case CALCULATOR_BUTTON_TYPE::CLEAR:
-        case CALCULATOR_BUTTON_TYPE::BACKSPACE:
+        case BUTTON_TYPE::OTHER:
             this->wxButton::SetBackgroundColour(wxColor(150, 50, 50));
             break;
-        case CALCULATOR_BUTTON_TYPE::EQUAL:
+        case BUTTON_TYPE::EQUAL:
             this->wxButton::SetBackgroundColour(wxColor(50, 150, 50));
-            break;
-        case CALCULATOR_BUTTON_TYPE::OTHER:
-            this->wxButton::SetBackgroundColour(*wxWHITE);
             break;
     }
     this->wxButton::SetForegroundColour(wxColor(255, 255, 255));
@@ -118,21 +114,21 @@ void CalcButtonBase::OnCustomPaint(wxPaintEvent& event)
 
     gc->SetFont(wxFont(_cachedFontSize, wxFONTFAMILY_DEFAULT, wxFONTSTYLE_NORMAL, wxFONTWEIGHT_BOLD), this->GetForegroundColour());
     double textWidth, textHeight;
-    gc->GetTextExtent(_label, &textWidth, &textHeight);
-    gc->DrawText(_label, (totalWidth - textWidth) / 2, (totalHeight - textHeight) / 2);
+    gc->GetTextExtent(_button.Label, &textWidth, &textHeight);
+    gc->DrawText(_button.Label, (totalWidth - textWidth) / 2, (totalHeight - textHeight) / 2);
     delete gc;
 }
 
 
 void CalcButtonBase::OnClick(wxCommandEvent& event)
 {
-    if (_type == CALCULATOR_BUTTON_TYPE::NUMBER ||
-       _type == CALCULATOR_BUTTON_TYPE::DECIMAL ||
-       _type == CALCULATOR_BUTTON_TYPE::NEGATIVE ||
-       _type == CALCULATOR_BUTTON_TYPE::BINARY_OPERATOR ||
-       _type == CALCULATOR_BUTTON_TYPE::UNARY_OPERATOR)
+    if (_button.Type == BUTTON_TYPE::NUMBER ||
+       _button.Type == BUTTON_TYPE::DECIMAL ||
+       _button.Type == BUTTON_TYPE::NEGATIVE ||
+       _button.Type == BUTTON_TYPE::BINARY_OPERATOR ||
+       _button.Type == BUTTON_TYPE::UNARY_OPERATOR)
     {
-        _display->AppendToDisplay(_label);
+        _display->AppendToDisplay(_button);
     }
     else
     {
@@ -151,11 +147,11 @@ void CalcButtonBase::OnClick(wxCommandEvent& event)
 void CalcButtonBase::UpdateFontSize()
 {
     const wxSize size = GetClientSize();
-    if (size == _lastSize && _label == _lastLabel)
+    if (size == _lastSize && _button.Label == _lastLabel)
         return;
 
     _lastSize = size;
-    _lastLabel = _label; // this should never change but for future me...
+    _lastLabel = _button.Label; // this should never change but for future me...
 
     _cachedFontSize = GetFontSizeForButton(size);
 }
