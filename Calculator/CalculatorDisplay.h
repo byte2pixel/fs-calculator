@@ -7,9 +7,9 @@
 class CalculatorDisplay final : public wxTextCtrl
 {
 private:
-    wxString _displayText;
     EquationProvider* _equationProvider = nullptr;
     bool _needsCleared = true;
+    static wxString Sanitize(const wxString& input);
 public:
     explicit CalculatorDisplay(wxFrame *frame, int id, EquationProvider *equationProvider);
     ~CalculatorDisplay() override = default;

@@ -1,7 +1,7 @@
 #include "B2PMath.h"
 #include <wx/tokenzr.h>
 
-
+// TODO remove this class and just put this into EquationProvider
 B2PMath::B2PMath(EquationProvider* equationProvider)
 {
     _equationProvider = equationProvider;

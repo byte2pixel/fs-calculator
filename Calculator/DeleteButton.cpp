@@ -15,5 +15,4 @@ DeleteButton::DeleteButton(wxFrame* frame, CalculatorDisplay* display)
 void DeleteButton::OnClick(wxCommandEvent& event)
 {
     _display->DeleteLastCharacter();
-    event.Skip();
 };

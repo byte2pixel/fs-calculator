@@ -2,7 +2,7 @@
 
 #include <wx/tokenzr.h>
 
-void EquationProvider::AddToEquation(const ButtonData& data)
+wxString EquationProvider::AddToEquation(const ButtonData& data)
 {
     std::deque<Token> tokens = GetTokens();
     Token lastToken = tokens.back();
@@ -33,7 +33,8 @@ void EquationProvider::AddToEquation(const ButtonData& data)
         {
             // TODO not sure....
         }
-    } else if (data.Type == BUTTON_TYPE::BINARY_OPERATOR
+    }
+    else if (data.Type == BUTTON_TYPE::BINARY_OPERATOR
         || data.Type == BUTTON_TYPE::UNARY_OPERATOR)
     {
         if (lastToken.Type == Token::TYPE::OPERATOR)
@@ -64,7 +65,8 @@ void EquationProvider::AddToEquation(const ButtonData& data)
             {
                 lastToken.Value.append(data.Value);
                 tokens.push_back(lastToken);
-            } else
+            }
+            else
             {
                 Token newToken;
                 newToken.Type = Token::TYPE::NUMBER;
@@ -93,6 +95,7 @@ void EquationProvider::AddToEquation(const ButtonData& data)
             _equation.append(" ");
         }
     }
+    return _equation;
 }
 
 void EquationProvider::ClearEquation()
@@ -106,7 +109,7 @@ void EquationProvider::SetEquation(const wxString& equation)
     _equation = equation;
 }
 
-void EquationProvider::DeleteLastCharacter()
+wxString EquationProvider::DeleteLastCharacter()
 {
     if (!_equation.IsEmpty())
     {
@@ -116,16 +119,12 @@ void EquationProvider::DeleteLastCharacter()
             _equation.RemoveLast(); // Remove the space before the operator
         }
     }
-}
-
-wxString EquationProvider::GetEquation() const
-{
     return _equation;
 }
 
 std::deque<Token> EquationProvider::GetTokens()
 {
-    wxStringTokenizer tokenizer (_equation);
+    wxStringTokenizer tokenizer(_equation);
     std::deque<Token> tokens;
     while (tokenizer.HasMoreTokens())
     {

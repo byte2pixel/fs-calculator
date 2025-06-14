@@ -1,9 +1,16 @@
 #include "CalculatorDisplay.h"
 #include "Utility.h"
 
+wxString CalculatorDisplay::Sanitize(const wxString& input)
+{
+    wxString sanitized = input;
+    sanitized.Replace(" ", "");
+    return sanitized;
+}
+
 CalculatorDisplay::CalculatorDisplay(wxFrame* frame, const int id, EquationProvider* equationProvider) :
     wxTextCtrl(frame, id, "0", wxDefaultPosition, wxDefaultSize, wxTE_RIGHT | wxTE_NO_VSCROLL | wxTE_READONLY),
-    _displayText("0"), _equationProvider(equationProvider)
+    _equationProvider(equationProvider)
 {
     _needsCleared = true;
     _equationProvider->ClearEquation();
@@ -15,22 +22,15 @@ void CalculatorDisplay::DeleteLastCharacter()
 {
     // TODO verify this is working again and
     // move this to the EquationProvider
-    _displayText.RemoveLast();
-    if (_displayText.IsEmpty())
-    {
-        ClearDisplay();
-        return;
-    }
-    this->SetLabel(_displayText);
+    const wxString label = _equationProvider->DeleteLastCharacter();
+    SetLabel(Sanitize(label));
 }
 
 void CalculatorDisplay::ClearDisplay()
 {
-    _displayText.clear();
     _equationProvider->ClearEquation();
-    _displayText = "0";
     _needsCleared = true;
-    this->SetLabel(_displayText);
+    this->SetLabel("0");
 }
 
 void CalculatorDisplay::AppendToDisplay(const ButtonData& button)
@@ -40,25 +40,16 @@ void CalculatorDisplay::AppendToDisplay(const ButtonData& button)
         if (button.Type == BUTTON_TYPE::NUMBER || button.Type == BUTTON_TYPE::DECIMAL)
         {
             ClearDisplay();
-            _displayText = "";
-        } else
-        {
-
         }
     }
     _needsCleared = false;
-    _equationProvider->AddToEquation(button);
-    // get equation remove all spaces from it then set label
-    wxString equation = _equationProvider->GetEquation();
-    equation.Replace(" ", "");
-    _displayText = equation;
-    this->SetLabel(_displayText);
+    const wxString label = Sanitize(_equationProvider->AddToEquation(button));
+    SetLabel(label);
 }
 
 void CalculatorDisplay::SetSolved(const wxString& result)
 {
     SetLabel(result);
-    _displayText = result;
     _equationProvider->SetEquation(result);
     _needsCleared = true;
 }

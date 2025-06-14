@@ -28,10 +28,9 @@ public:
     EquationProvider(EquationProvider&&) = delete;
     EquationProvider& operator=(EquationProvider&&) = delete;
 
-    void AddToEquation(const ButtonData& data);
+    [[nodiscard]] wxString AddToEquation(const ButtonData& data);
+    [[nodiscard]] wxString DeleteLastCharacter();
     void ClearEquation();
     void SetEquation(const wxString& equation);
-    void DeleteLastCharacter();
-    [[nodiscard]] wxString GetEquation() const;
     [[nodiscard]] std::deque<Token> GetTokens();
 };
