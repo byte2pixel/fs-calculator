@@ -3,6 +3,7 @@
 #include "CalculatorDisplay.h"
 #include "ClearButton.h"
 #include "DeleteButton.h"
+#include "EqualButton.h"
 #include "utility.h"
 
 wxBEGIN_EVENT_TABLE(MainWindow, wxFrame)
@@ -55,7 +56,7 @@ void MainWindow::Initialize()
     this->SetBackgroundColour(*wxBLACK);
     wxBoxSizer *topSizer = new wxBoxSizer(wxVERTICAL);
     wxBoxSizer *bottomSizer = new wxBoxSizer(wxHORIZONTAL);
-    CalculatorDisplay *display = new CalculatorDisplay(this, DISPLAY_ID, "12345678901234567890");
+    CalculatorDisplay *display = new CalculatorDisplay(this, DISPLAY_ID, "2+2");
     topSizer->Add(display, 0, wxEXPAND | wxALL, 2);
     topSizer->Add(bottomSizer, 1, wxEXPAND | wxALL, 2);
     wxBoxSizer *column1Sizer = new wxBoxSizer(wxVERTICAL);
@@ -87,6 +88,11 @@ void MainWindow::Initialize()
         if (buttonLayout.Type == CALCULATOR_BUTTON_TYPE::CLEAR)
         {
             column4Sizer->Add(new ClearButton(this, display), portion, wxEXPAND | wxALL, 2);
+            continue;
+        }
+        if (buttonLayout.Type == CALCULATOR_BUTTON_TYPE::EQUAL)
+        {
+            column4Sizer->Add(new EqualButton(this, display), portion, wxEXPAND | wxALL, 2);
             continue;
         }
         column4Sizer->Add(new CalcButtonBase(this, buttonLayout, display), portion, wxEXPAND | wxALL, 2);

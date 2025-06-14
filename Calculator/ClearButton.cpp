@@ -15,4 +15,5 @@ ClearButton::ClearButton(wxFrame* frame, CalculatorDisplay* display)
 void ClearButton::OnClick(wxCommandEvent& event)
 {
     _display->ClearDisplay();
+    event.Skip();
 };

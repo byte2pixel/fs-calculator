@@ -8,6 +8,7 @@ wxBEGIN_EVENT_TABLE(CalcButtonBase, wxButton)
     EVT_SIZE(CalcButtonBase::OnResize)
     EVT_ENTER_WINDOW(CalcButtonBase::OnMouseEnter)
     EVT_LEAVE_WINDOW(CalcButtonBase::OnMouseLeave)
+    EVT_BUTTON(wxID_ANY, CalcButtonBase::OnClick) // Catch all button click events
 wxEND_EVENT_TABLE()
 
 #pragma region Font Size Breakpoints
@@ -30,8 +31,8 @@ static constexpr int NumBreakpoints = sizeof(FontBreakpoints) / sizeof(FontSizeB
 #pragma endregion
 
 CalcButtonBase::CalcButtonBase(wxFrame* frame, const ButtonLayout& layout,
-    CalculatorDisplay* display) : wxButton(frame, layout.Id, "", wxDefaultPosition, wxDefaultSize, wxBORDER_NONE),
-    _type(layout.Type), _buttonId(layout.Id), _label(layout.Label), _display(display)
+                               CalculatorDisplay* display) : wxButton(frame, layout.Id, "", wxDefaultPosition, wxDefaultSize, wxBORDER_NONE),
+                                                             _type(layout.Type), _buttonId(layout.Id), _label(layout.Label), _display(display)
 {
     this->wxButton::SetBackgroundStyle(wxBG_STYLE_PAINT);
     const wxFont buttonFont(24, wxFONTFAMILY_DEFAULT, wxFONTSTYLE_SLANT, wxFONTWEIGHT_BOLD);
@@ -120,6 +121,24 @@ void CalcButtonBase::OnCustomPaint(wxPaintEvent& event)
     gc->GetTextExtent(_label, &textWidth, &textHeight);
     gc->DrawText(_label, (totalWidth - textWidth) / 2, (totalHeight - textHeight) / 2);
     delete gc;
+}
+
+
+void CalcButtonBase::OnClick(wxCommandEvent& event)
+{
+    if (_type == CALCULATOR_BUTTON_TYPE::NUMBER ||
+       _type == CALCULATOR_BUTTON_TYPE::DECIMAL ||
+       _type == CALCULATOR_BUTTON_TYPE::NEGATIVE ||
+       _type == CALCULATOR_BUTTON_TYPE::BINARY_OPERATOR ||
+       _type == CALCULATOR_BUTTON_TYPE::UNARY_OPERATOR)
+    {
+        _display->AppendToDisplay(_label);
+    }
+    else
+    {
+        // Handle other button types if needed
+        // others should be handled in the derived classes
+    }
 }
 
 #pragma endregion

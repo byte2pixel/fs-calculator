@@ -18,3 +18,10 @@ void CalculatorDisplay::ClearDisplay()
     _equationText.clear();
     this->SetLabel(_equationText);
 }
+
+void CalculatorDisplay::AppendToDisplay(const wxString& text)
+{
+    // TODO handle clearing if last button was equal
+    _equationText.append(text);
+    this->SetLabel(_equationText);
+}

@@ -11,7 +11,7 @@ public:
     ClearButton(ClearButton&&) = delete;
     ClearButton& operator=(ClearButton&&) = delete;
 
-    void OnClick(wxCommandEvent& event);
+    void OnClick(wxCommandEvent& event) override;
 
     wxDECLARE_EVENT_TABLE();
 };

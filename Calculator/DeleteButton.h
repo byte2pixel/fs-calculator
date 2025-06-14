@@ -11,7 +11,7 @@ public:
     DeleteButton(DeleteButton&&) = delete;
     DeleteButton& operator=(DeleteButton&&) = delete;
 
-    void OnClick(wxCommandEvent& event);
+    void OnClick(wxCommandEvent& event) override;
 
     wxDECLARE_EVENT_TABLE();
 };

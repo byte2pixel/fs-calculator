@@ -37,6 +37,7 @@ private:
     static int GetFontSizeForButton(const wxSize& size);
 protected:
     CalculatorDisplay *_display = nullptr;
+    virtual void OnClick(wxCommandEvent& event);
 public:
     CalcButtonBase(wxFrame *frame, const ButtonLayout& layout, CalculatorDisplay *display);
     ~CalcButtonBase() override = default;

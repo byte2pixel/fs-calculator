@@ -16,4 +16,5 @@ public:
     CalculatorDisplay(CalculatorDisplay&&) = delete;
     CalculatorDisplay& operator=(CalculatorDisplay&&) = delete;
 
+    void AppendToDisplay(const wxString& text);
 };
