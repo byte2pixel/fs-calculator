@@ -25,7 +25,7 @@ void MainWindow::Initialize()
     this->SetBackgroundColour(*wxBLACK);
     wxBoxSizer *topSizer = new wxBoxSizer(wxVERTICAL);
     wxBoxSizer *bottomSizer = new wxBoxSizer(wxHORIZONTAL);
-    CalculatorDisplay *display = new CalculatorDisplay(this, DISPLAY_ID, "2+2");
+    CalculatorDisplay *display = new CalculatorDisplay(this, DISPLAY_ID, "");
     topSizer->Add(display, 0, wxEXPAND | wxALL, 2);
     topSizer->Add(bottomSizer, 1, wxEXPAND | wxALL, 2);
     wxBoxSizer *column1Sizer = new wxBoxSizer(wxVERTICAL);
