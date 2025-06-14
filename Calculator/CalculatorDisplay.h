@@ -5,6 +5,7 @@ class CalculatorDisplay final : public wxTextCtrl
 {
 private:
     wxString _displayText;
+    wxString _equationText;
 public:
     explicit CalculatorDisplay(wxFrame *frame, int id, const wxString& initialText = "");
     ~CalculatorDisplay() override = default;
@@ -17,4 +18,5 @@ public:
     CalculatorDisplay& operator=(CalculatorDisplay&&) = delete;
 
     void AppendToDisplay(const wxString& text);
+    [[nodiscard]] const wxString& GetEquationText() const;
 };

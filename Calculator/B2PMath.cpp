@@ -1,4 +1,5 @@
 #include "B2PMath.h"
+#include <wx/tokenzr.h>
 
 B2PMath::B2PMath()
 {
@@ -18,51 +19,58 @@ B2PMath::B2PMath()
 
 wxString B2PMath::EvaluateExpression(const wxString& expression)
 {
-    for (const char c : expression)
+    _outputQueue.clear();
+    _holdingQueue.clear();
+
+    wxStringTokenizer tokenizer(expression);
+
+    while (tokenizer.HasMoreTokens())
     {
-        if (std::isdigit(c))
+        wxString token = tokenizer.GetNextToken();
+
+        double value;
+        if (token.ToDouble(&value))
         {
-            _outputQueue.push_back({wxString(c), Token::TYPE::NUMBER, Operator()});
+            _outputQueue.push_back({token, Token::TYPE::NUMBER});
         }
-        else if (_operatorMap.contains(c))
+        else if (_operatorMap.contains(token))
         {
-            const Operator& newOp = _operatorMap[c];
+            const Operator& newOp = _operatorMap[token];
+
             while (!_holdingQueue.empty())
             {
-                if (_holdingQueue.front().Type == Token::TYPE::OPERATOR)
-                {
-                    const Operator& op = _holdingQueue.front().Operator;
-                    if (op.Precedence >= newOp.Precedence)
-                    {
-                        _outputQueue.push_back(_holdingQueue.front());
-                        _holdingQueue.pop_front();
-                    }
-                    else
-                    {
-                        break;
-                    }
-                }
-                else
-                {
-                    return "Error"; // Invalid token in holding queue
-                }
+                Token& topOp = _holdingQueue.front();
+
+                if (topOp.Operator.Precedence < newOp.Precedence)
+                    break;
+
+                _outputQueue.push_back(topOp);
+                _holdingQueue.pop_front();
             }
-            _holdingQueue.push_front({wxString(c), Token::TYPE::OPERATOR, newOp});
+
+            Token opToken;
+            opToken.Value = token;
+            opToken.Type = Token::TYPE::OPERATOR;
+            opToken.Operator = newOp;
+            _holdingQueue.push_front(opToken);
         }
         else
         {
-            return "Error";
+            return "Error: Invalid token";
         }
     }
+
     while (!_holdingQueue.empty())
     {
         _outputQueue.push_back(_holdingQueue.front());
         _holdingQueue.pop_front();
     }
+
     if (_outputQueue.empty())
     {
-        return "Error"; // No tokens to evaluate
+        return "Error";
     }
+
     return Solve();
 }
 
@@ -70,76 +78,85 @@ wxString B2PMath::Solve()
 {
     // TODO error handling
     std::deque<double> solutionStack;
-    for (const auto& token : _outputQueue)
+
+    for (const auto& [Value, Type, Operator] : _outputQueue)
     {
-        if (token.Type == Token::TYPE::NUMBER)
+        if (Type == Token::TYPE::NUMBER)
         {
             double value;
-            token.Value.ToDouble(&value);
-            solutionStack.push_front(value);
-        }
-        else if (token.Type == Token::TYPE::OPERATOR)
-        {
-            if (solutionStack.size() < token.Operator.AppliesTo)
+            if (Value.ToDouble(&value))
             {
-                return "Error"; // Not enough operands for the operator
-            }
-            wxString op = token.Value;
-            const double arg1 = solutionStack[0];
-            solutionStack.pop_front();
-            const double arg2 = solutionStack[0];
-            solutionStack.pop_front();
-
-            double solutionResult = 0.0;
-            if (op == "+")
-            {
-                solutionResult = arg2 + arg1;
-            }
-            else if (op == "-")
-            {
-                solutionResult = arg2 - arg1;
-            }
-            else if (op == "*")
-            {
-                solutionResult = arg2 * arg1;
-            }
-            else if (op == "/")
-            {
-                if (arg1 == 0.0) return "Error"; // Division by zero
-                solutionResult = arg2 / arg1;
-            }
-            else if (op == "%")
-            {
-                if (arg1 == 0.0) return "Error"; // Division by zero
-                solutionResult = static_cast<int>(arg2) % static_cast<int>(arg1);
-            }
-            else if (op == "sin" || op == "cos" || op == "tan" || op == "log")
-            {
-                // TODO: Handle unary operators
-                return "Error"; // Unary operators not implemented yet
+                solutionStack.push_front(value);
             }
             else
             {
-                return "Error"; // Unknown operator
+                return "Error";
             }
-            solutionStack.push_front(solutionResult);
+        }
+        else if (Type == Token::TYPE::OPERATOR)
+        {
+            if (solutionStack.size() < Operator.AppliesTo)
+            {
+                return "Error";
+            }
+
+            if (Operator.AppliesTo == 2)
+            {
+                const double second = solutionStack.front(); solutionStack.pop_front();
+                const double first = solutionStack.front(); solutionStack.pop_front();
+                double result = 0;
+
+                if (Value == "+") result = first + second;
+                else if (Value == "-") result = first - second;
+                else if (Value == "*") result = first * second;
+                else if (Value == "/") {
+                    if (second == 0) return "Error";  // NOLINT(clang-diagnostic-float-equal)
+                    result = first / second;
+                }
+                else if (Value == "%") {
+                    if (second == 0) return "Error"; // NOLINT(clang-diagnostic-float-equal)
+                    result = fmod(first, second);
+                }
+                else return "Error: Unknown operator";
+
+                solutionStack.push_front(result);
+            }
+
+            else if (Operator.AppliesTo == 1)
+            {
+                const double number = solutionStack.front(); solutionStack.pop_front();
+                double result = 0;
+
+                if (Value == "sin") result = sin(number);
+                else if (Value == "cos") result = cos(number);
+                else if (Value == "tan") result = tan(number);
+                else if (Value == "Negate") result = -number;
+                else return "Error";
+
+                solutionStack.push_front(result);
+            }
         }
     }
+
     if (solutionStack.size() != 1)
     {
-        return "Error"; // Invalid expression
+        return "Error";
     }
+
     const double finalResult = solutionStack.front();
     wxString result;
-    if (finalResult == static_cast<int>(finalResult)) // NOLINT(clang-diagnostic-float-equal)
+
+    if (finalResult == static_cast<int>(finalResult))  // NOLINT(clang-diagnostic-float-equal)
     {
         result = wxString::Format("%d", static_cast<int>(finalResult));
     }
     else
     {
-        result = wxString::Format("%f", finalResult);
+        result = wxString::Format("%.6g", finalResult);
     }
+
     _outputQueue.clear();
     _holdingQueue.clear();
+
     return result;
 }

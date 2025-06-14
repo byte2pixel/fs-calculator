@@ -8,6 +8,8 @@ struct Operator
     unsigned int AppliesTo = 0;
 };
 
+// TODO expand types and also make all buttons send this type around
+// instead of wxString
 struct Token
 {
     wxString Value;

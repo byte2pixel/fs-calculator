@@ -17,7 +17,7 @@ void EqualButton::OnClick(wxCommandEvent& event)
 {
     if (_display)
     {
-        if (const wxString result = _display->GetLabel(); !result.IsEmpty())
+        if (const wxString result = _display->GetEquationText(); !result.IsEmpty())
         {
             const wxString evaluated = _solver.EvaluateExpression(result);
             _display->SetLabel(evaluated);
