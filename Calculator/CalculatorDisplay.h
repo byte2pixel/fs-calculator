@@ -1,5 +1,6 @@
 #pragma once
 #include <wx/wx.h>
+#include <wx/msw/textctrl.h>
 
 #include "EquationProvider.h"
 #include "Utility.h"

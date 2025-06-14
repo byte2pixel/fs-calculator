@@ -193,6 +193,30 @@ std::deque<Token> EquationProvider::GetTokens()
     }
     return tokens;
 }
+
+EquationProvider::EquationProvider()
+{
+    _operatorMap = {
+        {"+", {1, 2}},
+        {"-", {1, 2}},
+        {"*", {2, 2}},
+        {"/", {2, 2}},
+        {"%", {2, 2}},
+        {"SIN", {4, 1}},
+        {"COS", {4, 1}},
+        {"TAN", {4, 1}},
+        {"+/-", {0, 1}}, // Special case for negation
+    };
+}
+
+EquationProvider::~EquationProvider()
+{
+    _outputQueue.clear();
+    _holdingQueue.clear();
+    _equation.clear();
+    _operatorMap.clear();
+}
+
 wxString EquationProvider::EvaluateExpression()
 {
     _outputQueue.clear();

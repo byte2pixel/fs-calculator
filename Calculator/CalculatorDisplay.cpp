@@ -1,3 +1,7 @@
+#include "wx/wx.h"
+#include <wx/gdicmn.h>
+#include <wx/textctrl.h>
+
 #include "CalculatorDisplay.h"
 #include "Utility.h"
 
@@ -9,9 +13,10 @@ wxString CalculatorDisplay::Sanitize(const wxString& input)
 }
 
 CalculatorDisplay::CalculatorDisplay(wxFrame* frame, const int id, EquationProvider* equationProvider) :
-    wxTextCtrl(frame, id, "0", wxDefaultPosition, wxDefaultSize, wxTE_RIGHT | wxTE_NO_VSCROLL | wxTE_READONLY),
-    _equationProvider(equationProvider)
+    wxTextCtrl(frame, id, "0", wxDefaultPosition, wxDefaultSize, wxTE_RIGHT | wxTE_READONLY)
 {
+    _equationProvider = equationProvider;
+
     _needsCleared = true;
     _equationProvider->ClearEquation();
     this->wxTextCtrl::SetFont(wxFont(24, wxFONTFAMILY_DEFAULT, wxFONTSTYLE_NORMAL, wxFONTWEIGHT_BOLD));
@@ -21,14 +26,14 @@ CalculatorDisplay::CalculatorDisplay(wxFrame* frame, const int id, EquationProvi
 void CalculatorDisplay::DeleteLastCharacter()
 {
     const wxString label = _equationProvider->DeleteLastCharacter();
-    SetLabel(Sanitize(label));
+    this->SetValue(Sanitize(label));
 }
 
 void CalculatorDisplay::ClearDisplay()
 {
     _equationProvider->ClearEquation();
     _needsCleared = true;
-    this->SetLabel("0");
+    this->SetValue("0");
 }
 
 void CalculatorDisplay::AppendToDisplay(const ButtonData& button)
@@ -42,12 +47,12 @@ void CalculatorDisplay::AppendToDisplay(const ButtonData& button)
     }
     _needsCleared = false;
     const wxString label = Sanitize(_equationProvider->AddToEquation(button));
-    SetLabel(label);
+    this->SetValue(label);
 }
 
 void CalculatorDisplay::SetSolved(const wxString& result)
 {
-    SetLabel(result);
+    this->SetValue(result);
     _equationProvider->SetEquation(result);
     _needsCleared = true;
 }

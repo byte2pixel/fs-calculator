@@ -1,11 +1,13 @@
 #pragma once
-#include "EquationProvider.h"
 #include "wx/wx.h"
+#include "CalculatorDisplay.h"
+#include "EquationProvider.h"
 
 class MainWindow final : public wxFrame
 {
 private:
-    EquationProvider _equationProvider = EquationProvider();
+    EquationProvider* _equationProvider;
+    CalculatorDisplay* _display;
 public:
     MainWindow();
     ~MainWindow() override;

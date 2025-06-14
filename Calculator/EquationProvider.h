@@ -1,5 +1,6 @@
 #pragma once
 #include <deque>
+#include <map>
 #include <wx/string.h>
 #include "Utility.h"
 
@@ -10,24 +11,14 @@ private:
     std::deque<Token> _holdingQueue;
     std::deque<Token> _outputQueue;
     wxString _equation = "";
-    std::unordered_map<wxString, Operator> _operatorMap = {
-        {"+", {1, 2}},
-        {"-", {1, 2}},
-        {"*", {2, 2}},
-        {"/", {2, 2}},
-        {"%", {2, 2}},
-        {"SIN", {4, 1}},
-        {"COS", {4, 1}},
-        {"TAN", {4, 1}},
-        {"+/-", {0, 1}}, // Special case for negation
-    };
+    std::map<wxString, Operator> _operatorMap;
     wxString Solve();
     Token SolveUnary(const Token& operand, const wxString& operatorValue);
     [[nodiscard]] std::deque<Token> GetTokens();
 
 public:
-    EquationProvider() = default;
-    ~EquationProvider() = default;
+    EquationProvider();
+    ~EquationProvider();
     EquationProvider(const EquationProvider&) = delete;
     EquationProvider& operator=(const EquationProvider&) = delete;
     EquationProvider(EquationProvider&&) = delete;
