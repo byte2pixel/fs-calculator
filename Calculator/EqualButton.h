@@ -1,8 +1,11 @@
 #pragma once
+#include "B2PMath.h"
 #include "CalcButtonBase.h"
 
 class EqualButton final : public CalcButtonBase
 {
+private:
+    B2PMath _solver = B2PMath();
 public:
     EqualButton(wxFrame* frame, CalculatorDisplay* display);
     ~EqualButton() override = default;

@@ -166,6 +166,7 @@
     <ClCompile Include="DeleteButton.cpp" />
     <ClCompile Include="EqualButton.cpp" />
     <ClCompile Include="MainWindow.cpp" />
+    <ClCompile Include="NegateButton.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="App.h" />
@@ -176,6 +177,7 @@
     <ClInclude Include="DeleteButton.h" />
     <ClInclude Include="EqualButton.h" />
     <ClInclude Include="MainWindow.h" />
+    <ClInclude Include="NegateButton.h" />
     <ClInclude Include="Utility.h" />
   </ItemGroup>
   <ItemGroup>

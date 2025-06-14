@@ -4,6 +4,7 @@
 #include "ClearButton.h"
 #include "DeleteButton.h"
 #include "EqualButton.h"
+#include "NegateButton.h"
 #include "utility.h"
 
 wxBEGIN_EVENT_TABLE(MainWindow, wxFrame)
@@ -66,6 +67,11 @@ void MainWindow::Initialize()
 
     for (const auto& buttonLayout : Col1Buttons)
     {
+        if (buttonLayout.Type == CALCULATOR_BUTTON_TYPE::NEGATIVE)
+        {
+            column1Sizer->Add(new NegateButton(this, display), 1, wxEXPAND | wxALL, 2);
+            continue;
+        }
         column1Sizer->Add(new CalcButtonBase(this, buttonLayout, display), 1, wxEXPAND | wxALL, 2);
     }
     for (const auto& buttonLayout : Col2Buttons)

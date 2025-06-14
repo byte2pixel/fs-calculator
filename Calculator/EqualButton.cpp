@@ -19,8 +19,7 @@ void EqualButton::OnClick(wxCommandEvent& event)
     {
         if (const wxString result = _display->GetLabel(); !result.IsEmpty())
         {
-            B2PMath math;
-            const wxString evaluated = math.EvaluateExpression(result);
+            const wxString evaluated = _solver.EvaluateExpression(result);
             _display->SetLabel(evaluated);
         }
     }

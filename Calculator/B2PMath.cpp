@@ -93,29 +93,25 @@ wxString B2PMath::Solve()
             double solutionResult = 0.0;
             if (op == "+")
             {
-                solutionResult = arg1 + arg2;
+                solutionResult = arg2 + arg1;
             }
             else if (op == "-")
             {
-                solutionResult = arg1 - arg2;
+                solutionResult = arg2 - arg1;
             }
             else if (op == "*")
             {
-                solutionResult = arg1 * arg2;
+                solutionResult = arg2 * arg1;
             }
             else if (op == "/")
             {
-                if (arg2 == 0.0) return "Error"; // Division by zero
-                solutionResult = arg1 / arg2;
+                if (arg1 == 0.0) return "Error"; // Division by zero
+                solutionResult = arg2 / arg1;
             }
             else if (op == "%")
             {
-                if (arg2 == 0.0) return "Error"; // Division by zero
-                solutionResult = static_cast<int>(arg1) % static_cast<int>(arg2);
-            }
-            else if (op == "^")
-            {
-                solutionResult = pow(arg1, arg2);
+                if (arg1 == 0.0) return "Error"; // Division by zero
+                solutionResult = static_cast<int>(arg2) % static_cast<int>(arg1);
             }
             else if (op == "sin" || op == "cos" || op == "tan" || op == "log")
             {
