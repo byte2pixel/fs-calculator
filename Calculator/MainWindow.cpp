@@ -1,13 +1,11 @@
 #include "MainWindow.h"
+
+#include "ButtonFactory.h"
 #include "CalcButtonBase.h"
 #include "CalculatorDisplay.h"
 #include "ClearButton.h"
-#include "CosButton.h"
 #include "DeleteButton.h"
 #include "EqualButton.h"
-#include "NegateButton.h"
-#include "SinButton.h"
-#include "TanButton.h"
 #include "utility.h"
 
 MainWindow::MainWindow() : wxFrame(nullptr, wxID_ANY, "Mel's Calculator")
@@ -33,32 +31,10 @@ void MainWindow::Initialize()
     wxBoxSizer *column3Sizer = new wxBoxSizer(wxVERTICAL);
     wxBoxSizer *column4Sizer = new wxBoxSizer(wxVERTICAL);
 
-    column1Sizer->Add(new SinButton(this, display), 1, wxEXPAND | wxALL, 2);
-    column1Sizer->Add(new CalcButtonBase(this, { KEYPAD_MODULO_ID, "%", "%", BUTTON_TYPE::BINARY_OPERATOR }, display), 1, wxEXPAND | wxALL, 2);
-    column1Sizer->Add(new CalcButtonBase(this, { KEYPAD_7_ID, "7", "7", BUTTON_TYPE::NUMBER }, display), 1, wxEXPAND | wxALL, 2);
-    column1Sizer->Add(new CalcButtonBase(this, { KEYPAD_4_ID, "4", "4", BUTTON_TYPE::NUMBER }, display), 1, wxEXPAND | wxALL, 2);
-    column1Sizer->Add(new CalcButtonBase(this, { KEYPAD_1_ID, "1", "1", BUTTON_TYPE::NUMBER }, display), 1, wxEXPAND | wxALL, 2);
-    column1Sizer->Add(new NegateButton(this, display), 1, wxEXPAND | wxALL, 2);
-
-    column2Sizer->Add(new CosButton(this, display), 1, wxEXPAND | wxALL, 2);
-    column2Sizer->Add(new CalcButtonBase(this, { KEYPAD_DIVIDE_ID, "/", "/", BUTTON_TYPE::BINARY_OPERATOR }, display), 1, wxEXPAND | wxALL, 2);
-    column2Sizer->Add(new CalcButtonBase(this, { KEYPAD_8_ID, "8", "8", BUTTON_TYPE::NUMBER }, display), 1, wxEXPAND | wxALL, 2);
-    column2Sizer->Add(new CalcButtonBase(this, { KEYPAD_5_ID, "5", "5", BUTTON_TYPE::NUMBER }, display), 1, wxEXPAND | wxALL, 2);
-    column2Sizer->Add(new CalcButtonBase(this, { KEYPAD_2_ID, "2", "2", BUTTON_TYPE::NUMBER }, display), 1, wxEXPAND | wxALL, 2);
-    column2Sizer->Add(new CalcButtonBase(this, { KEYPAD_0_ID, "0", "0", BUTTON_TYPE::NUMBER }, display), 1, wxEXPAND | wxALL, 2);
-
-    column3Sizer->Add(new TanButton(this, display), 1, wxEXPAND | wxALL, 2);
-    column3Sizer->Add(new CalcButtonBase(this, { KEYPAD_MULTIPLY_ID, "*", "*", BUTTON_TYPE::BINARY_OPERATOR }, display), 1, wxEXPAND | wxALL, 2);
-    column3Sizer->Add(new CalcButtonBase(this, { KEYPAD_9_ID, "9", "9", BUTTON_TYPE::NUMBER }, display), 1, wxEXPAND | wxALL, 2);
-    column3Sizer->Add(new CalcButtonBase(this, { KEYPAD_6_ID, "6", "6", BUTTON_TYPE::NUMBER }, display), 1, wxEXPAND | wxALL, 2);
-    column3Sizer->Add(new CalcButtonBase(this, { KEYPAD_3_ID, "3", "3", BUTTON_TYPE::NUMBER }, display), 1, wxEXPAND | wxALL, 2);
-    column3Sizer->Add(new CalcButtonBase(this, { KEYPAD_DECIMAL_ID, ".", ".", BUTTON_TYPE::DECIMAL }, display), 1, wxEXPAND | wxALL, 2);
-
-    column4Sizer->Add(new ClearButton(this, display), 1, wxEXPAND | wxALL, 2);
-    column4Sizer->Add(new DeleteButton(this, display), 1, wxEXPAND | wxALL, 2);
-    column4Sizer->Add(new CalcButtonBase(this, { KEYPAD_SUBTRACT_ID, "-", "-", BUTTON_TYPE::BINARY_OPERATOR }, display), 1, wxEXPAND | wxALL, 2);
-    column4Sizer->Add(new CalcButtonBase(this, { KEYPAD_ADD_ID, "+", "+", BUTTON_TYPE::BINARY_OPERATOR }, display), 1, wxEXPAND | wxALL, 2);
-    column4Sizer->Add(new EqualButton(this, display, equationProvider), 2, wxEXPAND | wxALL, 2);
+    ButtonFactory::CreateColumn1Buttons(this, display, column1Sizer);
+    ButtonFactory::CreateColumn2Buttons(this, display, column2Sizer);
+    ButtonFactory::CreateColumn3Buttons(this, display, column3Sizer);
+    ButtonFactory::CreateColumn4Buttons(this, display, column4Sizer, equationProvider);
 
     bottomSizer->Add(column1Sizer, 1, wxEXPAND | wxALL, 0);
     bottomSizer->Add(column2Sizer, 1, wxEXPAND | wxALL, 0);

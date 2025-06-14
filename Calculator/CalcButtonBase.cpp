@@ -52,11 +52,16 @@ CalcButtonBase::CalcButtonBase(wxFrame* frame, const ButtonData& button,
         case BUTTON_TYPE::UNARY_OPERATOR:
             this->wxButton::SetBackgroundColour(wxColor(150, 100, 50));
             break;
-        case BUTTON_TYPE::UNKNOWN:
+        case BUTTON_TYPE::CLEAR:
+        case BUTTON_TYPE::BACKSPACE:
             this->wxButton::SetBackgroundColour(wxColor(150, 50, 50));
             break;
         case BUTTON_TYPE::EQUAL:
             this->wxButton::SetBackgroundColour(wxColor(50, 150, 50));
+            break;
+        case BUTTON_TYPE::UNKNOWN:
+        default:
+            this->wxButton::SetBackgroundColour(wxColor(0, 255, 0));
             break;
     }
     this->wxButton::SetForegroundColour(wxColor(255, 255, 255));

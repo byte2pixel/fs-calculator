@@ -35,6 +35,8 @@ enum class BUTTON_TYPE : uint8_t
     UNKNOWN,
     NUMBER,
     DECIMAL,
+    CLEAR,
+    BACKSPACE,
     NEGATE,
     UNARY_OPERATOR,
     BINARY_OPERATOR,
