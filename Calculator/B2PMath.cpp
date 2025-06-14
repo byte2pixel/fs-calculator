@@ -1,56 +1,41 @@
 #include "B2PMath.h"
 #include <wx/tokenzr.h>
 
-B2PMath::B2PMath()
+
+B2PMath::B2PMath(EquationProvider* equationProvider)
 {
-    _operatorMap = {
-        {"+", {1, 2}},
-        {"-", {1, 2}},
-        {"*", {2, 2}},
-        {"/", {2, 2}},
-        {"%", {2, 2}},
-        {"SIN", {4, 1}},
-        {"COS", {4, 1}},
-        {"TAN", {4, 1}},
-    };
+    _equationProvider = equationProvider;
 }
 
-wxString B2PMath::EvaluateExpression(const wxString& expression)
+wxString B2PMath::EvaluateExpression()
 {
     _outputQueue.clear();
     _holdingQueue.clear();
 
-    wxStringTokenizer tokenizer(expression);
+    std::deque<Token> tokenStack = _equationProvider->GetTokens();
 
-    while (tokenizer.HasMoreTokens())
+    while (!tokenStack.empty())
     {
-        wxString token = tokenizer.GetNextToken();
+        Token token = tokenStack.front();
+        tokenStack.pop_front();
 
-        double value;
-        if (token.ToDouble(&value))
+        if (token.Type == Token::TYPE::NUMBER)
         {
-            _outputQueue.push_back({token, Token::TYPE::NUMBER});
+            _outputQueue.push_back(token);
         }
-        else if (_operatorMap.contains(token))
+        else if (token.Type == Token::TYPE::OPERATOR)
         {
-            const Operator& newOp = _operatorMap[token];
-
             while (!_holdingQueue.empty())
             {
                 Token& topOp = _holdingQueue.front();
 
-                if (topOp.Operator.Precedence < newOp.Precedence)
+                if (topOp.Operator.Precedence < token.Operator.Precedence)
                     break;
 
                 _outputQueue.push_back(topOp);
                 _holdingQueue.pop_front();
             }
-
-            Token opToken;
-            opToken.Value = token;
-            opToken.Type = Token::TYPE::OPERATOR;
-            opToken.Operator = newOp;
-            _holdingQueue.push_front(opToken);
+            _holdingQueue.push_front(token);
         }
         else
         {
@@ -68,7 +53,6 @@ wxString B2PMath::EvaluateExpression(const wxString& expression)
     {
         return "Error";
     }
-
     return Solve();
 }
 

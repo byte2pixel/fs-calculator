@@ -1,0 +1,155 @@
+#include "EquationProvider.h"
+
+#include <wx/tokenzr.h>
+
+void EquationProvider::AddToEquation(const ButtonData& data)
+{
+    std::deque<Token> tokens = GetTokens();
+    Token lastToken = tokens.back();
+    tokens.pop_back(); // remove the last token for now...
+
+    if (data.Type == BUTTON_TYPE::NEGATE)
+    {
+        if (lastToken.Type == Token::TYPE::NUMBER || lastToken.Type == Token::TYPE::UNKNOWN)
+        {
+            Token newToken;
+            newToken.Type = Token::TYPE::NUMBER;
+            newToken.Value = "-" + lastToken.Value; // Negate the last number
+            tokens.push_back(newToken);
+        }
+        else if (lastToken.Type == Token::TYPE::OPERATOR)
+        {
+            // negate the previous number and add it to the equation
+            Token previousNumber = tokens.back();
+            tokens.pop_back();
+            Token newToken;
+            newToken.Type = Token::TYPE::NUMBER;
+            newToken.Value = "-" + previousNumber.Value;
+            tokens.push_back(previousNumber);
+            tokens.push_back(lastToken);
+            tokens.push_back(newToken);
+        }
+        else
+        {
+            // TODO not sure....
+        }
+    } else if (data.Type == BUTTON_TYPE::BINARY_OPERATOR
+        || data.Type == BUTTON_TYPE::UNARY_OPERATOR)
+    {
+        if (lastToken.Type == Token::TYPE::OPERATOR)
+        {
+            // replace the last operator with the new one
+            Token newToken;
+            newToken.Type = Token::TYPE::OPERATOR;
+            newToken.Value = data.Value;
+            newToken.Operator = _operatorMap[data.Value];
+            tokens.push_back(newToken);
+        }
+        else
+        {
+            tokens.push_back(lastToken);
+            Token newToken;
+            newToken.Type = Token::TYPE::OPERATOR;
+            newToken.Value = data.Value;
+            newToken.Operator = _operatorMap[data.Value];
+            tokens.push_back(newToken);
+        }
+    }
+    else if (data.Type == BUTTON_TYPE::NUMBER || data.Type == BUTTON_TYPE::DECIMAL)
+    {
+        // If the last token is a number, append to it
+        if (lastToken.Type == Token::TYPE::NUMBER)
+        {
+            if (lastToken.Value != "0")
+            {
+                lastToken.Value.append(data.Value);
+                tokens.push_back(lastToken);
+            } else
+            {
+                Token newToken;
+                newToken.Type = Token::TYPE::NUMBER;
+                newToken.Value = data.Value;
+                tokens.push_back(newToken);
+            }
+        }
+        else
+        {
+            tokens.push_back(lastToken);
+            Token newToken;
+            newToken.Type = Token::TYPE::NUMBER;
+            newToken.Value = data.Value;
+            tokens.push_back(newToken);
+        }
+    }
+
+    _equation.clear();
+    while (!tokens.empty())
+    {
+        Token token = tokens.front();
+        tokens.pop_front();
+        _equation.append(token.Value);
+        if (!tokens.empty())
+        {
+            _equation.append(" ");
+        }
+    }
+}
+
+void EquationProvider::ClearEquation()
+{
+    _equation.clear();
+    _equation.Append("0");
+}
+
+void EquationProvider::SetEquation(const wxString& equation)
+{
+    _equation = equation;
+}
+
+void EquationProvider::DeleteLastCharacter()
+{
+    if (!_equation.IsEmpty())
+    {
+        _equation.RemoveLast();
+        if (_equation.Last() == ' ')
+        {
+            _equation.RemoveLast(); // Remove the space before the operator
+        }
+    }
+}
+
+wxString EquationProvider::GetEquation() const
+{
+    return _equation;
+}
+
+std::deque<Token> EquationProvider::GetTokens()
+{
+    wxStringTokenizer tokenizer (_equation);
+    std::deque<Token> tokens;
+    while (tokenizer.HasMoreTokens())
+    {
+        wxString token = tokenizer.GetNextToken();
+        double value;
+        Token newToken;
+        if (token.ToDouble(&value))
+        {
+            newToken.Type = Token::TYPE::NUMBER;
+            newToken.Value = token;
+        }
+        else if (_operatorMap.contains(token))
+        {
+            const Operator& newOperator = _operatorMap[token];
+            newToken.Type = Token::TYPE::OPERATOR;
+            newToken.Value = token;
+            newToken.Operator = newOperator;
+        }
+        else
+        {
+            newToken.Type = Token::TYPE::UNKNOWN;
+            newToken.Value = token; // Keep the unknown token as is
+        }
+        tokens.push_back(newToken);
+    }
+    return tokens;
+}

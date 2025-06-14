@@ -1,7 +1,7 @@
 #pragma once
 #include "CalcButtonBase.h"
 
-static ButtonData ClearButtonData = { KEYPAD_CLEAR_ID, "C", "C", BUTTON_TYPE::OTHER };
+static ButtonData ClearButtonData = { KEYPAD_CLEAR_ID, "C", "C", BUTTON_TYPE::UNKNOWN };
 class ClearButton final : public CalcButtonBase
 {
 private:

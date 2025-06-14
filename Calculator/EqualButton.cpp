@@ -7,9 +7,10 @@ wxBEGIN_EVENT_TABLE(EqualButton, CalcButtonBase)
     EVT_BUTTON(KEYPAD_EQUAL_ID, EqualButton::OnClick)
 wxEND_EVENT_TABLE()
 
-EqualButton::EqualButton(wxFrame* frame, CalculatorDisplay* display)
+EqualButton::EqualButton(wxFrame* frame, CalculatorDisplay* display, EquationProvider* equationProvider)
     : CalcButtonBase(frame, EqualButtonData, display)
 {
+    _solver = new B2PMath(equationProvider);
     this->SetToolTip("Calculate");
 }
 
@@ -17,11 +18,9 @@ void EqualButton::OnClick(wxCommandEvent& event)
 {
     if (_display)
     {
-        if (const wxString result = _display->GetEquationText(); !result.IsEmpty())
+        if (const wxString result = _solver->EvaluateExpression() ; !result.IsEmpty())
         {
-            const wxString evaluated = _solver.EvaluateExpression(result);
-            _display->SetLabel(evaluated);
-            _display->SetSolved();
+            _display->SetSolved(result);
         }
     }
 }

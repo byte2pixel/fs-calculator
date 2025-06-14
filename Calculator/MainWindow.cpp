@@ -25,7 +25,8 @@ void MainWindow::Initialize()
     this->SetBackgroundColour(*wxBLACK);
     wxBoxSizer *topSizer = new wxBoxSizer(wxVERTICAL);
     wxBoxSizer *bottomSizer = new wxBoxSizer(wxHORIZONTAL);
-    CalculatorDisplay *display = new CalculatorDisplay(this, DISPLAY_ID, "");
+    EquationProvider* equationProvider = new EquationProvider();
+    CalculatorDisplay *display = new CalculatorDisplay(this, DISPLAY_ID, equationProvider);
     topSizer->Add(display, 0, wxEXPAND | wxALL, 2);
     topSizer->Add(bottomSizer, 1, wxEXPAND | wxALL, 2);
     wxBoxSizer *column1Sizer = new wxBoxSizer(wxVERTICAL);
@@ -58,7 +59,7 @@ void MainWindow::Initialize()
     column4Sizer->Add(new DeleteButton(this, display), 1, wxEXPAND | wxALL, 2);
     column4Sizer->Add(new CalcButtonBase(this, { KEYPAD_SUBTRACT_ID, "-", "-", BUTTON_TYPE::BINARY_OPERATOR }, display), 1, wxEXPAND | wxALL, 2);
     column4Sizer->Add(new CalcButtonBase(this, { KEYPAD_ADD_ID, "+", "+", BUTTON_TYPE::BINARY_OPERATOR }, display), 1, wxEXPAND | wxALL, 2);
-    column4Sizer->Add(new EqualButton(this, display), 2, wxEXPAND | wxALL, 2);
+    column4Sizer->Add(new EqualButton(this, display, equationProvider), 2, wxEXPAND | wxALL, 2);
 
     bottomSizer->Add(column1Sizer, 1, wxEXPAND | wxALL, 0);
     bottomSizer->Add(column2Sizer, 1, wxEXPAND | wxALL, 0);

@@ -25,17 +25,17 @@ enum : uint16_t
     KEYPAD_CLEAR_ID = 10019,
     KEYPAD_BACKSPACE_ID = 10020,
     KEYPAD_DECIMAL_ID = 10021,
-    KEYPAD_NEGATIVE_ID = 10022,
+    KEYPAD_NEGATE_ID = 10022,
 
     DISPLAY_ID = 20000,
 };
 
 enum class BUTTON_TYPE : uint8_t
 {
+    UNKNOWN,
     NUMBER,
     DECIMAL,
-    NEGATIVE,
-    OTHER,
+    NEGATE,
     UNARY_OPERATOR,
     BINARY_OPERATOR,
     EQUAL,
@@ -47,6 +47,25 @@ struct ButtonData
     wxString Value;
     wxString Label;
     BUTTON_TYPE Type = BUTTON_TYPE::NUMBER;
+};
+
+struct Operator
+{
+    unsigned int Precedence = 0;
+    unsigned int AppliesTo = 0;
+};
+
+struct Token
+{
+    wxString Value;
+    enum class TYPE : uint8_t
+    {
+        UNKNOWN,
+        NUMBER,
+        OPERATOR,
+    };
+    TYPE Type = TYPE::UNKNOWN;
+    Operator Operator;
 };
 
 /**

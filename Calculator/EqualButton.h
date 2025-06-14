@@ -6,9 +6,9 @@ static ButtonData EqualButtonData = { KEYPAD_EQUAL_ID, "=", "=", BUTTON_TYPE::EQ
 class EqualButton final : public CalcButtonBase
 {
 private:
-    B2PMath _solver = B2PMath();
+    B2PMath* _solver;
 public:
-    EqualButton(wxFrame* frame, CalculatorDisplay* display);
+    EqualButton(wxFrame* frame, CalculatorDisplay* display, EquationProvider* equationProvider);
     ~EqualButton() override = default;
     EqualButton(const EqualButton&) = delete;
     EqualButton& operator=(const EqualButton&) = delete;

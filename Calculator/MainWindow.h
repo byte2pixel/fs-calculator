@@ -1,8 +1,11 @@
 #pragma once
+#include "EquationProvider.h"
 #include "wx/wx.h"
 
 class MainWindow final : public wxFrame
 {
+private:
+    EquationProvider _equationProvider = EquationProvider();
 public:
     MainWindow();
     ~MainWindow() override;

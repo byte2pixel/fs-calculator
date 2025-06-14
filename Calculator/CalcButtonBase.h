@@ -1,8 +1,9 @@
 #pragma once
+#include "CalculatorDisplay.h"
+
 #include <cstdint>
 #include <wx/wx.h>
 
-#include "CalculatorDisplay.h"
 
 class CalcButtonBase : public wxButton
 {

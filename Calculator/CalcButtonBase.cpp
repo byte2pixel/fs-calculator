@@ -42,7 +42,7 @@ CalcButtonBase::CalcButtonBase(wxFrame* frame, const ButtonData& button,
     {
         case BUTTON_TYPE::NUMBER:
         case BUTTON_TYPE::DECIMAL:
-        case BUTTON_TYPE::NEGATIVE:
+        case BUTTON_TYPE::NEGATE:
             this->wxButton::SetBackgroundColour(wxColor(50, 50, 50));
             break;
         case BUTTON_TYPE::BINARY_OPERATOR:
@@ -51,7 +51,7 @@ CalcButtonBase::CalcButtonBase(wxFrame* frame, const ButtonData& button,
         case BUTTON_TYPE::UNARY_OPERATOR:
             this->wxButton::SetBackgroundColour(wxColor(150, 100, 50));
             break;
-        case BUTTON_TYPE::OTHER:
+        case BUTTON_TYPE::UNKNOWN:
             this->wxButton::SetBackgroundColour(wxColor(150, 50, 50));
             break;
         case BUTTON_TYPE::EQUAL:
@@ -124,7 +124,7 @@ void CalcButtonBase::OnClick(wxCommandEvent& event)
 {
     if (_button.Type == BUTTON_TYPE::NUMBER ||
        _button.Type == BUTTON_TYPE::DECIMAL ||
-       _button.Type == BUTTON_TYPE::NEGATIVE ||
+       _button.Type == BUTTON_TYPE::NEGATE ||
        _button.Type == BUTTON_TYPE::BINARY_OPERATOR ||
        _button.Type == BUTTON_TYPE::UNARY_OPERATOR)
     {

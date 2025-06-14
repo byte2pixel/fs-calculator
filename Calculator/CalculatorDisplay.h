@@ -1,16 +1,17 @@
 #pragma once
 #include <wx/wx.h>
 
+#include "EquationProvider.h"
 #include "Utility.h"
 
 class CalculatorDisplay final : public wxTextCtrl
 {
 private:
     wxString _displayText;
-    wxString _equationText;
-    bool _hasSolved = false;
+    EquationProvider* _equationProvider = nullptr;
+    bool _needsCleared = true;
 public:
-    explicit CalculatorDisplay(wxFrame *frame, int id, const wxString& initialText = "");
+    explicit CalculatorDisplay(wxFrame *frame, int id, EquationProvider *equationProvider);
     ~CalculatorDisplay() override = default;
     void DeleteLastCharacter();
     void ClearDisplay();
@@ -21,6 +22,5 @@ public:
     CalculatorDisplay& operator=(CalculatorDisplay&&) = delete;
 
     void AppendToDisplay(const ButtonData& button);
-    [[nodiscard]] const wxString& GetEquationText() const;
-    void SetSolved();
+    void SetSolved(const wxString& result);
 };

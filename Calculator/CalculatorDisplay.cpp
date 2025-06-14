@@ -1,25 +1,25 @@
 #include "CalculatorDisplay.h"
-
 #include "Utility.h"
 
-CalculatorDisplay::CalculatorDisplay(wxFrame* frame, const int id, const wxString& initialText) :
-    wxTextCtrl(frame, id, initialText, wxDefaultPosition, wxDefaultSize, wxTE_RIGHT | wxTE_NO_VSCROLL | wxTE_READONLY),
-    _displayText(initialText)
+CalculatorDisplay::CalculatorDisplay(wxFrame* frame, const int id, EquationProvider* equationProvider) :
+    wxTextCtrl(frame, id, "0", wxDefaultPosition, wxDefaultSize, wxTE_RIGHT | wxTE_NO_VSCROLL | wxTE_READONLY),
+    _displayText("0"), _equationProvider(equationProvider)
 {
+    _needsCleared = true;
+    _equationProvider->ClearEquation();
     this->wxTextCtrl::SetFont(wxFont(24, wxFONTFAMILY_DEFAULT, wxFONTSTYLE_NORMAL, wxFONTWEIGHT_BOLD));
     this->wxTextCtrl::SetMaxLength(24);
 }
 
 void CalculatorDisplay::DeleteLastCharacter()
 {
+    // TODO verify this is working again and
+    // move this to the EquationProvider
     _displayText.RemoveLast();
-    if (!_equationText.IsEmpty())
+    if (_displayText.IsEmpty())
     {
-        _equationText.RemoveLast();
-        if (_equationText.Last() == ' ')
-        {
-            _equationText.RemoveLast(); // Remove the space before the operator
-        }
+        ClearDisplay();
+        return;
     }
     this->SetLabel(_displayText);
 }
@@ -27,47 +27,38 @@ void CalculatorDisplay::DeleteLastCharacter()
 void CalculatorDisplay::ClearDisplay()
 {
     _displayText.clear();
-    _equationText.clear();
+    _equationProvider->ClearEquation();
+    _displayText = "0";
+    _needsCleared = true;
     this->SetLabel(_displayText);
 }
 
 void CalculatorDisplay::AppendToDisplay(const ButtonData& button)
 {
-    // TODO handle clearing if last button was equal
-    if (_hasSolved)
+    if (_needsCleared)
     {
-        ClearDisplay();
-        _hasSolved = false; // Reset the solved state
+        if (button.Type == BUTTON_TYPE::NUMBER || button.Type == BUTTON_TYPE::DECIMAL)
+        {
+            ClearDisplay();
+            _displayText = "";
+        } else
+        {
+
+        }
     }
-    const wxString& text = button.Label;
-    _displayText.append(text);
+    _needsCleared = false;
+    _equationProvider->AddToEquation(button);
+    // get equation remove all spaces from it then set label
+    wxString equation = _equationProvider->GetEquation();
+    equation.Replace(" ", "");
+    _displayText = equation;
     this->SetLabel(_displayText);
-
-    const bool isNumberOrDecimal = button.Type == BUTTON_TYPE::NUMBER ||
-                                         button.Type == BUTTON_TYPE::DECIMAL ||
-                                         button.Type == BUTTON_TYPE::NEGATIVE;
-
-    if (!_equationText.IsEmpty() && !isNumberOrDecimal &&
-        (_equationText.Last() != ' '))
-    {
-        _equationText.append(" ");
-    }
-
-    _equationText.append(text);
-
-    // If we just added an operator, add a space after it too
-    if (!isNumberOrDecimal && text.Last() != ' ')
-    {
-        _equationText.append(" ");
-    }
 }
 
-const wxString& CalculatorDisplay::GetEquationText() const
+void CalculatorDisplay::SetSolved(const wxString& result)
 {
-    return _equationText;
-}
-
-void CalculatorDisplay::SetSolved()
-{
-    _hasSolved = true;
+    SetLabel(result);
+    _displayText = result;
+    _equationProvider->SetEquation(result);
+    _needsCleared = true;
 }

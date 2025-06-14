@@ -1,7 +1,7 @@
 #pragma once
 #include "CalcButtonBase.h"
 
-static ButtonData DeleteButtonData = { KEYPAD_BACKSPACE_ID, "Del", "Del", BUTTON_TYPE::OTHER };
+static ButtonData DeleteButtonData = { KEYPAD_BACKSPACE_ID, "Del", "Del", BUTTON_TYPE::UNKNOWN };
 class DeleteButton final : public CalcButtonBase
 {
 private:
