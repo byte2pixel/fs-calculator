@@ -9,11 +9,9 @@ B2PMath::B2PMath()
         {"*", {2, 2}},
         {"/", {2, 2}},
         {"%", {2, 2}},
-        {"^", {3, 2}},
-        {"sin", {4, 1}},
-        {"cos", {4, 1}},
-        {"tan", {4, 1}},
-        {"log", {4, 1}}
+        {"SIN", {4, 1}},
+        {"COS", {4, 1}},
+        {"TAN", {4, 1}},
     };
 }
 
@@ -127,10 +125,10 @@ wxString B2PMath::Solve()
                 const double number = solutionStack.front(); solutionStack.pop_front();
                 double result = 0;
 
-                if (Value == "sin") result = sin(number);
-                else if (Value == "cos") result = cos(number);
-                else if (Value == "tan") result = tan(number);
-                else if (Value == "Negate") result = -number;
+                if (Value == "SIN") result = sin(number);
+                else if (Value == "COS") result = cos(number);
+                else if (Value == "TAN") result = tan(number);
+                else if (Value == "+/-") result = -number;
                 else return "Error";
 
                 solutionStack.push_front(result);
