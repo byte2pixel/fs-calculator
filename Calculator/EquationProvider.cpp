@@ -14,7 +14,15 @@ wxString EquationProvider::AddToEquation(const ButtonData& data)
         {
             Token newToken;
             newToken.Type = Token::TYPE::NUMBER;
-            newToken.Value = "-" + lastToken.Value; // Negate the last number
+            newToken.Value = lastToken.Value;
+            if (lastToken.Value.StartsWith("-"))
+            {
+                newToken.Value = lastToken.Value.SubString(1, lastToken.Value.Length() - 1);
+            }
+            else if (lastToken.Value != "0")
+            {
+                newToken.Value = "-" + lastToken.Value;
+            }
             tokens.push_back(newToken);
         }
         else if (lastToken.Type == Token::TYPE::OPERATOR)
@@ -25,8 +33,6 @@ wxString EquationProvider::AddToEquation(const ButtonData& data)
             Token newToken;
             newToken.Type = Token::TYPE::NUMBER;
             newToken.Value = "-" + previousNumber.Value;
-            tokens.push_back(previousNumber);
-            tokens.push_back(lastToken);
             tokens.push_back(newToken);
         }
         else

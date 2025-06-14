@@ -1,10 +1,9 @@
 #pragma once
 #include "CalcButtonBase.h"
 
+static ButtonData NegateButtonData = { KEYPAD_NEGATE_ID, "+/-", "+/-", BUTTON_TYPE::NEGATE };
 class NegateButton final : public CalcButtonBase
 {
-private:
-    ButtonData _button = { KEYPAD_NEGATE_ID, "+/-", "-", BUTTON_TYPE::NEGATE };
 public:
     NegateButton(wxFrame* frame, CalculatorDisplay* display);
     ~NegateButton() override = default;

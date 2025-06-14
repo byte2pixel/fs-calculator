@@ -6,11 +6,11 @@ wxBEGIN_EVENT_TABLE(NegateButton, CalcButtonBase)
 wxEND_EVENT_TABLE()
 
 NegateButton::NegateButton(wxFrame* frame, CalculatorDisplay* display)
-    : CalcButtonBase(frame, _button, display)
+    : CalcButtonBase(frame, NegateButtonData, display)
 {
     this->SetToolTip("Negate the current number");
 }
 void NegateButton::OnClick(wxCommandEvent& event)
 {
-    _display->AppendToDisplay(_button);
+    _display->AppendToDisplay(NegateButtonData);
 }
