@@ -42,6 +42,10 @@ wxString B2PMath::EvaluateExpression(const wxString& expression)
                         break;
                     }
                 }
+                else
+                {
+                    return "Error"; // Invalid token in holding queue
+                }
             }
             _holdingQueue.push_front({wxString(c), Token::TYPE::OPERATOR, newOp});
         }
@@ -54,6 +58,10 @@ wxString B2PMath::EvaluateExpression(const wxString& expression)
     {
         _outputQueue.push_back(_holdingQueue.front());
         _holdingQueue.pop_front();
+    }
+    if (_outputQueue.empty())
+    {
+        return "Error"; // No tokens to evaluate
     }
     return Solve();
 }
@@ -72,6 +80,10 @@ wxString B2PMath::Solve()
         }
         else if (token.Type == Token::TYPE::OPERATOR)
         {
+            if (solutionStack.size() < token.Operator.AppliesTo)
+            {
+                return "Error"; // Not enough operands for the operator
+            }
             wxString op = token.Value;
             const double arg1 = solutionStack[0];
             solutionStack.pop_front();
