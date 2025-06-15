@@ -139,7 +139,7 @@ wxString CalculatorProcessor::AddToEquation(const ButtonData& data)
     else if (data.Type == BUTTON_TYPE::NUMBER || data.Type == BUTTON_TYPE::DECIMAL)
     {
         // If the last token is a number, append to it
-        if (lastToken.Type == Token::TYPE::NUMBER)
+        if (lastToken.IsNumber())
         {
             if (lastToken.Value != "0")
             {
@@ -156,10 +156,17 @@ wxString CalculatorProcessor::AddToEquation(const ButtonData& data)
         }
         else
         {
-            tokens.push_back(lastToken);
             Token newToken;
             newToken.Type = Token::TYPE::NUMBER;
-            newToken.Value = data.Value;
+            if (data.Type == BUTTON_TYPE::DECIMAL)
+            {
+                newToken.Value = "0" + data.Value; // Start with 0 if it's a decimal
+            }
+            else
+            {
+                newToken.Value = data.Value; // Just the number
+            }
+            tokens.push_back(lastToken);
             tokens.push_back(newToken);
         }
     }
