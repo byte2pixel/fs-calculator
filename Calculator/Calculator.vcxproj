@@ -165,7 +165,7 @@
     <ClCompile Include="ClearButton.cpp" />
     <ClCompile Include="DeleteButton.cpp" />
     <ClCompile Include="EqualButton.cpp" />
-    <ClCompile Include="EquationProvider.cpp" />
+    <ClCompile Include="CalculatorProcessor.cpp" />
     <ClCompile Include="MainWindow.cpp" />
   </ItemGroup>
   <ItemGroup>
@@ -176,7 +176,7 @@
     <ClInclude Include="ClearButton.h" />
     <ClInclude Include="DeleteButton.h" />
     <ClInclude Include="EqualButton.h" />
-    <ClInclude Include="EquationProvider.h" />
+    <ClInclude Include="CalculatorProcessor.h" />
     <ClInclude Include="MainWindow.h" />
     <ClInclude Include="Utility.h" />
   </ItemGroup>

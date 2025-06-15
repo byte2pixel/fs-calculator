@@ -5,7 +5,7 @@
 #include "Utility.h"
 
 
-class EquationProvider
+class CalculatorProcessor
 {
 private:
     std::deque<Token> _holdingQueue;
@@ -17,12 +17,12 @@ private:
     [[nodiscard]] std::deque<Token> GetTokens();
 
 public:
-    EquationProvider();
-    ~EquationProvider();
-    EquationProvider(const EquationProvider&) = delete;
-    EquationProvider& operator=(const EquationProvider&) = delete;
-    EquationProvider(EquationProvider&&) = delete;
-    EquationProvider& operator=(EquationProvider&&) = delete;
+    CalculatorProcessor();
+    ~CalculatorProcessor();
+    CalculatorProcessor(const CalculatorProcessor&) = delete;
+    CalculatorProcessor& operator=(const CalculatorProcessor&) = delete;
+    CalculatorProcessor(CalculatorProcessor&&) = delete;
+    CalculatorProcessor& operator=(CalculatorProcessor&&) = delete;
 
     [[nodiscard]] wxString AddToEquation(const ButtonData& data);
     [[nodiscard]] wxString DeleteLastCharacter();

@@ -35,7 +35,7 @@ void ButtonFactory::CreateColumn3Buttons(wxFrame* frame, CalculatorDisplay* disp
 }
 
 void ButtonFactory::CreateColumn4Buttons(wxFrame* frame, CalculatorDisplay* display, wxBoxSizer* sizer,
-                                         EquationProvider* equationProvider)
+                                         CalculatorProcessor* equationProvider)
 {
     sizer->Add(CreateClearButton(frame, display), 1, wxEXPAND | wxALL, 2);
     sizer->Add(CreateDeleteButton(frame, display), 1, wxEXPAND | wxALL, 2);
@@ -87,7 +87,7 @@ wxButton* ButtonFactory::CreateDivideButton(wxFrame* frame, CalculatorDisplay* d
     return CreateButton(frame, divideButtonData, display);
 }
 
-wxButton* ButtonFactory::CreateEqualButton(wxFrame* frame, CalculatorDisplay* display, EquationProvider* equationProvider)
+wxButton* ButtonFactory::CreateEqualButton(wxFrame* frame, CalculatorDisplay* display, CalculatorProcessor* equationProvider)
 {
     const ButtonData equalButtonData = {.Id = KEYPAD_EQUAL_ID, .Value = "=", .Label = "=", .Type = BUTTON_TYPE::EQUAL};
     return new EqualButton(frame, equalButtonData, display, equationProvider);

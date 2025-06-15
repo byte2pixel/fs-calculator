@@ -1,8 +1,8 @@
-#include "EquationProvider.h"
+#include "CalculatorProcessor.h"
 
 #include <wx/tokenzr.h>
 
-wxString EquationProvider::AddToEquation(const ButtonData& data)
+wxString CalculatorProcessor::AddToEquation(const ButtonData& data)
 {
     std::deque<Token> tokens = GetTokens();
     Token lastToken = tokens.back();
@@ -135,18 +135,18 @@ wxString EquationProvider::AddToEquation(const ButtonData& data)
     return _equation;
 }
 
-void EquationProvider::ClearEquation()
+void CalculatorProcessor::ClearEquation()
 {
     _equation.clear();
     _equation.Append("0");
 }
 
-void EquationProvider::SetEquation(const wxString& equation)
+void CalculatorProcessor::SetEquation(const wxString& equation)
 {
     _equation = equation;
 }
 
-wxString EquationProvider::DeleteLastCharacter()
+wxString CalculatorProcessor::DeleteLastCharacter()
 {
     if (!_equation.IsEmpty())
     {
@@ -163,7 +163,7 @@ wxString EquationProvider::DeleteLastCharacter()
     return _equation;
 }
 
-std::deque<Token> EquationProvider::GetTokens()
+std::deque<Token> CalculatorProcessor::GetTokens()
 {
     wxStringTokenizer tokenizer(_equation);
     std::deque<Token> tokens;
@@ -194,7 +194,7 @@ std::deque<Token> EquationProvider::GetTokens()
     return tokens;
 }
 
-EquationProvider::EquationProvider()
+CalculatorProcessor::CalculatorProcessor()
 {
     _operatorMap = {
         {"+", {1, 2}},
@@ -209,7 +209,7 @@ EquationProvider::EquationProvider()
     };
 }
 
-EquationProvider::~EquationProvider()
+CalculatorProcessor::~CalculatorProcessor()
 {
     _outputQueue.clear();
     _holdingQueue.clear();
@@ -217,7 +217,7 @@ EquationProvider::~EquationProvider()
     _operatorMap.clear();
 }
 
-wxString EquationProvider::EvaluateExpression()
+wxString CalculatorProcessor::EvaluateExpression()
 {
     _outputQueue.clear();
     _holdingQueue.clear();
@@ -266,7 +266,7 @@ wxString EquationProvider::EvaluateExpression()
     return Solve();
 }
 
-wxString EquationProvider::Solve()
+wxString CalculatorProcessor::Solve()
 {
     std::deque<double> solutionStack;
 
@@ -352,7 +352,7 @@ wxString EquationProvider::Solve()
     return result;
 }
 
-Token EquationProvider::SolveUnary(const Token& operand, const wxString& operatorValue)
+Token CalculatorProcessor::SolveUnary(const Token& operand, const wxString& operatorValue)
 {
     Token operatorToken;
     operatorToken.Type = Token::TYPE::OPERATOR;

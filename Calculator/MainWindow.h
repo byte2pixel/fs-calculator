@@ -1,12 +1,12 @@
 #pragma once
 #include "wx/wx.h"
 #include "CalculatorDisplay.h"
-#include "EquationProvider.h"
+#include "CalculatorProcessor.h"
 
 class MainWindow final : public wxFrame
 {
 private:
-    EquationProvider* _equationProvider;
+    CalculatorProcessor* _equationProvider;
     CalculatorDisplay* _display;
 public:
     MainWindow();

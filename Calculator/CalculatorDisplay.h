@@ -2,17 +2,17 @@
 #include <wx/wx.h>
 #include <wx/msw/textctrl.h>
 
-#include "EquationProvider.h"
+#include "CalculatorProcessor.h"
 #include "Utility.h"
 
 class CalculatorDisplay final : public wxTextCtrl
 {
 private:
-    EquationProvider* _equationProvider = nullptr;
+    CalculatorProcessor* _equationProvider = nullptr;
     bool _needsCleared = true;
     static wxString Sanitize(const wxString& input);
 public:
-    explicit CalculatorDisplay(wxFrame *frame, int id, EquationProvider *equationProvider);
+    explicit CalculatorDisplay(wxFrame *frame, int id, CalculatorProcessor *equationProvider);
     ~CalculatorDisplay() override = default;
     void DeleteLastCharacter();
     void ClearDisplay();

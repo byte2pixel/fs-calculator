@@ -12,7 +12,7 @@ wxString CalculatorDisplay::Sanitize(const wxString& input)
     return sanitized;
 }
 
-CalculatorDisplay::CalculatorDisplay(wxFrame* frame, const int id, EquationProvider* equationProvider) :
+CalculatorDisplay::CalculatorDisplay(wxFrame* frame, const int id, CalculatorProcessor* equationProvider) :
     wxTextCtrl(frame, id, "0", wxDefaultPosition, wxDefaultSize, wxTE_RIGHT | wxTE_READONLY)
 {
     _equationProvider = equationProvider;

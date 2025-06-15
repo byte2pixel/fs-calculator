@@ -4,9 +4,9 @@
 class EqualButton final : public CalcButtonBase
 {
 private:
-    EquationProvider* _equationProvider = nullptr;
+    CalculatorProcessor* _equationProvider = nullptr;
 public:
-    EqualButton(wxFrame* frame, const ButtonData& data, CalculatorDisplay* display, EquationProvider* equationProvider);
+    EqualButton(wxFrame* frame, const ButtonData& data, CalculatorDisplay* display, CalculatorProcessor* equationProvider);
     ~EqualButton() override = default;
     EqualButton(const EqualButton&) = delete;
     EqualButton& operator=(const EqualButton&) = delete;

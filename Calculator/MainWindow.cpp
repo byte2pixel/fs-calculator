@@ -6,7 +6,7 @@
 
 MainWindow::MainWindow() : wxFrame(nullptr, wxID_ANY, "Mel's Calculator")
 {
-    _equationProvider = new EquationProvider();
+    _equationProvider = new CalculatorProcessor();
     _display = nullptr;
 }
 
