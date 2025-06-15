@@ -7,10 +7,7 @@ wxBEGIN_EVENT_TABLE(ClearButton, CalcButtonBase)
 wxEND_EVENT_TABLE()
 
 ClearButton::ClearButton(wxFrame* frame, const ButtonData& data, CalculatorDisplay* display)
-    : CalcButtonBase(frame, data, display)
-{
-    this->SetToolTip("Clear");
-}
+    : CalcButtonBase(frame, data, display) {}
 
 void ClearButton::OnClick(wxCommandEvent& event)
 {

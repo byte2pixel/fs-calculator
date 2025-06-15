@@ -6,10 +6,7 @@ wxBEGIN_EVENT_TABLE(EqualButton, CalcButtonBase)
 wxEND_EVENT_TABLE()
 
 EqualButton::EqualButton(wxFrame* frame, const ButtonData& data, CalculatorDisplay* display)
-    : CalcButtonBase(frame, data, display)
-{
-    this->SetToolTip("Calculate");
-}
+    : CalcButtonBase(frame, data, display) {}
 
 void EqualButton::OnClick(wxCommandEvent& event)
 {

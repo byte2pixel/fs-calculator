@@ -13,11 +13,13 @@ wxString CalculatorDisplay::Sanitize(const wxString& input)
 }
 
 CalculatorDisplay::CalculatorDisplay(wxFrame* frame, const int id) :
-    wxTextCtrl(frame, id, "0", wxDefaultPosition, wxDefaultSize, wxTE_RIGHT | wxTE_READONLY)
+    wxTextCtrl(frame, id, "0", wxDefaultPosition, wxDefaultSize, wxTE_RIGHT | wxTE_READONLY | wxNO_BORDER)
 {
     _needsCleared = true;
     CalculatorProcessor::GetInstance()->ClearEquation();
     this->wxTextCtrl::SetFont(wxFont(24, wxFONTFAMILY_DEFAULT, wxFONTSTYLE_NORMAL, wxFONTWEIGHT_BOLD));
+    this->wxTextCtrl::SetBackgroundColour(wxColour(18, 18, 18));
+    this->wxTextCtrl::SetForegroundColour(wxColour(43, 210, 171));
     this->wxTextCtrl::SetMaxLength(24);
 }
 

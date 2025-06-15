@@ -34,37 +34,35 @@ CalcButtonBase::CalcButtonBase(wxFrame* frame, const ButtonData& button,
                                CalculatorDisplay* display) : wxButton(frame, button.Id, "", wxDefaultPosition, wxDefaultSize, wxBORDER_NONE),
                                                              _button(button), _display(display)
 {
-    SetToolTip(button.Label);
     this->wxButton::SetBackgroundStyle(wxBG_STYLE_PAINT);
     const wxFont buttonFont(24, wxFONTFAMILY_DEFAULT, wxFONTSTYLE_SLANT, wxFONTWEIGHT_BOLD);
-    this->wxButton::SetMinSize(wxSize(100,100));
+    this->wxButton::SetMinSize(wxSize(100,100)); // ensures the buttons are bigger than just the text size.
     this->wxButton::SetFont(buttonFont);
     switch (_button.Type)
     {
         case BUTTON_TYPE::NUMBER:
         case BUTTON_TYPE::DECIMAL:
         case BUTTON_TYPE::NEGATE:
-            this->wxButton::SetBackgroundColour(wxColor(50, 50, 50));
+            this->wxButton::SetBackgroundColour(wxColor(40, 40, 40));
             break;
         case BUTTON_TYPE::BINARY_OPERATOR:
-            this->wxButton::SetBackgroundColour(wxColor(50, 50, 150));
+            this->wxButton::SetBackgroundColour(wxColor(28, 28, 28));
             break;
         case BUTTON_TYPE::UNARY_OPERATOR:
-            this->wxButton::SetBackgroundColour(wxColor(150, 100, 50));
+            this->wxButton::SetBackgroundColour(wxColor(28, 28, 28));
             break;
         case BUTTON_TYPE::CLEAR:
         case BUTTON_TYPE::BACKSPACE:
-            this->wxButton::SetBackgroundColour(wxColor(150, 50, 50));
+            this->wxButton::SetBackgroundColour(wxColor(28, 28, 28));
             break;
         case BUTTON_TYPE::EQUAL:
-            this->wxButton::SetBackgroundColour(wxColor(50, 150, 50));
+            this->wxButton::SetBackgroundColour(wxColour(45, 145, 201));
             break;
         case BUTTON_TYPE::UNKNOWN:
-        default:
             this->wxButton::SetBackgroundColour(wxColor(0, 255, 0));
             break;
     }
-    this->wxButton::SetForegroundColour(wxColor(255, 255, 255));
+    this->wxButton::SetForegroundColour(wxColour(43, 210, 171));
     UpdateFontSize();
     this->wxButton::Layout();
 }
@@ -112,7 +110,7 @@ void CalcButtonBase::OnCustomPaint(wxPaintEvent& event)
     }
     const int totalWidth = GetSize().GetWidth();
     const int totalHeight = GetSize().GetHeight();
-    const int lightnessAdjustment = _isMouseOver ? 130 : 100;
+    const int lightnessAdjustment = _isMouseOver ? 110 : 80;
     const wxColour bgColor = this->GetBackgroundColour().ChangeLightness(lightnessAdjustment);
     gc->SetBrush(bgColor);
     gc->SetPen(*wxTRANSPARENT_PEN);

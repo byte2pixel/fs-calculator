@@ -23,12 +23,14 @@ MainWindow::~MainWindow()
  */
 void MainWindow::Initialize()
 {
-    this->SetBackgroundColour(*wxBLACK);
+    this->SetBackgroundColour(wxColour(18,18,18));
     wxBoxSizer *topSizer = new wxBoxSizer(wxVERTICAL);
     wxBoxSizer *bottomSizer = new wxBoxSizer(wxHORIZONTAL);
+    // TODO Implement custom display rendering to allow adjusting
+    // font size based on window size and text being centered vertically
     _display = new CalculatorDisplay(this, DISPLAY_ID);
-    topSizer->Add(_display, 0, wxEXPAND | wxALL, 2);
-    topSizer->Add(bottomSizer, 1, wxEXPAND | wxALL, 2);
+    topSizer->Add(_display, 0, wxEXPAND | wxALL, 0);
+    topSizer->Add(bottomSizer, 1, wxEXPAND | wxALL, 0);
     wxBoxSizer *column1Sizer = new wxBoxSizer(wxVERTICAL);
     wxBoxSizer *column2Sizer = new wxBoxSizer(wxVERTICAL);
     wxBoxSizer *column3Sizer = new wxBoxSizer(wxVERTICAL);
