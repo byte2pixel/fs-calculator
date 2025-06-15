@@ -134,9 +134,9 @@ wxButton* ButtonFactory::CreateDecimalButton(wxFrame* frame, CalculatorDisplay* 
     return CreateButton(frame, decimalButtonData, display);
 }
 
-wxButton* ButtonFactory::CreateNumberButton(wxFrame* frame, int id, const wxString& value, const wxString& label, BUTTON_TYPE type,
+wxButton* ButtonFactory::CreateNumberButton(wxFrame* frame, const int id, const wxString& value, const wxString& label, BUTTON_TYPE type,
                                             CalculatorDisplay* display)
 {
-    const ButtonData buttonData = {id, value, label, type};
+    const ButtonData buttonData = {.Id = id, .Value = value, .Label = label, .Type = type};
     return CreateButton(frame, buttonData, display);
 }

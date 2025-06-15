@@ -17,6 +17,13 @@ private:
     static int GetFontSizeForButton(const wxSize& size);
 protected:
     CalculatorDisplay *_display = nullptr;
+    /**
+     * @brief Handle the click event for the button.
+     * This will append the button's data to the display.
+     * @param event The command event
+     * @note This is a virtual function that can be overridden in derived classes.
+     * For example the EqualButton will override this to calculate the result.
+     */
     virtual void OnClick(wxCommandEvent& event);
 public:
     CalcButtonBase(wxFrame *frame, const ButtonData& button, CalculatorDisplay *display);

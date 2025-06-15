@@ -31,13 +31,11 @@ static constexpr int NumBreakpoints = sizeof(FontBreakpoints) / sizeof(FontSizeB
 #pragma endregion
 
 CalcButtonBase::CalcButtonBase(wxFrame* frame, const ButtonData& button,
-                               CalculatorDisplay* display) : wxButton(frame, button.Id, "", wxDefaultPosition, wxDefaultSize, wxBORDER_NONE),
+                               CalculatorDisplay* display) : wxButton(frame, button.Id, "?", wxDefaultPosition, wxDefaultSize, wxBORDER_NONE),
                                                              _button(button), _display(display)
 {
-    this->wxButton::SetBackgroundStyle(wxBG_STYLE_PAINT);
-    const wxFont buttonFont(24, wxFONTFAMILY_DEFAULT, wxFONTSTYLE_SLANT, wxFONTWEIGHT_BOLD);
-    this->wxButton::SetMinSize(wxSize(100,100)); // ensures the buttons are bigger than just the text size.
-    this->wxButton::SetFont(buttonFont);
+    wxButton::SetBackgroundStyle(wxBG_STYLE_PAINT);
+    wxButton::SetMinSize(wxSize(100,100)); // ensures the buttons are bigger than just the text size.
     switch (_button.Type)
     {
         case BUTTON_TYPE::NUMBER:
@@ -46,11 +44,7 @@ CalcButtonBase::CalcButtonBase(wxFrame* frame, const ButtonData& button,
             this->wxButton::SetBackgroundColour(wxColor(40, 40, 40));
             break;
         case BUTTON_TYPE::BINARY_OPERATOR:
-            this->wxButton::SetBackgroundColour(wxColor(28, 28, 28));
-            break;
         case BUTTON_TYPE::UNARY_OPERATOR:
-            this->wxButton::SetBackgroundColour(wxColor(28, 28, 28));
-            break;
         case BUTTON_TYPE::CLEAR:
         case BUTTON_TYPE::BACKSPACE:
             this->wxButton::SetBackgroundColour(wxColor(28, 28, 28));
@@ -123,22 +117,19 @@ void CalcButtonBase::OnCustomPaint(wxPaintEvent& event)
     delete gc;
 }
 
-
 void CalcButtonBase::OnClick(wxCommandEvent& event)
 {
-    if (_button.Type == BUTTON_TYPE::NUMBER ||
-       _button.Type == BUTTON_TYPE::DECIMAL ||
-       _button.Type == BUTTON_TYPE::NEGATE ||
-       _button.Type == BUTTON_TYPE::BINARY_OPERATOR ||
-       _button.Type == BUTTON_TYPE::UNARY_OPERATOR)
-    {
-        _display->AppendToDisplay(_button);
-    }
-    else
-    {
-        // Handle other button types if needed
-        // others should be handled in the derived classes
-    }
+    _display->AppendToDisplay(_button);
+}
+
+/**
+ * @brief Handle the resize event to update the font size!
+ * @param event The resize event
+ */
+void CalcButtonBase::OnResize(wxSizeEvent& event)
+{
+    UpdateFontSize();
+    Refresh();
 }
 
 #pragma endregion
@@ -158,17 +149,6 @@ void CalcButtonBase::UpdateFontSize()
     _lastLabel = _button.Label; // this should never change but for future me...
 
     _cachedFontSize = GetFontSizeForButton(size);
-}
-
-/**
- * @brief Handle the resize event to update the font size!
- * @param event The resize event
- */
-void CalcButtonBase::OnResize(wxSizeEvent& event)
-{
-    UpdateFontSize();
-    Refresh();
-    event.Skip();
 }
 
 /**
