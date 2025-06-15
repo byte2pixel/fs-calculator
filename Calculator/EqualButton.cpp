@@ -2,13 +2,13 @@
 #include "Utility.h"
 
 wxBEGIN_EVENT_TABLE(EqualButton, CalcButtonBase)
-    EVT_BUTTON(KEYPAD_EQUAL_ID, EqualButton::OnClick)
+    EVT_LEFT_UP(EqualButton::OnClick)
 wxEND_EVENT_TABLE()
 
 EqualButton::EqualButton(wxFrame* frame, const ButtonData& data, CalculatorDisplay* display)
     : CalcButtonBase(frame, data, display) {}
 
-void EqualButton::OnClick(wxCommandEvent& event)
+void EqualButton::OnClick(wxMouseEvent& event)
 {
     if (_display)
     {

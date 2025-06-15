@@ -11,7 +11,7 @@ public:
     EqualButton(EqualButton&&) = delete;
     EqualButton& operator=(EqualButton&&) = delete;
 
-    void OnClick(wxCommandEvent& event) override;
+    void OnClick(wxMouseEvent& event) override;
 
     wxDECLARE_EVENT_TABLE();
 };

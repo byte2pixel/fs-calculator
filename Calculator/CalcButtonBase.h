@@ -5,7 +5,7 @@
 #include <wx/wx.h>
 
 
-class CalcButtonBase : public wxButton
+class CalcButtonBase : public wxPanel
 {
 private:
     ButtonData _button;
@@ -24,7 +24,7 @@ protected:
      * @note This is a virtual function that can be overridden in derived classes.
      * For example the EqualButton will override this to calculate the result.
      */
-    virtual void OnClick(wxCommandEvent& event);
+    virtual void OnClick(wxMouseEvent& event);
 public:
     CalcButtonBase(wxFrame *frame, const ButtonData& button, CalculatorDisplay *display);
     ~CalcButtonBase() override = default;

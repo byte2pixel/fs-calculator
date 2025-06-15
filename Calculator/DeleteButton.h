@@ -12,7 +12,7 @@ public:
     DeleteButton(DeleteButton&&) = delete;
     DeleteButton& operator=(DeleteButton&&) = delete;
 
-    void OnClick(wxCommandEvent& event) override;
+    void OnClick(wxMouseEvent& event) override;
 
     wxDECLARE_EVENT_TABLE();
 };

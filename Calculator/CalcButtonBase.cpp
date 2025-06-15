@@ -3,12 +3,12 @@
 #include "wx/graphics.h"
 #include "wx/dcbuffer.h"
 
-wxBEGIN_EVENT_TABLE(CalcButtonBase, wxButton)
+wxBEGIN_EVENT_TABLE(CalcButtonBase, wxPanel)
     EVT_PAINT(CalcButtonBase::OnCustomPaint)
     EVT_SIZE(CalcButtonBase::OnResize)
     EVT_ENTER_WINDOW(CalcButtonBase::OnMouseEnter)
     EVT_LEAVE_WINDOW(CalcButtonBase::OnMouseLeave)
-    EVT_BUTTON(wxID_ANY, CalcButtonBase::OnClick) // Catch all button click events
+    EVT_LEFT_UP(CalcButtonBase::OnClick) // Catch all button click events
 wxEND_EVENT_TABLE()
 
 #pragma region Font Size Breakpoints
@@ -31,34 +31,35 @@ static constexpr int NumBreakpoints = sizeof(FontBreakpoints) / sizeof(FontSizeB
 #pragma endregion
 
 CalcButtonBase::CalcButtonBase(wxFrame* frame, const ButtonData& button,
-                               CalculatorDisplay* display) : wxButton(frame, button.Id, "?", wxDefaultPosition, wxDefaultSize, wxBORDER_NONE),
+                               CalculatorDisplay* display) : wxPanel(frame, button.Id, wxDefaultPosition, wxDefaultSize),
                                                              _button(button), _display(display)
 {
-    wxButton::SetBackgroundStyle(wxBG_STYLE_PAINT);
-    wxButton::SetMinSize(wxSize(100,100)); // ensures the buttons are bigger than just the text size.
+    UpdateFontSize();
+    wxPanel::SetFont(wxFont(_cachedFontSize, wxFONTFAMILY_DEFAULT, wxFONTSTYLE_NORMAL, wxFONTWEIGHT_BOLD));
+    wxPanel::SetBackgroundStyle(wxBG_STYLE_PAINT);
+    wxPanel::SetMinSize(wxSize(100,100)); // ensures the buttons are bigger than just the text size.
     switch (_button.Type)
     {
         case BUTTON_TYPE::NUMBER:
         case BUTTON_TYPE::DECIMAL:
         case BUTTON_TYPE::NEGATE:
-            this->wxButton::SetBackgroundColour(wxColor(40, 40, 40));
+            wxPanel::SetBackgroundColour(wxColor(40, 40, 40));
             break;
         case BUTTON_TYPE::BINARY_OPERATOR:
         case BUTTON_TYPE::UNARY_OPERATOR:
         case BUTTON_TYPE::CLEAR:
         case BUTTON_TYPE::BACKSPACE:
-            this->wxButton::SetBackgroundColour(wxColor(28, 28, 28));
+            wxPanel::SetBackgroundColour(wxColor(28, 28, 28));
             break;
         case BUTTON_TYPE::EQUAL:
-            this->wxButton::SetBackgroundColour(wxColour(45, 145, 201));
+            wxPanel::SetBackgroundColour(wxColour(45, 145, 201));
             break;
         case BUTTON_TYPE::UNKNOWN:
-            this->wxButton::SetBackgroundColour(wxColor(0, 255, 0));
+            wxPanel::SetBackgroundColour(wxColor(0, 255, 0));
             break;
     }
-    this->wxButton::SetForegroundColour(wxColour(43, 210, 171));
-    UpdateFontSize();
-    this->wxButton::Layout();
+    wxPanel::SetForegroundColour(wxColour(43, 210, 171));
+    wxPanel::Layout();
 }
 
 #pragma region Event Handlers
@@ -117,7 +118,7 @@ void CalcButtonBase::OnCustomPaint(wxPaintEvent& event)
     delete gc;
 }
 
-void CalcButtonBase::OnClick(wxCommandEvent& event)
+void CalcButtonBase::OnClick(wxMouseEvent& event)
 {
     _display->AppendToDisplay(_button);
 }
