@@ -3,11 +3,20 @@
 #include <map>
 #include <wx/string.h>
 #include "Utility.h"
+#include "mutex"
+#include "memory"
 
 
 class CalculatorProcessor
 {
 private:
+    static CalculatorProcessor* _instance;
+    static std::mutex _instanceMutex;
+
+protected:
+    CalculatorProcessor();
+    ~CalculatorProcessor();
+
     std::deque<Token> _holdingQueue;
     std::deque<Token> _outputQueue;
     wxString _equation = "";
@@ -17,12 +26,12 @@ private:
     [[nodiscard]] std::deque<Token> GetTokens();
 
 public:
-    CalculatorProcessor();
-    ~CalculatorProcessor();
     CalculatorProcessor(const CalculatorProcessor&) = delete;
     CalculatorProcessor& operator=(const CalculatorProcessor&) = delete;
     CalculatorProcessor(CalculatorProcessor&&) = delete;
     CalculatorProcessor& operator=(CalculatorProcessor&&) = delete;
+
+    static CalculatorProcessor *GetInstance();
 
     [[nodiscard]] wxString AddToEquation(const ButtonData& data);
     [[nodiscard]] wxString DeleteLastCharacter();

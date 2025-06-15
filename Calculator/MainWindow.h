@@ -6,7 +6,6 @@
 class MainWindow final : public wxFrame
 {
 private:
-    CalculatorProcessor* _equationProvider;
     CalculatorDisplay* _display;
 public:
     MainWindow();

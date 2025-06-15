@@ -8,11 +8,10 @@
 class CalculatorDisplay final : public wxTextCtrl
 {
 private:
-    CalculatorProcessor* _equationProvider = nullptr;
     bool _needsCleared = true;
     static wxString Sanitize(const wxString& input);
 public:
-    explicit CalculatorDisplay(wxFrame *frame, int id, CalculatorProcessor *equationProvider);
+    explicit CalculatorDisplay(wxFrame *frame, int id);
     ~CalculatorDisplay() override = default;
     void DeleteLastCharacter();
     void ClearDisplay();

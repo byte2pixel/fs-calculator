@@ -34,14 +34,13 @@ void ButtonFactory::CreateColumn3Buttons(wxFrame* frame, CalculatorDisplay* disp
     sizer->Add(CreateDecimalButton(frame, display), 1, wxEXPAND | wxALL, 2);
 }
 
-void ButtonFactory::CreateColumn4Buttons(wxFrame* frame, CalculatorDisplay* display, wxBoxSizer* sizer,
-                                         CalculatorProcessor* equationProvider)
+void ButtonFactory::CreateColumn4Buttons(wxFrame* frame, CalculatorDisplay* display, wxBoxSizer* sizer)
 {
     sizer->Add(CreateClearButton(frame, display), 1, wxEXPAND | wxALL, 2);
     sizer->Add(CreateDeleteButton(frame, display), 1, wxEXPAND | wxALL, 2);
     sizer->Add(CreateSubtractButton(frame, display), 1, wxEXPAND | wxALL, 2);
     sizer->Add(CreateAddButton(frame, display), 1, wxEXPAND | wxALL, 2);
-    sizer->Add(CreateEqualButton(frame, display, equationProvider), 2, wxEXPAND | wxALL, 2);
+    sizer->Add(CreateEqualButton(frame, display), 2, wxEXPAND | wxALL, 2);
 }
 
 wxButton* ButtonFactory::CreateButton(wxFrame* frame, const ButtonData& buttonData, CalculatorDisplay* display)
@@ -87,10 +86,10 @@ wxButton* ButtonFactory::CreateDivideButton(wxFrame* frame, CalculatorDisplay* d
     return CreateButton(frame, divideButtonData, display);
 }
 
-wxButton* ButtonFactory::CreateEqualButton(wxFrame* frame, CalculatorDisplay* display, CalculatorProcessor* equationProvider)
+wxButton* ButtonFactory::CreateEqualButton(wxFrame* frame, CalculatorDisplay* display)
 {
     const ButtonData equalButtonData = {.Id = KEYPAD_EQUAL_ID, .Value = "=", .Label = "=", .Type = BUTTON_TYPE::EQUAL};
-    return new EqualButton(frame, equalButtonData, display, equationProvider);
+    return new EqualButton(frame, equalButtonData, display);
 }
 
 wxButton* ButtonFactory::CreateClearButton(wxFrame* frame, CalculatorDisplay* display)

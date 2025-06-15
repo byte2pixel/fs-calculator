@@ -1,7 +1,50 @@
 #include "CalculatorProcessor.h"
-
 #include <wx/tokenzr.h>
 
+CalculatorProcessor* CalculatorProcessor::_instance = nullptr;
+std::mutex CalculatorProcessor::_instanceMutex;
+
+CalculatorProcessor* CalculatorProcessor::GetInstance()
+{
+    std::lock_guard lock(_instanceMutex);
+    if (_instance == nullptr)
+    {
+        _instance = new CalculatorProcessor();
+    }
+    return _instance;
+}
+
+CalculatorProcessor::CalculatorProcessor()
+{
+    _instance = nullptr;
+    _operatorMap = {
+        {"+", {1, 2}},
+        {"-", {1, 2}},
+        {"*", {2, 2}},
+        {"/", {2, 2}},
+        {"%", {2, 2}},
+        {"SIN", {4, 1}},
+        {"COS", {4, 1}},
+        {"TAN", {4, 1}},
+        {"+/-", {0, 1}}, // Special case for negation
+    };
+}
+
+CalculatorProcessor::~CalculatorProcessor()
+{
+    _outputQueue.clear();
+    _holdingQueue.clear();
+    _equation.clear();
+    _operatorMap.clear();
+    if (_instance)
+    {
+        delete _instance;
+        _instance = nullptr;
+    }
+}
+
+// TODO - this is a bit messy, refactor to make it cleaner.
+// TODO - Fix bug with using decimal with no leading digit.
 wxString CalculatorProcessor::AddToEquation(const ButtonData& data)
 {
     std::deque<Token> tokens = GetTokens();
@@ -192,29 +235,6 @@ std::deque<Token> CalculatorProcessor::GetTokens()
         tokens.push_back(newToken);
     }
     return tokens;
-}
-
-CalculatorProcessor::CalculatorProcessor()
-{
-    _operatorMap = {
-        {"+", {1, 2}},
-        {"-", {1, 2}},
-        {"*", {2, 2}},
-        {"/", {2, 2}},
-        {"%", {2, 2}},
-        {"SIN", {4, 1}},
-        {"COS", {4, 1}},
-        {"TAN", {4, 1}},
-        {"+/-", {0, 1}}, // Special case for negation
-    };
-}
-
-CalculatorProcessor::~CalculatorProcessor()
-{
-    _outputQueue.clear();
-    _holdingQueue.clear();
-    _equation.clear();
-    _operatorMap.clear();
 }
 
 wxString CalculatorProcessor::EvaluateExpression()

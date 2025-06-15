@@ -3,10 +3,8 @@
 
 class EqualButton final : public CalcButtonBase
 {
-private:
-    CalculatorProcessor* _equationProvider = nullptr;
 public:
-    EqualButton(wxFrame* frame, const ButtonData& data, CalculatorDisplay* display, CalculatorProcessor* equationProvider);
+    EqualButton(wxFrame* frame, const ButtonData& data, CalculatorDisplay* display);
     ~EqualButton() override = default;
     EqualButton(const EqualButton&) = delete;
     EqualButton& operator=(const EqualButton&) = delete;

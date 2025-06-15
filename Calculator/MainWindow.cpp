@@ -6,19 +6,11 @@
 
 MainWindow::MainWindow() : wxFrame(nullptr, wxID_ANY, "Mel's Calculator")
 {
-    _equationProvider = new CalculatorProcessor();
     _display = nullptr;
 }
 
 MainWindow::~MainWindow()
 {
-    // Clean up resources if needed
-    // Note: wxWidgets handles most cleanup automatically
-    if (_equationProvider)
-    {
-        delete _equationProvider;
-        _equationProvider = nullptr;
-    }
     if (_display)
     {
         delete _display;
@@ -34,7 +26,7 @@ void MainWindow::Initialize()
     this->SetBackgroundColour(*wxBLACK);
     wxBoxSizer *topSizer = new wxBoxSizer(wxVERTICAL);
     wxBoxSizer *bottomSizer = new wxBoxSizer(wxHORIZONTAL);
-    _display = new CalculatorDisplay(this, DISPLAY_ID, _equationProvider);
+    _display = new CalculatorDisplay(this, DISPLAY_ID);
     topSizer->Add(_display, 0, wxEXPAND | wxALL, 2);
     topSizer->Add(bottomSizer, 1, wxEXPAND | wxALL, 2);
     wxBoxSizer *column1Sizer = new wxBoxSizer(wxVERTICAL);
@@ -45,7 +37,7 @@ void MainWindow::Initialize()
     ButtonFactory::CreateColumn1Buttons(this, _display, column1Sizer);
     ButtonFactory::CreateColumn2Buttons(this, _display, column2Sizer);
     ButtonFactory::CreateColumn3Buttons(this, _display, column3Sizer);
-    ButtonFactory::CreateColumn4Buttons(this, _display, column4Sizer, _equationProvider);
+    ButtonFactory::CreateColumn4Buttons(this, _display, column4Sizer);
 
     bottomSizer->Add(column1Sizer, 1, wxEXPAND | wxALL, 0);
     bottomSizer->Add(column2Sizer, 1, wxEXPAND | wxALL, 0);

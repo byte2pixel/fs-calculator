@@ -12,26 +12,24 @@ wxString CalculatorDisplay::Sanitize(const wxString& input)
     return sanitized;
 }
 
-CalculatorDisplay::CalculatorDisplay(wxFrame* frame, const int id, CalculatorProcessor* equationProvider) :
+CalculatorDisplay::CalculatorDisplay(wxFrame* frame, const int id) :
     wxTextCtrl(frame, id, "0", wxDefaultPosition, wxDefaultSize, wxTE_RIGHT | wxTE_READONLY)
 {
-    _equationProvider = equationProvider;
-
     _needsCleared = true;
-    _equationProvider->ClearEquation();
+    CalculatorProcessor::GetInstance()->ClearEquation();
     this->wxTextCtrl::SetFont(wxFont(24, wxFONTFAMILY_DEFAULT, wxFONTSTYLE_NORMAL, wxFONTWEIGHT_BOLD));
     this->wxTextCtrl::SetMaxLength(24);
 }
 
 void CalculatorDisplay::DeleteLastCharacter()
 {
-    const wxString label = _equationProvider->DeleteLastCharacter();
+    const wxString label = CalculatorProcessor::GetInstance()->DeleteLastCharacter();
     this->SetValue(Sanitize(label));
 }
 
 void CalculatorDisplay::ClearDisplay()
 {
-    _equationProvider->ClearEquation();
+    CalculatorProcessor::GetInstance()->ClearEquation();
     _needsCleared = true;
     this->SetValue("0");
 }
@@ -46,13 +44,13 @@ void CalculatorDisplay::AppendToDisplay(const ButtonData& button)
         }
     }
     _needsCleared = false;
-    const wxString label = Sanitize(_equationProvider->AddToEquation(button));
+    const wxString label = Sanitize(CalculatorProcessor::GetInstance()->AddToEquation(button));
     this->SetValue(label);
 }
 
 void CalculatorDisplay::SetSolved(const wxString& result)
 {
     this->SetValue(result);
-    _equationProvider->SetEquation(result);
+    CalculatorProcessor::GetInstance()->SetEquation(result);
     _needsCleared = true;
 }
