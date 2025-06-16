@@ -3,6 +3,7 @@
 
 CalculatorProcessor* CalculatorProcessor::_instance = nullptr;
 std::mutex CalculatorProcessor::_instanceMutex;
+std::map<wxString, Operator> CalculatorProcessor::_operatorMap;
 
 CalculatorProcessor* CalculatorProcessor::GetInstance()
 {
@@ -18,15 +19,12 @@ void CalculatorProcessor::HandleNumberOrDecimal(const ButtonData& data, std::deq
 {
     if (tokens.empty() || tokens.back().IsOperator())
     {
-        Token newToken;
-        newToken.Type = Token::TYPE::NUMBER;
-        newToken.Value = data.IsDecimal() ? "0" + data.Value : data.Value;
-        tokens.push_back(newToken);
+        const auto value = data.IsDecimal() ? "0" + data.Value : data.Value;
+        tokens.push_back(CreateNumberToken(value));
     }
     else if (tokens.back().IsNumber())
     {
-        Token& lastToken = tokens.back();
-        if (lastToken.Value == "0" && !data.IsDecimal())
+        if (Token& lastToken = tokens.back(); lastToken.Value == "0" && !data.IsDecimal())
             lastToken.Value = data.Value;
         else
             lastToken.Value += data.Value;
@@ -37,10 +35,7 @@ void CalculatorProcessor::HandleBinaryOperator(const ButtonData& data, std::dequ
 {
     if (tokens.empty())
     {
-        Token zeroToken;
-        zeroToken.Type = Token::TYPE::NUMBER;
-        zeroToken.Value = "0";
-        tokens.push_back(zeroToken);
+        tokens.push_back(CreateNumberToken("0"));
     }
 
     if (tokens.back().IsOperator())
@@ -64,7 +59,7 @@ void CalculatorProcessor::HandleUnaryOperator(const ButtonData& data, std::deque
         if (const auto it = tokens.end() - 2; it->IsNumber())
         {
             const Token result = SolveUnary(*it, data.Value);
-            *it = result;
+            tokens.push_back(result);
         }
     }
 }
@@ -76,16 +71,14 @@ void CalculatorProcessor::HandleNegation(std::deque<Token>& tokens)
 
     if (tokens.back().IsNumber())
     {
-        Token& numberToken = tokens.back();
-        if (numberToken.Value.StartsWith("-"))
+        if (Token& numberToken = tokens.back(); numberToken.Value.StartsWith("-"))
             numberToken.Value = numberToken.Value.SubString(1, numberToken.Value.Length() - 1);
         else if (numberToken.Value != "0")
             numberToken.Value = "-" + numberToken.Value;
     }
     else if (tokens.back().IsOperator() && tokens.size() > 1)
     {
-        auto it = tokens.end() - 2;
-        if (it->IsNumber())
+        if (const auto it = tokens.end() - 2; it->IsNumber())
         {
             if (it->Value.StartsWith("-"))
                 it->Value = it->Value.SubString(1, it->Value.Length() - 1);
@@ -101,6 +94,14 @@ Token CalculatorProcessor::CreateOperatorToken(const wxString& operatorValue)
     token.Type = Token::TYPE::OPERATOR;
     token.Value = operatorValue;
     token.Operator = _operatorMap[operatorValue];
+    return token;
+}
+
+Token CalculatorProcessor::CreateNumberToken(const wxString& value)
+{
+    Token token;
+    token.Type = Token::TYPE::NUMBER;
+    token.Value = value;
     return token;
 }
 
@@ -198,7 +199,7 @@ wxString CalculatorProcessor::DeleteLastCharacter()
     return _equation;
 }
 
-std::deque<Token> CalculatorProcessor::GetTokens()
+std::deque<Token> CalculatorProcessor::GetTokens() const
 {
     wxStringTokenizer tokenizer(_equation);
     std::deque<Token> tokens;
@@ -206,25 +207,21 @@ std::deque<Token> CalculatorProcessor::GetTokens()
     {
         wxString token = tokenizer.GetNextToken();
         double value;
-        Token newToken;
         if (token.ToDouble(&value))
         {
-            newToken.Type = Token::TYPE::NUMBER;
-            newToken.Value = token;
+            tokens.push_back(CreateNumberToken(token));
         }
         else if (_operatorMap.contains(token))
         {
-            const Operator& newOperator = _operatorMap[token];
-            newToken.Type = Token::TYPE::OPERATOR;
-            newToken.Value = token;
-            newToken.Operator = newOperator;
+            tokens.push_back(CreateOperatorToken(token));
         }
         else
         {
+            Token newToken;
             newToken.Type = Token::TYPE::UNKNOWN;
             newToken.Value = token; // Keep the unknown token as is
+            tokens.push_back(newToken);
         }
-        tokens.push_back(newToken);
     }
     return tokens;
 }
