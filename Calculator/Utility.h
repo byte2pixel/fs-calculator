@@ -68,6 +68,17 @@ struct ButtonData
     wxString Value;
     wxString Label;
     BUTTON_TYPE Type = BUTTON_TYPE::NUMBER;
+
+    [[nodiscard]] bool IsNumber() const { return Type == BUTTON_TYPE::NUMBER; }
+    [[nodiscard]] bool IsDecimal() const { return Type == BUTTON_TYPE::DECIMAL; }
+    [[nodiscard]] bool IsClear() const { return Type == BUTTON_TYPE::CLEAR; }
+    [[nodiscard]] bool IsBackspace() const { return Type == BUTTON_TYPE::BACKSPACE; }
+    [[nodiscard]] bool IsNegate() const { return Type == BUTTON_TYPE::NEGATE; }
+    [[nodiscard]] bool IsUnary() const { return Type == BUTTON_TYPE::UNARY_OPERATOR; }
+    [[nodiscard]] bool IsBinary() const { return Type == BUTTON_TYPE::BINARY_OPERATOR; }
+    [[nodiscard]] bool IsEqual() const { return Type == BUTTON_TYPE::EQUAL; }
+
+    [[nodiscard]] bool IsUnknown() const { return Type == BUTTON_TYPE::UNKNOWN; }
 };
 
 struct Operator
@@ -88,26 +99,11 @@ struct Token
     TYPE Type = TYPE::UNKNOWN;
     Operator Operator;
 
-    [[nodiscard]] bool IsOperator() const
-    {
-        return Type == TYPE::OPERATOR;
-    }
-    [[nodiscard]] bool IsBinary() const
-    {
-        return Type == TYPE::OPERATOR && Operator.AppliesTo == 2;
-    }
-    [[nodiscard]] bool IsUnary() const
-    {
-        return Type == TYPE::OPERATOR && Operator.AppliesTo == 1;
-    }
-    [[nodiscard]] bool IsUnknown() const
-    {
-        return Type == TYPE::UNKNOWN;
-    }
-    [[nodiscard]] bool IsNumber() const
-    {
-        return Type == TYPE::NUMBER;
-    }
+    [[nodiscard]] bool IsOperator() const { return Type == TYPE::OPERATOR; }
+    [[nodiscard]] bool IsBinary() const { return Type == TYPE::OPERATOR && Operator.AppliesTo == 2; }
+    [[nodiscard]] bool IsUnary() const { return Type == TYPE::OPERATOR && Operator.AppliesTo == 1; }
+    [[nodiscard]] bool IsUnknown() const { return Type == TYPE::UNKNOWN; }
+    [[nodiscard]] bool IsNumber() const { return Type == TYPE::NUMBER; }
 };
 
 namespace FontUtils

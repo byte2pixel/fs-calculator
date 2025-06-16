@@ -14,6 +14,112 @@ CalculatorProcessor* CalculatorProcessor::GetInstance()
     return _instance;
 }
 
+void CalculatorProcessor::HandleNumberOrDecimal(const ButtonData& data, std::deque<Token>& tokens)
+{
+    if (tokens.empty() || tokens.back().IsOperator())
+    {
+        Token newToken;
+        newToken.Type = Token::TYPE::NUMBER;
+        newToken.Value = data.IsDecimal() ? "0" + data.Value : data.Value;
+        tokens.push_back(newToken);
+    }
+    else if (tokens.back().IsNumber())
+    {
+        Token& lastToken = tokens.back();
+        if (lastToken.Value == "0" && !data.IsDecimal())
+            lastToken.Value = data.Value;
+        else
+            lastToken.Value += data.Value;
+    }
+}
+
+void CalculatorProcessor::HandleBinaryOperator(const ButtonData& data, std::deque<Token>& tokens)
+{
+    if (tokens.empty())
+    {
+        Token zeroToken;
+        zeroToken.Type = Token::TYPE::NUMBER;
+        zeroToken.Value = "0";
+        tokens.push_back(zeroToken);
+    }
+
+    if (tokens.back().IsOperator())
+        tokens.back() = CreateOperatorToken(data.Value);
+    else
+        tokens.push_back(CreateOperatorToken(data.Value));
+}
+
+void CalculatorProcessor::HandleUnaryOperator(const ButtonData& data, std::deque<Token>& tokens)
+{
+    if (tokens.empty())
+        return; // Nothing to apply to
+
+    if (tokens.back().IsNumber())
+    {
+        const Token result = SolveUnary(tokens.back(), data.Value);
+        tokens.back() = result;
+    }
+    else if (tokens.size() > 1)
+    {
+        if (const auto it = tokens.end() - 2; it->IsNumber())
+        {
+            const Token result = SolveUnary(*it, data.Value);
+            *it = result;
+        }
+    }
+}
+
+void CalculatorProcessor::HandleNegation(std::deque<Token>& tokens)
+{
+    if (tokens.empty())
+        return;
+
+    if (tokens.back().IsNumber())
+    {
+        Token& numberToken = tokens.back();
+        if (numberToken.Value.StartsWith("-"))
+            numberToken.Value = numberToken.Value.SubString(1, numberToken.Value.Length() - 1);
+        else if (numberToken.Value != "0")
+            numberToken.Value = "-" + numberToken.Value;
+    }
+    else if (tokens.back().IsOperator() && tokens.size() > 1)
+    {
+        auto it = tokens.end() - 2;
+        if (it->IsNumber())
+        {
+            if (it->Value.StartsWith("-"))
+                it->Value = it->Value.SubString(1, it->Value.Length() - 1);
+            else if (it->Value != "0")
+                it->Value = "-" + it->Value;
+        }
+    }
+}
+
+Token CalculatorProcessor::CreateOperatorToken(const wxString& operatorValue)
+{
+    Token token;
+    token.Type = Token::TYPE::OPERATOR;
+    token.Value = operatorValue;
+    token.Operator = _operatorMap[operatorValue];
+    return token;
+}
+
+void CalculatorProcessor::RebuildEquationFromTokens(const std::deque<Token>& tokens)
+{
+    _equation.clear();
+
+    for (const auto& token : tokens)
+    {
+        if (!_equation.IsEmpty())
+            _equation += " ";
+
+        _equation += token.Value;
+    }
+
+    if (_equation.IsEmpty())
+        _equation = "0";
+}
+
 CalculatorProcessor::CalculatorProcessor()
 {
     _instance = nullptr;
@@ -43,144 +149,20 @@ CalculatorProcessor::~CalculatorProcessor()
     }
 }
 
-// TODO - this is a bit messy, refactor to make it cleaner.
 void CalculatorProcessor::AddToEquation(const ButtonData& data)
 {
     std::deque<Token> tokens = GetTokens();
-    Token lastToken = tokens.back();
-    tokens.pop_back(); // remove the last token for now...
 
-    if (data.Type == BUTTON_TYPE::NEGATE)
-    {
-        if (lastToken.IsNumber() || lastToken.IsUnknown())
-        {
-            Token newToken;
-            newToken.Type = Token::TYPE::NUMBER;
-            newToken.Value = lastToken.Value;
-            if (lastToken.Value.StartsWith("-"))
-            {
-                newToken.Value = lastToken.Value.SubString(1, lastToken.Value.Length() - 1);
-            }
-            else if (lastToken.Value != "0")
-            {
-                newToken.Value = "-" + lastToken.Value;
-            }
-            tokens.push_back(newToken);
-        }
-        else if (lastToken.IsOperator())
-        {
-            // negate the previous number and add it to the equation
-            Token previousNumber = tokens.back();
-            tokens.pop_back();
-            Token newToken;
-            newToken.Type = Token::TYPE::NUMBER;
-            newToken.Value = "-" + previousNumber.Value;
-            tokens.push_back(newToken);
-        }
-        else
-        {
-            // TODO not sure....
-        }
-    }
-    else if (data.Type == BUTTON_TYPE::BINARY_OPERATOR)
-    {
-        if (lastToken.IsBinary())
-        {
-            // replace the last operator with the new one
-            Token newToken;
-            newToken.Type = Token::TYPE::OPERATOR;
-            newToken.Value = data.Value;
-            newToken.Operator = _operatorMap[data.Value];
-            tokens.push_back(newToken);
-        }
-        else
-        {
-            tokens.push_back(lastToken);
-            Token newToken;
-            newToken.Type = Token::TYPE::OPERATOR;
-            newToken.Value = data.Value;
-            newToken.Operator = _operatorMap[data.Value];
-            tokens.push_back(newToken);
-        }
-    }
-    else if (data.Type == BUTTON_TYPE::UNARY_OPERATOR)
-    {
-        if (lastToken.IsNumber())
-        {
-            // solve the last number with the unary operator
-            // put this toke and the number into the queue and solve
-            Token solvedUnary = SolveUnary(lastToken, data.Value);
-            tokens.push_back(solvedUnary);
-        }
-        else
-        {
-            // skip the operator and apply to the token before it
-            if (tokens.empty())
-            {
-                return; // nothing to apply to
-            }
-            Token previousToken = tokens.back();
-            tokens.pop_back();
-            Token solvedUnary = SolveUnary(previousToken, data.Value);
-            tokens.push_back(previousToken);
-            tokens.push_back(lastToken);
-            tokens.push_back(solvedUnary);
-        }
-    }
-    else if (data.Type == BUTTON_TYPE::EQUAL)
-    {
-        // If the last token is an operator, remove it
-        if (lastToken.IsOperator())
-        {
-            tokens.pop_back();
-        }
-    }
-    else if (data.Type == BUTTON_TYPE::NUMBER || data.Type == BUTTON_TYPE::DECIMAL)
-    {
-        // If the last token is a number, append to it
-        if (lastToken.IsNumber())
-        {
-            if (lastToken.Value != "0")
-            {
-                lastToken.Value.append(data.Value);
-                tokens.push_back(lastToken);
-            }
-            else
-            {
-                Token newToken;
-                newToken.Type = Token::TYPE::NUMBER;
-                newToken.Value = data.Value;
-                tokens.push_back(newToken);
-            }
-        }
-        else
-        {
-            Token newToken;
-            newToken.Type = Token::TYPE::NUMBER;
-            if (data.Type == BUTTON_TYPE::DECIMAL)
-            {
-                newToken.Value = "0" + data.Value; // Start with 0 if it's a decimal
-            }
-            else
-            {
-                newToken.Value = data.Value; // Just the number
-            }
-            tokens.push_back(lastToken);
-            tokens.push_back(newToken);
-        }
-    }
+    if (data.IsNumber() || data.IsDecimal())
+        HandleNumberOrDecimal(data, tokens);
+    else if (data.IsBinary())
+        HandleBinaryOperator(data, tokens);
+    else if (data.IsUnary())
+        HandleUnaryOperator(data, tokens);
+    else if (data.IsNegate())
+        HandleNegation(tokens);
 
-    _equation.clear();
-    while (!tokens.empty())
-    {
-        Token token = tokens.front();
-        tokens.pop_front();
-        _equation.append(token.Value);
-        if (!tokens.empty())
-        {
-            _equation.append(" ");
-        }
-    }
+    RebuildEquationFromTokens(tokens);
 }
 
 void CalculatorProcessor::ClearEquation()
@@ -316,9 +298,11 @@ wxString CalculatorProcessor::Solve()
         }
         else if (output.IsOperator())
         {
-            if (solutionStack.size() < output.Operator.AppliesTo)
+            if (!solutionStack.empty() && solutionStack.size() < output.Operator.AppliesTo)
             {
-                return "Error";
+                // this handles situations like "5+" which is 10 or "9+9+" which is 36
+                // mimics how Windows calculator works and some others I tested.
+                solutionStack.push_front(solutionStack.front());
             }
 
             if (output.IsBinary())
@@ -395,7 +379,7 @@ Token CalculatorProcessor::SolveUnary(const Token& operand, const wxString& oper
     _outputQueue.push_back(operand);
     _outputQueue.push_back(operatorToken);
 
-    wxString result = Solve();
+    const wxString result = Solve();
 
     Token resultToken;
     resultToken.Type = Token::TYPE::NUMBER;

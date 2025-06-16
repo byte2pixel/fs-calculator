@@ -13,6 +13,12 @@ private:
     static CalculatorProcessor* _instance;
     static std::mutex _instanceMutex;
 
+    static void HandleNumberOrDecimal(const ButtonData& data, std::deque<Token>& tokens);
+    void HandleBinaryOperator(const ButtonData& data, std::deque<Token>& tokens);
+    void HandleUnaryOperator(const ButtonData& data, std::deque<Token>& tokens);
+    static void HandleNegation(std::deque<Token>& tokens);
+    Token CreateOperatorToken(const wxString& operatorValue);
+    void RebuildEquationFromTokens(const std::deque<Token>& tokens);
 protected:
     CalculatorProcessor();
     ~CalculatorProcessor();
