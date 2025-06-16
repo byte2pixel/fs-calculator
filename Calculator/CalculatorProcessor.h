@@ -59,10 +59,31 @@ private:
      * or if the last token is an operator it will apply the unary operator to the previous number.
      */
     void HandleUnaryOperator(const ButtonData& data, std::deque<Token>& tokens);
+    /**
+     * Rebuilds the equation string from the current tokens.
+     * @param tokens The deque of tokens representing the current equation.
+     * @note This will clear the current equation and rebuild it from the tokens.
+     * This is in case the equation is modified directly, like when a unary operator is applied.
+     */
     void RebuildEquationFromTokens(const std::deque<Token>& tokens);
+    /**
+     * Solves the equation represented by the current tokens.
+     * @return The result of the equation as a string.
+     * @note This will evaluate the expression using the Shunting Yard algorithm and return the result.
+     */
     wxString Solve();
+    /**
+     * Solves a unary operation on a given operand.
+     * @param operand The operand to apply the unary operation to.
+     * @param operatorValue The operator to apply (e.g., "SIN", "COS", "TAN").
+     * @return A Token representing the result of the unary operation.
+     */
     Token SolveUnary(const Token& operand, const wxString& operatorValue);
-    std::deque<Token> GetTokens() const;
+    /**
+     * Tokenizes the current equation string into a deque of tokens.
+     * @return A deque of tokens representing the current equation.
+     */
+    [[nodiscard]] std::deque<Token> GetTokens() const;
 protected:
     CalculatorProcessor();
     ~CalculatorProcessor();
@@ -74,10 +95,37 @@ public:
 
     static CalculatorProcessor *GetInstance();
 
+    /**
+     * Adds a button's data to the current equation.
+     * @param data The button data to add to the equation.
+     */
     void AddToEquation(const ButtonData& data);
+    /**
+     * Clears the current equation.
+     * @note This will reset the equation to "0".
+     */
     void ClearEquation();
+    /**
+     * Sets the current equation to a specific string.
+     * @param equation The equation to set.
+     * @note this is used by the display to set the equation directly,
+     * for when the equal button is pressed so the next equation starts from the result.
+     */
     void SetEquation(const wxString& equation);
+    /**
+     * Gets the current equation as a string.
+     * @return The current equation.
+     * @note this equation has is not sanitized and will contain spaces between tokens.
+     */
     [[nodiscard]] wxString GetEquation() const;
+    /**
+     * Deletes the last character from the current equation.
+     * @return The updated equation after deletion.
+     */
     wxString DeleteLastCharacter();
+    /**
+     * Evaluates the current equation and returns the result.
+     * @return The result of the evaluation as a string.
+     */
     wxString EvaluateExpression();
 };
