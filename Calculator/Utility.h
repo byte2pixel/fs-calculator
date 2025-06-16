@@ -1,5 +1,24 @@
 #pragma once
 #include <crtdbg.h>
+#include <wx/gdicmn.h>
+
+/**
+ * @brief Memory leak detector code from previous FS classes.
+ */
+inline void MemoryLeakDetector()
+{
+#if defined _MSC_VER && defined _DEBUG
+
+    // Change this number to the line number the Output window shows you
+    // to follow a memory leak. Put -1 to disable.
+#define MEMORY_LEAK_LINE (-1)
+
+    _CrtSetDbgFlag(_CRTDBG_ALLOC_MEM_DF | _CRTDBG_LEAK_CHECK_DF);
+    _CrtSetReportMode(_CRT_WARN, _CRTDBG_MODE_DEBUG);
+    _CrtSetBreakAlloc(MEMORY_LEAK_LINE);
+
+#endif
+}
 
 enum : uint16_t
 {
@@ -91,20 +110,40 @@ struct Token
     }
 };
 
-/**
- * @brief Memory leak detector code from previous FS classes.
- */
-inline void MemoryLeakDetector()
+namespace FontUtils
 {
-    #if defined _MSC_VER && defined _DEBUG
+    struct FontSizeBreakpoint {
+        int MinSize;    // Minimum of width or height
+        int FontSize;
+    };
 
-        // Change this number to the line number the Output window shows you
-        // to follow a memory leak. Put -1 to disable.
-        #define MEMORY_LEAK_LINE (-1)
+    // Font size breakpoints for responsive text
+    static const FontSizeBreakpoint FontBreakpoints[] = {
+        {0,   18},
+        {80,  24},
+        {100, 32},
+        {120, 40},
+        {140, 48}
+    };
 
-        _CrtSetDbgFlag(_CRTDBG_ALLOC_MEM_DF | _CRTDBG_LEAK_CHECK_DF);
-        _CrtSetReportMode(_CRT_WARN, _CRTDBG_MODE_DEBUG);
-        _CrtSetBreakAlloc(MEMORY_LEAK_LINE);
+    static constexpr int NumBreakpoints = sizeof(FontBreakpoints) / sizeof(FontSizeBreakpoint);
 
-    #endif
+    /**
+     * @brief Get the appropriate font size based on control dimensions
+     * @param size The size of the control
+     * @return The font size to use
+     */
+    inline int GetResponsiveFontSize(const wxSize& size) {
+        const int minDim = std::min(size.GetWidth(), size.GetHeight());
+        int fontSize = FontBreakpoints[0].FontSize;
+
+        for (int i = 0; i < NumBreakpoints; i++) {
+            if (minDim >= FontBreakpoints[i].MinSize) {
+                fontSize = FontBreakpoints[i].FontSize;
+            } else {
+                break;
+            }
+        }
+        return fontSize;
+    }
 }

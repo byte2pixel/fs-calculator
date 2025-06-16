@@ -44,8 +44,7 @@ CalculatorProcessor::~CalculatorProcessor()
 }
 
 // TODO - this is a bit messy, refactor to make it cleaner.
-// TODO - Fix bug with using decimal with no leading digit.
-wxString CalculatorProcessor::AddToEquation(const ButtonData& data)
+void CalculatorProcessor::AddToEquation(const ButtonData& data)
 {
     std::deque<Token> tokens = GetTokens();
     Token lastToken = tokens.back();
@@ -118,7 +117,7 @@ wxString CalculatorProcessor::AddToEquation(const ButtonData& data)
             // skip the operator and apply to the token before it
             if (tokens.empty())
             {
-                return _equation; // nothing to apply to
+                return; // nothing to apply to
             }
             Token previousToken = tokens.back();
             tokens.pop_back();
@@ -182,7 +181,6 @@ wxString CalculatorProcessor::AddToEquation(const ButtonData& data)
             _equation.append(" ");
         }
     }
-    return _equation;
 }
 
 void CalculatorProcessor::ClearEquation()
@@ -194,6 +192,11 @@ void CalculatorProcessor::ClearEquation()
 void CalculatorProcessor::SetEquation(const wxString& equation)
 {
     _equation = equation;
+}
+
+wxString CalculatorProcessor::GetEquation() const
+{
+    return _equation;
 }
 
 wxString CalculatorProcessor::DeleteLastCharacter()

@@ -11,25 +11,6 @@ wxBEGIN_EVENT_TABLE(CalcButtonBase, wxPanel)
     EVT_LEFT_UP(CalcButtonBase::OnClick) // Catch all button click events
 wxEND_EVENT_TABLE()
 
-#pragma region Font Size Breakpoints
-
-struct FontSizeBreakpoint {
-    int MinSize;    // Minimum of width or height
-    int FontSize;
-};
-
-static const FontSizeBreakpoint FontBreakpoints[] = {
-    {0,   18},
-    {80,  24},
-    {100, 32},
-    {120, 40},
-    {140, 48}
-};
-
-static constexpr int NumBreakpoints = sizeof(FontBreakpoints) / sizeof(FontSizeBreakpoint);
-
-#pragma endregion
-
 CalcButtonBase::CalcButtonBase(wxFrame* frame, const ButtonData& button,
                                CalculatorDisplay* display) : wxPanel(frame, button.Id, wxDefaultPosition, wxDefaultSize),
                                                              _button(button), _display(display)
@@ -149,24 +130,5 @@ void CalcButtonBase::UpdateFontSize()
     _lastSize = size;
     _lastLabel = _button.Label; // this should never change but for future me...
 
-    _cachedFontSize = GetFontSizeForButton(size);
-}
-
-/**
- * @brief Use the lookup table to determine the font size for the button based on the button size.
- * @param size The size of the button
- * @return The font size to use for the button
- */
-int CalcButtonBase::GetFontSizeForButton(const wxSize& size) {
-    const int minDim = std::min(size.GetWidth(), size.GetHeight());
-    int chosenFont = NumBreakpoints;
-    for (const auto [minSize, fontSize] : FontBreakpoints)
-    {
-        if (minDim >= minSize) {
-            chosenFont = fontSize;
-        } else {
-            break;
-        }
-    }
-    return chosenFont;
+    _cachedFontSize = FontUtils::GetResponsiveFontSize(size);
 }

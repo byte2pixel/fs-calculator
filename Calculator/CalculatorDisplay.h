@@ -1,15 +1,17 @@
 #pragma once
 #include <wx/wx.h>
-#include <wx/msw/textctrl.h>
-
 #include "CalculatorProcessor.h"
 #include "Utility.h"
 
-class CalculatorDisplay final : public wxTextCtrl
+class CalculatorDisplay final : public wxPanel
 {
 private:
+    int _cachedFontSize = 24;
+    wxSize _lastSize;
+    wxString _lastLabel;
     bool _needsCleared = true;
     static wxString Sanitize(const wxString& input);
+    void UpdateFontSize();
 public:
     explicit CalculatorDisplay(wxFrame *frame, int id);
     ~CalculatorDisplay() override = default;
@@ -23,4 +25,9 @@ public:
 
     void AppendToDisplay(const ButtonData& button);
     void SetSolved(const wxString& result);
+
+    void OnCustomPaint(wxPaintEvent& event);
+    void OnResize(wxSizeEvent& event);
+
+    wxDECLARE_EVENT_TABLE();
 };

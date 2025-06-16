@@ -33,9 +33,10 @@ public:
 
     static CalculatorProcessor *GetInstance();
 
-    [[nodiscard]] wxString AddToEquation(const ButtonData& data);
+    void AddToEquation(const ButtonData& data);
     [[nodiscard]] wxString DeleteLastCharacter();
     void ClearEquation();
     void SetEquation(const wxString& equation);
+    [[nodiscard]] wxString GetEquation() const;
     wxString EvaluateExpression();
 };

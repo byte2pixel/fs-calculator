@@ -1,9 +1,16 @@
 #include "wx/wx.h"
 #include <wx/gdicmn.h>
-#include <wx/textctrl.h>
-
 #include "CalculatorDisplay.h"
+
+#include <wx/dcbuffer.h>
+#include <wx/graphics.h>
+
 #include "Utility.h"
+
+wxBEGIN_EVENT_TABLE(CalculatorDisplay, wxPanel)
+    EVT_PAINT(CalculatorDisplay::OnCustomPaint)
+    EVT_SIZE(CalculatorDisplay::OnResize)
+wxEND_EVENT_TABLE()
 
 wxString CalculatorDisplay::Sanitize(const wxString& input)
 {
@@ -13,27 +20,28 @@ wxString CalculatorDisplay::Sanitize(const wxString& input)
 }
 
 CalculatorDisplay::CalculatorDisplay(wxFrame* frame, const int id) :
-    wxTextCtrl(frame, id, "0", wxDefaultPosition, wxDefaultSize, wxTE_RIGHT | wxTE_READONLY | wxNO_BORDER)
+    wxPanel(frame, id, wxDefaultPosition, wxDefaultSize)
 {
+    wxPanel::SetBackgroundStyle(wxBG_STYLE_PAINT);
+    wxPanel::SetMinSize(wxSize(50,50));
     _needsCleared = true;
     CalculatorProcessor::GetInstance()->ClearEquation();
-    this->wxTextCtrl::SetFont(wxFont(24, wxFONTFAMILY_DEFAULT, wxFONTSTYLE_NORMAL, wxFONTWEIGHT_BOLD));
-    this->wxTextCtrl::SetBackgroundColour(wxColour(18, 18, 18));
-    this->wxTextCtrl::SetForegroundColour(wxColour(43, 210, 171));
-    this->wxTextCtrl::SetMaxLength(24);
+    wxPanel::SetFont(wxFont(24, wxFONTFAMILY_DEFAULT, wxFONTSTYLE_NORMAL, wxFONTWEIGHT_BOLD));
+    wxPanel::SetBackgroundColour(wxColour(18, 18, 18));
+    wxPanel::SetForegroundColour(wxColour(43, 210, 171));
 }
 
 void CalculatorDisplay::DeleteLastCharacter()
 {
     const wxString label = CalculatorProcessor::GetInstance()->DeleteLastCharacter();
-    this->SetValue(Sanitize(label));
+    Refresh();
 }
 
 void CalculatorDisplay::ClearDisplay()
 {
     CalculatorProcessor::GetInstance()->ClearEquation();
     _needsCleared = true;
-    this->SetValue("0");
+    Refresh();
 }
 
 void CalculatorDisplay::AppendToDisplay(const ButtonData& button)
@@ -46,13 +54,61 @@ void CalculatorDisplay::AppendToDisplay(const ButtonData& button)
         }
     }
     _needsCleared = false;
-    const wxString label = Sanitize(CalculatorProcessor::GetInstance()->AddToEquation(button));
-    this->SetValue(label);
+    CalculatorProcessor::GetInstance()->AddToEquation(button);
+    Refresh();
 }
 
 void CalculatorDisplay::SetSolved(const wxString& result)
 {
-    this->SetValue(result);
     CalculatorProcessor::GetInstance()->SetEquation(result);
     _needsCleared = true;
+    Refresh();
+    Update();
+}
+
+void CalculatorDisplay::OnCustomPaint(wxPaintEvent& event)
+{
+    wxAutoBufferedPaintDC dc(this);
+    dc.Clear();
+    wxGraphicsContext* gc = wxGraphicsContext::Create(dc);
+    if (!gc)
+    {
+        wxMessageBox("Error: Cannot create graphics context");
+        return;
+    }
+    const int totalWidth = GetSize().GetWidth();
+    const int totalHeight = GetSize().GetHeight();
+    const wxColour bgColor = this->GetBackgroundColour();
+    gc->SetBrush(bgColor);
+    gc->SetPen(*wxTRANSPARENT_PEN);
+    gc->DrawRectangle(0, 0, totalWidth, totalHeight);
+    gc->SetFont(wxFont(_cachedFontSize, wxFONTFAMILY_DEFAULT, wxFONTSTYLE_NORMAL, wxFONTWEIGHT_BOLD), this->GetForegroundColour());
+    double textWidth, textHeight;
+    const wxString label = Sanitize(CalculatorProcessor::GetInstance()->GetEquation());
+    gc->GetTextExtent(label, &textWidth, &textHeight);
+    gc->DrawText(label, totalWidth - textWidth - 5, (totalHeight - textHeight) / 2);
+    delete gc;
+}
+
+void CalculatorDisplay::OnResize(wxSizeEvent& event)
+{
+    UpdateFontSize();
+    Refresh();
+}
+
+/**
+ * @brief Calculate the font size based on the button size and label.
+ * emulating a responsive design like material-ui buttons \,,/
+ */
+void CalculatorDisplay::UpdateFontSize()
+{
+    const wxSize size = GetClientSize();
+    const wxString label = CalculatorProcessor::GetInstance()->GetEquation();
+    if (size == _lastSize && label == _lastLabel)
+        return;
+
+    _lastSize = size;
+    _lastLabel = label; // this should never change but for future me...
+
+    _cachedFontSize = FontUtils::GetResponsiveFontSize(size);
 }

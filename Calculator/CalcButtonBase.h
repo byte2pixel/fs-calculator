@@ -14,7 +14,6 @@ private:
     wxString _lastLabel;
     bool _isMouseOver = false;
     void UpdateFontSize();
-    static int GetFontSizeForButton(const wxSize& size);
 protected:
     CalculatorDisplay *_display = nullptr;
     /**
