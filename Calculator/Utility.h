@@ -47,6 +47,9 @@ enum : uint16_t
     KEYPAD_NEGATE_ID = 10022,
 
     DISPLAY_ID = 20000,
+
+    MENU_OPTIONS_RADIANS = 30000,
+    MENU_OPTIONS_DEGREES = 30001,
 };
 
 enum class BUTTON_TYPE : uint8_t

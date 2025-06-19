@@ -24,6 +24,19 @@ MainWindow::~MainWindow()
 void MainWindow::Initialize()
 {
     this->SetBackgroundColour(wxColour(18,18,18));
+    // Create the menu bar and options menu
+    wxMenuBar* menuBar = new wxMenuBar();
+    wxMenu* optionsMenu = new wxMenu();
+    wxMenuItem* degreesMenuItem = new wxMenuItem(
+        optionsMenu, MENU_OPTIONS_DEGREES, "Degrees", "Use degrees for trigonometric functions", wxITEM_RADIO);
+    wxMenuItem* radianMenuItem = new wxMenuItem(
+        optionsMenu, MENU_OPTIONS_RADIANS, "Radians", "Use radians for trigonometric functions", wxITEM_RADIO);
+    optionsMenu->Append(degreesMenuItem);
+    optionsMenu->Append(radianMenuItem);
+    menuBar->Append(optionsMenu, "Options");
+    radianMenuItem->Check(true);
+    SetMenuBar(menuBar);
+
     wxBoxSizer *topSizer = new wxBoxSizer(wxVERTICAL);
     wxBoxSizer *bottomSizer = new wxBoxSizer(wxHORIZONTAL);
     _display = new CalculatorDisplay(this, DISPLAY_ID);
