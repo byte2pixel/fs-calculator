@@ -65,7 +65,6 @@ enum class BUTTON_TYPE : uint8_t
 struct ButtonData
 {
     int Id;
-    wxString Value;
     wxString Label;
     BUTTON_TYPE Type = BUTTON_TYPE::NUMBER;
 

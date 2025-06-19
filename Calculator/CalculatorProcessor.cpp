@@ -19,15 +19,15 @@ void CalculatorProcessor::HandleNumberOrDecimal(const ButtonData& data, std::deq
 {
     if (tokens.empty() || tokens.back().IsOperator())
     {
-        const auto value = data.IsDecimal() ? "0" + data.Value : data.Value;
+        const auto value = data.IsDecimal() ? "0" + data.Label : data.Label;
         tokens.push_back(CreateNumberToken(value));
     }
     else if (tokens.back().IsNumber())
     {
         if (Token& lastToken = tokens.back(); lastToken.Value == "0" && !data.IsDecimal())
-            lastToken.Value = data.Value;
+            lastToken.Value = data.Label;
         else
-            lastToken.Value += data.Value;
+            lastToken.Value += data.Label;
     }
 }
 
@@ -39,9 +39,9 @@ void CalculatorProcessor::HandleBinaryOperator(const ButtonData& data, std::dequ
     }
 
     if (tokens.back().IsOperator())
-        tokens.back() = CreateOperatorToken(data.Value);
+        tokens.back() = CreateOperatorToken(data.Label);
     else
-        tokens.push_back(CreateOperatorToken(data.Value));
+        tokens.push_back(CreateOperatorToken(data.Label));
 }
 
 void CalculatorProcessor::HandleUnaryOperator(const ButtonData& data, std::deque<Token>& tokens)
@@ -51,14 +51,14 @@ void CalculatorProcessor::HandleUnaryOperator(const ButtonData& data, std::deque
 
     if (tokens.back().IsNumber())
     {
-        const Token result = SolveUnary(tokens.back(), data.Value);
+        const Token result = SolveUnary(tokens.back(), data.Label);
         tokens.back() = result;
     }
     else if (tokens.size() > 1)
     {
         if (const auto it = tokens.end() - 2; it->IsNumber())
         {
-            const Token result = SolveUnary(*it, data.Value);
+            const Token result = SolveUnary(*it, data.Label);
             tokens.push_back(result);
         }
     }

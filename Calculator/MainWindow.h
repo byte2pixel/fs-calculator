@@ -1,7 +1,6 @@
 #pragma once
 #include "wx/wx.h"
 #include "CalculatorDisplay.h"
-#include "CalculatorProcessor.h"
 
 class MainWindow final : public wxFrame
 {

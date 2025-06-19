@@ -4,43 +4,104 @@
 #include "EqualButton.h"
 #include "DeleteButton.h"
 
+static const std::map<wxString, ButtonData> ButtonConfigs = {
+    {"add", {.Id = KEYPAD_ADD_ID, .Label = "+", .Type = BUTTON_TYPE::BINARY_OPERATOR}},
+    {"subtract", {.Id = KEYPAD_SUBTRACT_ID, .Label = "-", .Type = BUTTON_TYPE::BINARY_OPERATOR}},
+    {"multiply", {.Id = KEYPAD_MULTIPLY_ID, .Label = "*", .Type = BUTTON_TYPE::BINARY_OPERATOR}},
+    {"divide", {.Id = KEYPAD_DIVIDE_ID, .Label = "/", .Type = BUTTON_TYPE::BINARY_OPERATOR}},
+    {"modulo", {.Id = KEYPAD_MODULO_ID, .Label = "%", .Type = BUTTON_TYPE::BINARY_OPERATOR}},
+    {"equal", {.Id = KEYPAD_EQUAL_ID, .Label = "=", .Type = BUTTON_TYPE::EQUAL}},
+    {"clear", {.Id = KEYPAD_CLEAR_ID, .Label = "C", .Type = BUTTON_TYPE::CLEAR}},
+    {"delete", {.Id = KEYPAD_BACKSPACE_ID, .Label = "DEL", .Type = BUTTON_TYPE::BACKSPACE}},
+    {"negate", {.Id = KEYPAD_NEGATE_ID, .Label = "+/-", .Type = BUTTON_TYPE::NEGATE}},
+    {"cos", {.Id = KEYPAD_COS_ID, .Label = "COS", .Type = BUTTON_TYPE::UNARY_OPERATOR}},
+    {"sin", {.Id = KEYPAD_SIN_ID, .Label = "SIN", .Type = BUTTON_TYPE::UNARY_OPERATOR}},
+    {"tan", {.Id = KEYPAD_TAN_ID, .Label = "TAN", .Type = BUTTON_TYPE::UNARY_OPERATOR}},
+    {"decimal", {.Id = KEYPAD_DECIMAL_ID, .Label = ".", .Type = BUTTON_TYPE::DECIMAL}},
+    {"number_0", {.Id = KEYPAD_0_ID, .Label = "0", .Type = BUTTON_TYPE::NUMBER}},
+    {"number_1", {.Id = KEYPAD_1_ID, .Label = "1", .Type = BUTTON_TYPE::NUMBER}},
+    {"number_2", {.Id = KEYPAD_2_ID, .Label = "2", .Type = BUTTON_TYPE::NUMBER}},
+    {"number_3", {.Id = KEYPAD_3_ID, .Label = "3", .Type = BUTTON_TYPE::NUMBER}},
+    {"number_4", {.Id = KEYPAD_4_ID, .Label = "4", .Type = BUTTON_TYPE::NUMBER}},
+    {"number_5", {.Id = KEYPAD_5_ID, .Label = "5", .Type = BUTTON_TYPE::NUMBER}},
+    {"number_6", {.Id = KEYPAD_6_ID, .Label = "6", .Type = BUTTON_TYPE::NUMBER}},
+    {"number_7", {.Id = KEYPAD_7_ID, .Label = "7", .Type = BUTTON_TYPE::NUMBER}},
+    {"number_8", {.Id = KEYPAD_8_ID, .Label = "8", .Type = BUTTON_TYPE::NUMBER}},
+    {"number_9", {.Id = KEYPAD_9_ID, .Label = "9", .Type = BUTTON_TYPE::NUMBER}}
+};
+
+static const std::vector<ButtonLayoutData> Column1Layout = {
+    {.Name = "sin" },
+    {.Name = "modulo" },
+    {.Name = "number_7" },
+    {.Name = "number_4" },
+    {.Name = "number_1" },
+    {.Name = "negate" }
+};
+
+static const std::vector<ButtonLayoutData> Column2Layout = {
+    {.Name = "cos" },
+    {.Name = "divide" },
+    {.Name = "number_8" },
+    {.Name = "number_5" },
+    {.Name = "number_2" },
+    {.Name = "number_0" }
+};
+
+static const std::vector<ButtonLayoutData> Column3Layout = {
+    {.Name = "tan" },
+    {.Name = "multiply" },
+    {.Name = "number_9" },
+    {.Name = "number_6" },
+    {.Name = "number_3" },
+    {.Name = "decimal" }
+};
+
+static const std::vector<ButtonLayoutData> Column4Layout = {
+    {.Name = "clear" },
+    {.Name = "delete" },
+    {.Name = "subtract" },
+    {.Name = "add" },
+    {.Name = "equal", .Proportion = 2 }
+};
+
+void ButtonFactory::ApplyLayout(wxFrame* frame, CalculatorDisplay* display, wxBoxSizer* sizer,
+    const std::vector<ButtonLayoutData>& layoutData)
+{
+    for (const ButtonLayoutData& data : layoutData) {
+        if (wxPanel* button = CreateButtonByName(frame, data.Name, display)) {
+            sizer->Add(button, data.Proportion, wxEXPAND | wxALL, data.Border);
+        }
+    }
+}
+
 void ButtonFactory::CreateColumn1Buttons(wxFrame* frame, CalculatorDisplay* display, wxBoxSizer* sizer)
 {
-    sizer->Add(CreateSinButton(frame, display), 1, wxEXPAND | wxALL, 2);
-    sizer->Add(CreateNumberButton(frame, KEYPAD_MODULO_ID, "%", "%", BUTTON_TYPE::BINARY_OPERATOR, display), 1, wxEXPAND | wxALL, 2);
-    sizer->Add(CreateNumberButton(frame, KEYPAD_7_ID, "7", "7", BUTTON_TYPE::NUMBER, display), 1, wxEXPAND | wxALL, 2);
-    sizer->Add(CreateNumberButton(frame, KEYPAD_4_ID, "4", "4", BUTTON_TYPE::NUMBER, display), 1, wxEXPAND | wxALL, 2);
-    sizer->Add(CreateNumberButton(frame, KEYPAD_1_ID, "1", "1", BUTTON_TYPE::NUMBER, display), 1, wxEXPAND | wxALL, 2);
-    sizer->Add(CreateNegateButton(frame, display), 1, wxEXPAND | wxALL, 2);
+    ApplyLayout(frame, display, sizer, Column1Layout);
 }
 
 void ButtonFactory::CreateColumn2Buttons(wxFrame* frame, CalculatorDisplay* display, wxBoxSizer* sizer)
 {
-    sizer->Add(CreateCosButton(frame, display), 1, wxEXPAND | wxALL, 2);
-    sizer->Add(CreateDivideButton(frame, display), 1, wxEXPAND | wxALL, 2);
-    sizer->Add(CreateNumberButton(frame, KEYPAD_8_ID, "8", "8", BUTTON_TYPE::NUMBER, display), 1, wxEXPAND | wxALL, 2);
-    sizer->Add(CreateNumberButton(frame, KEYPAD_5_ID, "5", "5", BUTTON_TYPE::NUMBER, display), 1, wxEXPAND | wxALL, 2);
-    sizer->Add(CreateNumberButton(frame, KEYPAD_2_ID, "2", "2", BUTTON_TYPE::NUMBER, display), 1, wxEXPAND | wxALL, 2);
-    sizer->Add(CreateNumberButton(frame, KEYPAD_0_ID, "0", "0", BUTTON_TYPE::NUMBER, display), 1, wxEXPAND | wxALL, 2);
+    ApplyLayout(frame, display, sizer, Column2Layout);
 }
 
 void ButtonFactory::CreateColumn3Buttons(wxFrame* frame, CalculatorDisplay* display, wxBoxSizer* sizer)
 {
-    sizer->Add(CreateTanButton(frame, display), 1, wxEXPAND | wxALL, 2);
-    sizer->Add(CreateMultiplyButton(frame, display), 1, wxEXPAND | wxALL, 2);
-    sizer->Add(CreateNumberButton(frame, KEYPAD_9_ID, "9", "9", BUTTON_TYPE::NUMBER, display), 1, wxEXPAND | wxALL, 2);
-    sizer->Add(CreateNumberButton(frame, KEYPAD_6_ID, "6", "6", BUTTON_TYPE::NUMBER, display), 1, wxEXPAND | wxALL, 2);
-    sizer->Add(CreateNumberButton(frame, KEYPAD_3_ID, "3", "3", BUTTON_TYPE::NUMBER, display), 1, wxEXPAND | wxALL, 2);
-    sizer->Add(CreateDecimalButton(frame, display), 1, wxEXPAND | wxALL, 2);
+    ApplyLayout(frame, display, sizer, Column3Layout);
 }
 
 void ButtonFactory::CreateColumn4Buttons(wxFrame* frame, CalculatorDisplay* display, wxBoxSizer* sizer)
 {
-    sizer->Add(CreateClearButton(frame, display), 1, wxEXPAND | wxALL, 2);
-    sizer->Add(CreateDeleteButton(frame, display), 1, wxEXPAND | wxALL, 2);
-    sizer->Add(CreateSubtractButton(frame, display), 1, wxEXPAND | wxALL, 2);
-    sizer->Add(CreateAddButton(frame, display), 1, wxEXPAND | wxALL, 2);
-    sizer->Add(CreateEqualButton(frame, display), 2, wxEXPAND | wxALL, 2);
+    ApplyLayout(frame, display, sizer, Column4Layout);
+}
+
+wxPanel* ButtonFactory::CreateButtonByName(wxFrame* frame, const wxString& name, CalculatorDisplay* display)
+{
+    if (!ButtonConfigs.contains(name))
+        return nullptr;
+
+    const ButtonData& buttonData = ButtonConfigs.at(name);
+    return CreateButton(frame, buttonData, display);
 }
 
 wxPanel* ButtonFactory::CreateButton(wxFrame* frame, const ButtonData& buttonData, CalculatorDisplay* display)
@@ -55,88 +116,11 @@ wxPanel* ButtonFactory::CreateButton(wxFrame* frame, const ButtonData& buttonDat
     case BUTTON_TYPE::UNKNOWN:
         return new CalcButtonBase(frame, buttonData, display);
     case BUTTON_TYPE::CLEAR:
+        return new ClearButton(frame, buttonData, display);
     case BUTTON_TYPE::BACKSPACE:
+        return new DeleteButton(frame, buttonData, display);
     case BUTTON_TYPE::EQUAL:
-        return nullptr;
+        return new EqualButton(frame, buttonData, display);
     }
     return nullptr;
-}
-
-wxPanel* ButtonFactory::CreateAddButton(wxFrame* frame, CalculatorDisplay* display)
-{
-    const ButtonData addButtonData = {.Id = KEYPAD_ADD_ID, .Value = "+", .Label = "+", .Type = BUTTON_TYPE::BINARY_OPERATOR};
-    return CreateButton(frame, addButtonData, display);
-}
-
-wxPanel* ButtonFactory::CreateSubtractButton(wxFrame* frame, CalculatorDisplay* display)
-{
-    const ButtonData subtractButtonData = {.Id = KEYPAD_SUBTRACT_ID, .Value = "-", .Label = "-", .Type = BUTTON_TYPE::BINARY_OPERATOR};
-    return CreateButton(frame, subtractButtonData, display);
-}
-
-wxPanel* ButtonFactory::CreateMultiplyButton(wxFrame* frame, CalculatorDisplay* display)
-{
-    const ButtonData multiplyButtonData = {.Id = KEYPAD_MULTIPLY_ID, .Value = "*", .Label = "*", .Type = BUTTON_TYPE::BINARY_OPERATOR};
-    return CreateButton(frame, multiplyButtonData, display);
-}
-
-wxPanel* ButtonFactory::CreateDivideButton(wxFrame* frame, CalculatorDisplay* display)
-{
-    const ButtonData divideButtonData = {.Id = KEYPAD_DIVIDE_ID, .Value = "/", .Label = "/", .Type = BUTTON_TYPE::BINARY_OPERATOR};
-    return CreateButton(frame, divideButtonData, display);
-}
-
-wxPanel* ButtonFactory::CreateEqualButton(wxFrame* frame, CalculatorDisplay* display)
-{
-    const ButtonData equalButtonData = {.Id = KEYPAD_EQUAL_ID, .Value = "=", .Label = "=", .Type = BUTTON_TYPE::EQUAL};
-    return new EqualButton(frame, equalButtonData, display);
-}
-
-wxPanel* ButtonFactory::CreateClearButton(wxFrame* frame, CalculatorDisplay* display)
-{
-    const ButtonData clearButtonData = {.Id = KEYPAD_CLEAR_ID, .Value = "C", .Label = "C", .Type = BUTTON_TYPE::CLEAR};
-    return new ClearButton(frame, clearButtonData, display);
-}
-
-wxPanel* ButtonFactory::CreateDeleteButton(wxFrame* frame, CalculatorDisplay* display)
-{
-    const ButtonData deleteButtonData = {.Id = KEYPAD_BACKSPACE_ID, .Value = "DEL", .Label = "DEL", .Type = BUTTON_TYPE::BACKSPACE};
-    return new DeleteButton(frame, deleteButtonData, display);
-}
-
-wxPanel* ButtonFactory::CreateNegateButton(wxFrame* frame, CalculatorDisplay* display)
-{
-    const ButtonData negateButtonData = {.Id = KEYPAD_NEGATE_ID, .Value = "+/-", .Label = "+/-", .Type = BUTTON_TYPE::NEGATE};
-    return CreateButton(frame, negateButtonData, display);
-}
-
-wxPanel* ButtonFactory::CreateCosButton(wxFrame* frame, CalculatorDisplay* display)
-{
-    const ButtonData cosButtonData = {.Id = KEYPAD_COS_ID, .Value = "COS", .Label = "COS", .Type = BUTTON_TYPE::UNARY_OPERATOR};
-    return CreateButton(frame, cosButtonData, display);
-}
-
-wxPanel* ButtonFactory::CreateSinButton(wxFrame* frame, CalculatorDisplay* display)
-{
-    const ButtonData sinButtonData = {.Id = KEYPAD_SIN_ID, .Value = "SIN", .Label = "SIN", .Type = BUTTON_TYPE::UNARY_OPERATOR};
-    return CreateButton(frame, sinButtonData, display);
-}
-
-wxPanel* ButtonFactory::CreateTanButton(wxFrame* frame, CalculatorDisplay* display)
-{
-    const ButtonData tanButtonData = {.Id = KEYPAD_TAN_ID, .Value = "TAN", .Label = "TAN", .Type = BUTTON_TYPE::UNARY_OPERATOR};
-    return CreateButton(frame, tanButtonData, display);
-}
-
-wxPanel* ButtonFactory::CreateDecimalButton(wxFrame* frame, CalculatorDisplay* display)
-{
-    const ButtonData decimalButtonData = {.Id = KEYPAD_DECIMAL_ID, .Value = ".", .Label = ".", .Type = BUTTON_TYPE::DECIMAL};
-    return CreateButton(frame, decimalButtonData, display);
-}
-
-wxPanel* ButtonFactory::CreateNumberButton(wxFrame* frame, const int id, const wxString& value, const wxString& label, BUTTON_TYPE type,
-                                            CalculatorDisplay* display)
-{
-    const ButtonData buttonData = {.Id = id, .Value = value, .Label = label, .Type = type};
-    return CreateButton(frame, buttonData, display);
 }
