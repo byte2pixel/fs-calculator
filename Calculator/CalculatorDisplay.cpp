@@ -49,13 +49,13 @@ void CalculatorDisplay::ClearDisplay()
     Refresh();
 }
 
-void CalculatorDisplay::OnRadiansSelected(wxCommandEvent& event)
+void CalculatorDisplay::OnRadiansSelected()
 {
     _isRadians = true;
     Refresh();
 }
 
-void CalculatorDisplay::OnDegreesSelected(wxCommandEvent& event)
+void CalculatorDisplay::OnDegreesSelected()
 {
     _isRadians = false;
     Refresh();
@@ -107,13 +107,13 @@ void CalculatorDisplay::OnCustomPaint(wxPaintEvent& event)
     if (_isRadians)
     {
 
-        gc->SetFont(wxFont(_cachedFontSize/4, wxFONTFAMILY_DEFAULT, wxFONTSTYLE_NORMAL, wxFONTWEIGHT_BOLD), this->GetForegroundColour());
+        gc->SetFont(wxFont(_cachedFontSize/2, wxFONTFAMILY_DEFAULT, wxFONTSTYLE_NORMAL, wxFONTWEIGHT_BOLD), this->GetForegroundColour());
         gc->GetTextExtent(RadiansMode, &textWidth, &textHeight);
         gc->DrawText(RadiansMode, 5, totalHeight - textHeight - 5);
     }
     else
     {
-        gc->SetFont(wxFont(_cachedFontSize/4, wxFONTFAMILY_DEFAULT, wxFONTSTYLE_NORMAL, wxFONTWEIGHT_BOLD), this->GetForegroundColour());
+        gc->SetFont(wxFont(_cachedFontSize/2, wxFONTFAMILY_DEFAULT, wxFONTSTYLE_NORMAL, wxFONTWEIGHT_BOLD), this->GetForegroundColour());
         gc->GetTextExtent(DegreesMode, &textWidth, &textHeight);
         gc->DrawText(DegreesMode, 5, totalHeight - textHeight - 5);
     }

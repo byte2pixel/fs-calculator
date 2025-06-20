@@ -19,6 +19,8 @@ public:
 
     void OnRadiansSelected(wxCommandEvent& event);
     void OnDegreesSelected(wxCommandEvent& event);
+    void OnClearSelected(wxCommandEvent& event);
+    void OnDeleteSelected(wxCommandEvent& event);
 
     wxDECLARE_EVENT_TABLE();
 };

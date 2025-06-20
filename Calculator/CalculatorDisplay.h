@@ -24,8 +24,8 @@ public:
     CalculatorDisplay(CalculatorDisplay&&) = delete;
     CalculatorDisplay& operator=(CalculatorDisplay&&) = delete;
 
-    void OnRadiansSelected(wxCommandEvent& event);
-    void OnDegreesSelected(wxCommandEvent& event);
+    void OnRadiansSelected();
+    void OnDegreesSelected();
 
     void AppendToDisplay(const ButtonData& button);
     void SetSolved(const wxString& result);

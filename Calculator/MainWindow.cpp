@@ -7,6 +7,8 @@
 wxBEGIN_EVENT_TABLE(MainWindow, wxFrame)
     EVT_MENU(MENU_OPTIONS_RADIANS, MainWindow::OnRadiansSelected)
     EVT_MENU(MENU_OPTIONS_DEGREES, MainWindow::OnDegreesSelected)
+    EVT_MENU(MENU_OPTIONS_CLEAR, MainWindow::OnClearSelected)
+    EVT_MENU(MENU_OPTIONS_DELETE, MainWindow::OnDeleteSelected)
 wxEND_EVENT_TABLE();
 
 MainWindow::MainWindow() : wxFrame(nullptr, wxID_ANY, "Mel's Calculator")
@@ -33,11 +35,17 @@ void MainWindow::Initialize()
     wxMenuBar* menuBar = new wxMenuBar();
     wxMenu* optionsMenu = new wxMenu();
     wxMenuItem* degreesMenuItem = new wxMenuItem(
-        optionsMenu, MENU_OPTIONS_DEGREES, "Degrees", "Use degrees for trigonometric functions", wxITEM_RADIO);
+        optionsMenu, MENU_OPTIONS_DEGREES, "Degrees\tD", "Use degrees for trigonometric functions", wxITEM_RADIO);
     wxMenuItem* radianMenuItem = new wxMenuItem(
-        optionsMenu, MENU_OPTIONS_RADIANS, "Radians", "Use radians for trigonometric functions", wxITEM_RADIO);
+        optionsMenu, MENU_OPTIONS_RADIANS, "Radians\tR", "Use radians for trigonometric functions", wxITEM_RADIO);
+    wxMenuItem* clearMenuItem = new wxMenuItem(
+        optionsMenu, MENU_OPTIONS_CLEAR, "Clear\tEsc", "Clear the display", wxITEM_NORMAL);
+    wxMenuItem* deleteMenuItem = new wxMenuItem(optionsMenu, MENU_OPTIONS_DELETE, "Delete\tBackspace", "Delete the last character", wxITEM_NORMAL);
     optionsMenu->Append(degreesMenuItem);
     optionsMenu->Append(radianMenuItem);
+    optionsMenu->AppendSeparator();
+    optionsMenu->Append(clearMenuItem);
+    optionsMenu->Append(deleteMenuItem);
     menuBar->Append(optionsMenu, "Options");
     radianMenuItem->Check(true);
     SetMenuBar(menuBar);
@@ -72,12 +80,22 @@ void MainWindow::Initialize()
 // ReSharper disable once CppMemberFunctionMayBeConst
 void MainWindow::OnRadiansSelected(wxCommandEvent& event)
 {
-    _display->OnRadiansSelected(event);
+    _display->OnRadiansSelected();
     CalculatorProcessor::SetIsRadians(true);
 }
 // ReSharper disable once CppMemberFunctionMayBeConst
 void MainWindow::OnDegreesSelected(wxCommandEvent& event)
 {
-    _display->OnDegreesSelected(event);
+    _display->OnDegreesSelected();
     CalculatorProcessor::SetIsRadians(false);
+}
+
+void MainWindow::OnClearSelected(wxCommandEvent& event)
+{
+    _display->ClearDisplay();
+}
+
+void MainWindow::OnDeleteSelected(wxCommandEvent& event)
+{
+    _display->DeleteLastCharacter();
 }
