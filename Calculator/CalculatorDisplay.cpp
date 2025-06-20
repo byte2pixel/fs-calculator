@@ -126,10 +126,6 @@ void CalculatorDisplay::OnResize(wxSizeEvent& event)
     Refresh();
 }
 
-/**
- * @brief Calculate the font size based on the button size and label.
- * emulating a responsive design like material-ui buttons \,,/
- */
 void CalculatorDisplay::UpdateFontSize()
 {
     const wxSize size = GetClientSize();

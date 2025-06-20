@@ -56,9 +56,9 @@ void CalculatorProcessor::HandleUnaryOperator(const ButtonData& data, std::deque
     }
     else if (tokens.size() > 1)
     {
-        if (const auto it = tokens.end() - 2; it->IsNumber())
+        if (tokens.size() > 1 && tokens[tokens.size() - 2].IsNumber())
         {
-            const Token result = SolveUnary(*it, data.Label);
+            const Token result = SolveUnary(tokens[tokens.size() - 2], data.Label);
             tokens.push_back(result);
         }
     }
@@ -78,12 +78,12 @@ void CalculatorProcessor::HandleNegation(std::deque<Token>& tokens)
     }
     else if (tokens.back().IsOperator() && tokens.size() > 1)
     {
-        if (const auto it = tokens.end() - 2; it->IsNumber())
+        if (Token& secondLastToken = tokens[tokens.size() - 2]; secondLastToken.IsNumber())
         {
-            if (it->Value.StartsWith("-"))
-                it->Value = it->Value.SubString(1, it->Value.Length() - 1);
-            else if (it->Value != "0")
-                it->Value = "-" + it->Value;
+            if (secondLastToken.Value.StartsWith("-"))
+                secondLastToken.Value = secondLastToken.Value.SubString(1, secondLastToken.Value.Length() - 1);
+            else if (secondLastToken.Value != "0")
+                secondLastToken.Value = "-" + secondLastToken.Value;
         }
     }
 }
@@ -238,11 +238,11 @@ wxString CalculatorProcessor::EvaluateExpression()
         Token token = tokenStack.front();
         tokenStack.pop_front();
 
-        if (token.Type == Token::TYPE::NUMBER)
+        if (token.IsNumber())
         {
             _outputQueue.push_back(token);
         }
-        else if (token.Type == Token::TYPE::OPERATOR)
+        else if (token.IsOperator())
         {
             while (!_holdingQueue.empty())
             {

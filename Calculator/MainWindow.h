@@ -17,10 +17,37 @@ public:
 
     void Initialize();
 
+    /**
+     * Handles switching to radians mode.
+     * Fired when R button from the menu item shortcut specified by `\tR`
+     * @param event the event that triggered this function
+     */
     void OnRadiansSelected(wxCommandEvent& event);
+    /**
+     * Handles switching to degrees mode.
+     * Fired when D button from the menu item shortcut specified by `\tD`
+     * @param event the event that triggered this function
+     */
     void OnDegreesSelected(wxCommandEvent& event);
+    /**
+     * Handles clearing the display.
+     * Fired when ESC button from the menu item shortcut specified by `\tEsc`
+     * @param event the event that triggered this function
+     */
     void OnClearSelected(wxCommandEvent& event);
+    /**
+     * Handles deleting the last character from the display.
+     * Fired when Backspace button from the menu item shortcut specified by `\tBackspace`
+     * @param event the event that triggered this function
+     */
     void OnDeleteSelected(wxCommandEvent& event);
+    /**
+     * Handles the event when a button is clicked.
+     * Routes the appropriate button click to the display.
+     * uses the keycode was clicked to determine the button.
+     * some times has to see if shift was pressed to determine the button.
+     * @param event the event that triggered this function
+     */
     void OnKeyDown(wxKeyEvent& event);
     wxDECLARE_EVENT_TABLE();
 };
