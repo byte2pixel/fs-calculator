@@ -45,10 +45,6 @@ CalcButtonBase::CalcButtonBase(wxFrame* frame, const ButtonData& button,
 
 #pragma region Event Handlers
 
-/**
- * @brief Handle the mouse enter event.
- * @param event The mouse event
- */
 void CalcButtonBase::OnMouseEnter(wxMouseEvent& event)
 {
     _isMouseOver = true;
@@ -56,10 +52,6 @@ void CalcButtonBase::OnMouseEnter(wxMouseEvent& event)
     event.Skip();
 }
 
-/**
- * @brief Handle the mouse leave event.
- * @param event The mouse event
- */
 void CalcButtonBase::OnMouseLeave(wxMouseEvent& event)
 {
     _isMouseOver = false;
@@ -67,13 +59,6 @@ void CalcButtonBase::OnMouseLeave(wxMouseEvent& event)
     event.Skip();
 }
 
-/**
- * @brief Handle the custom paint event to draw the button with custom graphics.
- * @param event The paint event
- * @details I did this because I hated the default border and hover effects of wxWidgets buttons.
- * and if you turned off the border, then the button would not show any hover effects at all.
- * so I decided to draw the button myself.  Which allowed me to make it look responsive with font size.
- */
 void CalcButtonBase::OnCustomPaint(wxPaintEvent& event)
 {
     wxAutoBufferedPaintDC dc(this);
@@ -104,10 +89,6 @@ void CalcButtonBase::OnClick(wxMouseEvent& event)
     OnKeyboardKey();
 }
 
-/**
- * @brief Handle the resize event to update the font size!
- * @param event The resize event
- */
 void CalcButtonBase::OnResize(wxSizeEvent& event)
 {
     UpdateFontSize();
@@ -122,10 +103,6 @@ void CalcButtonBase::OnKeyboardKey()
 #pragma endregion
 
 
-/**
- * @brief Calculate the font size based on the button size and label.
- * emulating a responsive design like material-ui buttons \,,/
- */
 void CalcButtonBase::UpdateFontSize()
 {
     const wxSize size = GetClientSize();

@@ -15,6 +15,9 @@ public:
     MainWindow(MainWindow&&) = delete;
     MainWindow& operator=(MainWindow&&) = delete;
 
+    /**
+     * @brief Initializes the main window.
+     */
     void Initialize();
 
     /**
@@ -45,7 +48,7 @@ public:
      * Handles the event when a button is clicked.
      * Routes the appropriate button click to the display.
      * uses the keycode was clicked to determine the button.
-     * some times has to see if shift was pressed to determine the button.
+     * Sometimes has to see if shift was pressed to determine the button.
      * @param event the event that triggered this function
      */
     void OnKeyDown(wxKeyEvent& event);

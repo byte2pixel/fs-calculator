@@ -26,9 +26,6 @@ MainWindow::~MainWindow()
     }
 }
 
-/**
- * @brief Initialize the main window and its components
- */
 void MainWindow::Initialize()
 {
     this->SetBackgroundColour(wxColour(18,18,18));

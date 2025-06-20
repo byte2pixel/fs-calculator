@@ -61,8 +61,7 @@ public:
 
     /**
      * @brief Custom paint event handler for the display.
-     * This allows me to track which button is hovered over and highlight it.
-     * As well as control where the equation is displayed and where the mode is displayed.
+     * This allows me to control where the equation is displayed and where the mode is displayed.
      * @param event The paint event.
      */
     void OnCustomPaint(wxPaintEvent& event);
