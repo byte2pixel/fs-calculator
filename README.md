@@ -26,7 +26,7 @@ Or:
 ### Part One: User Interface
 - [x] Design calculator UI (pencil & paper mockups)
 
-![Calculator UI Design](Docs/SWE%20Calculator%202025-06-08%2014.09.54..svg)
+![Calculator UI](Docs/CalculatorUI.png)
 
 - UI includes:
   - Text control (display)
@@ -35,8 +35,14 @@ Or:
   - Unary operators: sin, cos, tan
   - Equals (=), Clear, Backspace/Delete
   - Decimal point, Negative sign
-- Implement UI layout in a new branch (UI work)
-- Merge UI branch to main after completion
+  - Degree and Radian toggle
+
+| Shortcut Key | Function        |
+|--------------|-----------------|
+| R            | Radian mode     |
+| D            | Degree mode     |
+| Esc          | Clear           |
+| Backspace    | Delete          |
 
 ### Part Two: Event Handling
 - Create a new branch for event handling
