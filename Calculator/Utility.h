@@ -119,11 +119,11 @@ namespace FontUtils
 
     // Font size breakpoints for responsive text
     static const FontSizeBreakpoint FontBreakpoints[] = {
-        {0,   18},
-        {80,  24},
-        {100, 32},
-        {120, 40},
-        {140, 48}
+        {.MinSize = 0, .FontSize = 18},
+        {.MinSize = 80, .FontSize = 24},
+        {.MinSize = 100, .FontSize = 32},
+        {.MinSize = 120, .FontSize = 40},
+        {.MinSize = 140, .FontSize = 48}
     };
 
     static constexpr int NumBreakpoints = sizeof(FontBreakpoints) / sizeof(FontSizeBreakpoint);

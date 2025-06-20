@@ -125,15 +125,15 @@ CalculatorProcessor::CalculatorProcessor()
 {
     _instance = nullptr;
     _operatorMap = {
-        {"+", {1, 2}},
-        {"-", {1, 2}},
-        {"*", {2, 2}},
-        {"/", {2, 2}},
-        {"%", {2, 2}},
-        {"SIN", {4, 1}},
-        {"COS", {4, 1}},
-        {"TAN", {4, 1}},
-        {"+/-", {0, 1}}, // Special case for negation
+        {"+", {.Precedence = 1, .AppliesTo = 2}},
+        {"-", {.Precedence = 1, .AppliesTo = 2}},
+        {"*", {.Precedence = 2, .AppliesTo = 2}},
+        {"/", {.Precedence = 2, .AppliesTo = 2}},
+        {"%", {.Precedence = 2, .AppliesTo = 2}},
+        {"SIN", {.Precedence = 4, .AppliesTo = 1}},
+        {"COS", {.Precedence = 4, .AppliesTo = 1}},
+        {"TAN", {.Precedence = 4, .AppliesTo = 1}},
+        {"+/-", {.Precedence = 0, .AppliesTo = 1}}, // Special case for negation
     };
 }
 
