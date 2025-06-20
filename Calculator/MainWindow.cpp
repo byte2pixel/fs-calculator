@@ -174,6 +174,7 @@ void MainWindow::OnKeyDown(wxKeyEvent& event)
             break;
         case WXK_NUMPAD_DIVIDE:
             ButtonFactory::FindButtonByName("divide")->OnKeyboardKey();
+            break;
         case '/':
             if (!event.ShiftDown())
                 ButtonFactory::FindButtonByName("divide")->OnKeyboardKey();
