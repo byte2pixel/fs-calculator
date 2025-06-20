@@ -4,6 +4,11 @@
 #include "CalculatorDisplay.h"
 #include "utility.h"
 
+wxBEGIN_EVENT_TABLE(MainWindow, wxFrame)
+    EVT_MENU(MENU_OPTIONS_RADIANS, MainWindow::OnRadiansSelected)
+    EVT_MENU(MENU_OPTIONS_DEGREES, MainWindow::OnDegreesSelected)
+wxEND_EVENT_TABLE();
+
 MainWindow::MainWindow() : wxFrame(nullptr, wxID_ANY, "Mel's Calculator")
 {
     _display = nullptr;
@@ -62,4 +67,17 @@ void MainWindow::Initialize()
     this->SetIcon(wxICON(IDI_ICON1));
     this->SetSizer(topSizer);
     this->Layout(); // <-- virtual function, can be bad to call in the constructor
+}
+
+// ReSharper disable once CppMemberFunctionMayBeConst
+void MainWindow::OnRadiansSelected(wxCommandEvent& event)
+{
+    _display->OnRadiansSelected(event);
+    CalculatorProcessor::SetIsRadians(true);
+}
+// ReSharper disable once CppMemberFunctionMayBeConst
+void MainWindow::OnDegreesSelected(wxCommandEvent& event)
+{
+    _display->OnDegreesSelected(event);
+    CalculatorProcessor::SetIsRadians(false);
 }

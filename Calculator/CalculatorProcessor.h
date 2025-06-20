@@ -50,6 +50,7 @@ private:
     std::deque<Token> _holdingQueue;
     std::deque<Token> _outputQueue;
     wxString _equation = "";
+    bool _isRadians = true;
 
     /**
      * Handles the addition of a unary operator to the current equation.
@@ -128,4 +129,6 @@ public:
      * @return The result of the evaluation as a string.
      */
     wxString EvaluateExpression();
+
+    static void SetIsRadians(const bool isRadians) { _instance->_isRadians = isRadians; }
 };

@@ -16,4 +16,9 @@ public:
     MainWindow& operator=(MainWindow&&) = delete;
 
     void Initialize();
+
+    void OnRadiansSelected(wxCommandEvent& event);
+    void OnDegreesSelected(wxCommandEvent& event);
+
+    wxDECLARE_EVENT_TABLE();
 };

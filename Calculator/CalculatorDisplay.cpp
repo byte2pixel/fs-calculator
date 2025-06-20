@@ -12,6 +12,11 @@ wxBEGIN_EVENT_TABLE(CalculatorDisplay, wxPanel)
     EVT_SIZE(CalculatorDisplay::OnResize)
 wxEND_EVENT_TABLE()
 
+namespace {
+    wxString DegreesMode = "DEG";
+    wxString RadiansMode = "RAD";
+}
+
 wxString CalculatorDisplay::Sanitize(const wxString& input)
 {
     wxString sanitized = input;
@@ -41,6 +46,18 @@ void CalculatorDisplay::ClearDisplay()
 {
     CalculatorProcessor::GetInstance()->ClearEquation();
     _needsCleared = true;
+    Refresh();
+}
+
+void CalculatorDisplay::OnRadiansSelected(wxCommandEvent& event)
+{
+    _isRadians = true;
+    Refresh();
+}
+
+void CalculatorDisplay::OnDegreesSelected(wxCommandEvent& event)
+{
+    _isRadians = false;
     Refresh();
 }
 
@@ -87,6 +104,19 @@ void CalculatorDisplay::OnCustomPaint(wxPaintEvent& event)
     const wxString label = Sanitize(CalculatorProcessor::GetInstance()->GetEquation());
     gc->GetTextExtent(label, &textWidth, &textHeight);
     gc->DrawText(label, totalWidth - textWidth - 5, (totalHeight - textHeight) / 2);
+    if (_isRadians)
+    {
+
+        gc->SetFont(wxFont(_cachedFontSize/4, wxFONTFAMILY_DEFAULT, wxFONTSTYLE_NORMAL, wxFONTWEIGHT_BOLD), this->GetForegroundColour());
+        gc->GetTextExtent(RadiansMode, &textWidth, &textHeight);
+        gc->DrawText(RadiansMode, 5, totalHeight - textHeight - 5);
+    }
+    else
+    {
+        gc->SetFont(wxFont(_cachedFontSize/4, wxFONTFAMILY_DEFAULT, wxFONTSTYLE_NORMAL, wxFONTWEIGHT_BOLD), this->GetForegroundColour());
+        gc->GetTextExtent(DegreesMode, &textWidth, &textHeight);
+        gc->DrawText(DegreesMode, 5, totalHeight - textHeight - 5);
+    }
     delete gc;
 }
 

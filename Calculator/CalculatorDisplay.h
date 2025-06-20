@@ -10,6 +10,7 @@ private:
     wxSize _lastSize;
     wxString _lastLabel;
     bool _needsCleared = true;
+    bool _isRadians = true;
     static wxString Sanitize(const wxString& input);
     void UpdateFontSize();
 public:
@@ -22,6 +23,9 @@ public:
     CalculatorDisplay& operator=(const CalculatorDisplay&) = delete;
     CalculatorDisplay(CalculatorDisplay&&) = delete;
     CalculatorDisplay& operator=(CalculatorDisplay&&) = delete;
+
+    void OnRadiansSelected(wxCommandEvent& event);
+    void OnDegreesSelected(wxCommandEvent& event);
 
     void AppendToDisplay(const ButtonData& button);
     void SetSolved(const wxString& result);

@@ -329,9 +329,9 @@ wxString CalculatorProcessor::Solve()
                 const double number = solutionStack.front(); solutionStack.pop_front();
                 double result = 0;
 
-                if (output.Value == "SIN") result = sin(number);
-                else if (output.Value == "COS") result = cos(number);
-                else if (output.Value == "TAN") result = tan(number);
+                if (output.Value == "SIN") result = _isRadians ? sin(number) : sin(wxDegToRad(number));
+                else if (output.Value == "COS") result = _isRadians? cos(number) : cos(wxDegToRad(number));
+                else if (output.Value == "TAN") result = _isRadians ? tan(number) : tan(wxDegToRad(number));
                 else if (output.Value == "+/-") result = -number;
                 else return "Error";
 
