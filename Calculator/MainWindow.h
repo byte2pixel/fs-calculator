@@ -21,6 +21,6 @@ public:
     void OnDegreesSelected(wxCommandEvent& event);
     void OnClearSelected(wxCommandEvent& event);
     void OnDeleteSelected(wxCommandEvent& event);
-
+    void OnKeyDown(wxKeyEvent& event);
     wxDECLARE_EVENT_TABLE();
 };

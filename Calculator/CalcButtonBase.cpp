@@ -101,7 +101,7 @@ void CalcButtonBase::OnCustomPaint(wxPaintEvent& event)
 
 void CalcButtonBase::OnClick(wxMouseEvent& event)
 {
-    _display->AppendToDisplay(_button);
+    OnKeyboardKey();
 }
 
 /**
@@ -112,6 +112,11 @@ void CalcButtonBase::OnResize(wxSizeEvent& event)
 {
     UpdateFontSize();
     Refresh();
+}
+
+void CalcButtonBase::OnKeyboardKey()
+{
+    _display->AppendToDisplay(_button);
 }
 
 #pragma endregion

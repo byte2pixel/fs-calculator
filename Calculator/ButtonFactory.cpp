@@ -4,6 +4,7 @@
 #include "EqualButton.h"
 #include "DeleteButton.h"
 
+std::map<wxString, CalcButtonBase*> ButtonFactory::_buttons;
 static const std::map<wxString, ButtonData> ButtonConfigs = {
     {"add", {.Id = KEYPAD_ADD_ID, .Label = "+", .Type = BUTTON_TYPE::BINARY_OPERATOR}},
     {"subtract", {.Id = KEYPAD_SUBTRACT_ID, .Label = "-", .Type = BUTTON_TYPE::BINARY_OPERATOR}},
@@ -69,7 +70,8 @@ void ButtonFactory::ApplyLayout(wxFrame* frame, CalculatorDisplay* display, wxBo
     const std::vector<ButtonLayoutData>& layoutData)
 {
     for (const ButtonLayoutData& data : layoutData) {
-        if (wxPanel* button = CreateButtonByName(frame, data.Name, display)) {
+        if (CalcButtonBase* button = CreateButtonByName(frame, data.Name, display)) {
+            _buttons[data.Name] = button;
             sizer->Add(button, data.Proportion, wxEXPAND | wxALL, data.Border);
         }
     }
@@ -95,7 +97,7 @@ void ButtonFactory::CreateColumn4Buttons(wxFrame* frame, CalculatorDisplay* disp
     ApplyLayout(frame, display, sizer, Column4Layout);
 }
 
-wxPanel* ButtonFactory::CreateButtonByName(wxFrame* frame, const wxString& name, CalculatorDisplay* display)
+CalcButtonBase* ButtonFactory::CreateButtonByName(wxFrame* frame, const wxString& name, CalculatorDisplay* display)
 {
     if (!ButtonConfigs.contains(name))
         return nullptr;
@@ -104,7 +106,7 @@ wxPanel* ButtonFactory::CreateButtonByName(wxFrame* frame, const wxString& name,
     return CreateButton(frame, buttonData, display);
 }
 
-wxPanel* ButtonFactory::CreateButton(wxFrame* frame, const ButtonData& buttonData, CalculatorDisplay* display)
+CalcButtonBase* ButtonFactory::CreateButton(wxFrame* frame, const ButtonData& buttonData, CalculatorDisplay* display)
 {
     switch (buttonData.Type)
     {
@@ -123,4 +125,9 @@ wxPanel* ButtonFactory::CreateButton(wxFrame* frame, const ButtonData& buttonDat
         return new EqualButton(frame, buttonData, display);
     }
     return nullptr;
+}
+
+CalcButtonBase* ButtonFactory::FindButtonByName(const wxString& name)
+{
+    return _buttons.contains(name) ? _buttons.at(name) : nullptr;
 }

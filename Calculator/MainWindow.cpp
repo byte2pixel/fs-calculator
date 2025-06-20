@@ -9,6 +9,7 @@ wxBEGIN_EVENT_TABLE(MainWindow, wxFrame)
     EVT_MENU(MENU_OPTIONS_DEGREES, MainWindow::OnDegreesSelected)
     EVT_MENU(MENU_OPTIONS_CLEAR, MainWindow::OnClearSelected)
     EVT_MENU(MENU_OPTIONS_DELETE, MainWindow::OnDeleteSelected)
+    EVT_CHAR_HOOK(MainWindow::OnKeyDown)
 wxEND_EVENT_TABLE();
 
 MainWindow::MainWindow() : wxFrame(nullptr, wxID_ANY, "Mel's Calculator")
@@ -90,12 +91,114 @@ void MainWindow::OnDegreesSelected(wxCommandEvent& event)
     CalculatorProcessor::SetIsRadians(false);
 }
 
+// ReSharper disable once CppMemberFunctionMayBeConst
 void MainWindow::OnClearSelected(wxCommandEvent& event)
 {
     _display->ClearDisplay();
 }
 
+// ReSharper disable once CppMemberFunctionMayBeConst
 void MainWindow::OnDeleteSelected(wxCommandEvent& event)
 {
     _display->DeleteLastCharacter();
+}
+
+// ReSharper disable once CppMemberFunctionMayBeStatic
+void MainWindow::OnKeyDown(wxKeyEvent& event)
+{
+    switch (event.GetKeyCode())
+    {
+        case WXK_NUMPAD9:
+        case '9':
+            ButtonFactory::FindButtonByName("number_9")->OnKeyboardKey();
+            break;
+        case WXK_NUMPAD8:
+            ButtonFactory::FindButtonByName("number_8")->OnKeyboardKey();
+            break;
+        case '8':
+            if (!event.ShiftDown())
+                ButtonFactory::FindButtonByName("number_8")->OnKeyboardKey();
+            else
+                ButtonFactory::FindButtonByName("multiply")->OnKeyboardKey();
+            break;
+        case WXK_NUMPAD7:
+        case '7':
+            ButtonFactory::FindButtonByName("number_7")->OnKeyboardKey();
+            break;
+        case WXK_NUMPAD6:
+        case '6':
+            ButtonFactory::FindButtonByName("number_6")->OnKeyboardKey();
+            break;
+        case WXK_NUMPAD5:
+            ButtonFactory::FindButtonByName("number_5")->OnKeyboardKey();
+            break;
+        case '5':
+            if (!event.ShiftDown())
+                ButtonFactory::FindButtonByName("number_5")->OnKeyboardKey();
+            else
+                ButtonFactory::FindButtonByName("modulo")->OnKeyboardKey();
+            break;
+        case WXK_NUMPAD4:
+        case '4':
+            ButtonFactory::FindButtonByName("number_4")->OnKeyboardKey();
+            break;
+        case WXK_NUMPAD3:
+        case '3':
+            ButtonFactory::FindButtonByName("number_3")->OnKeyboardKey();
+            break;
+        case WXK_NUMPAD2:
+        case '2':
+            ButtonFactory::FindButtonByName("number_2")->OnKeyboardKey();
+            break;
+        case WXK_NUMPAD1:
+        case '1':
+            ButtonFactory::FindButtonByName("number_1")->OnKeyboardKey();
+            break;
+        case WXK_NUMPAD0:
+        case '0':
+            ButtonFactory::FindButtonByName("number_0")->OnKeyboardKey();
+            break;
+        case WXK_NUMPAD_ADD:
+        case WXK_ADD:
+        case VK_OEM_PLUS:
+            ButtonFactory::FindButtonByName("add")->OnKeyboardKey();
+            break;
+        case WXK_NUMPAD_SUBTRACT:
+        case WXK_SUBTRACT:
+        case VK_OEM_MINUS:
+            ButtonFactory::FindButtonByName("subtract")->OnKeyboardKey();
+            break;
+        case '-':
+            if (!event.ShiftDown())
+                ButtonFactory::FindButtonByName("subtract")->OnKeyboardKey();
+            break;
+        case WXK_NUMPAD_DIVIDE:
+            ButtonFactory::FindButtonByName("divide")->OnKeyboardKey();
+        case '/':
+            if (!event.ShiftDown())
+                ButtonFactory::FindButtonByName("divide")->OnKeyboardKey();
+            break;
+        case WXK_NUMPAD_MULTIPLY:
+            ButtonFactory::FindButtonByName("multiply")->OnKeyboardKey();
+            break;
+        case WXK_NUMPAD_DECIMAL:
+        case VK_OEM_PERIOD:
+        case '.':
+            ButtonFactory::FindButtonByName("decimal")->OnKeyboardKey();
+            break;
+        case WXK_NUMPAD_ENTER:
+        case WXK_NUMPAD_EQUAL:
+        case WXK_RETURN:
+            ButtonFactory::FindButtonByName("equal")->OnKeyboardKey();
+            break;
+        case '=':
+            if (!event.ShiftDown())
+                ButtonFactory::FindButtonByName("equal")->OnKeyboardKey();
+            else
+                ButtonFactory::FindButtonByName("add")->OnKeyboardKey();
+            break;
+        default:
+            event.Skip(); // Let the event propagate if not handled
+            break;
+    }
 }

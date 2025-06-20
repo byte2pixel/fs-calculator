@@ -11,5 +11,10 @@ ClearButton::ClearButton(wxFrame* frame, const ButtonData& data, CalculatorDispl
 
 void ClearButton::OnClick(wxMouseEvent& event)
 {
+    OnKeyboardKey();
+}
+
+void ClearButton::OnKeyboardKey()
+{
     _display->ClearDisplay();
 };

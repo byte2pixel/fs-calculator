@@ -11,5 +11,10 @@ DeleteButton::DeleteButton(wxFrame* frame, const ButtonData& data, CalculatorDis
 
 void DeleteButton::OnClick(wxMouseEvent& event)
 {
+    OnKeyboardKey();
+}
+
+void DeleteButton::OnKeyboardKey()
+{
     _display->DeleteLastCharacter();
 };

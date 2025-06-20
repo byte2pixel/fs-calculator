@@ -11,7 +11,14 @@ public:
     EqualButton(EqualButton&&) = delete;
     EqualButton& operator=(EqualButton&&) = delete;
 
+    /**
+     * @brief Handle the click event for the button.
+     * Evaluates the expression in the display.
+     * @param event The mouse event
+     * @note This overrides the base class since the equal button has a different behavior.
+     */
     void OnClick(wxMouseEvent& event) override;
+    void OnKeyboardKey() override;
 
     wxDECLARE_EVENT_TABLE();
 };

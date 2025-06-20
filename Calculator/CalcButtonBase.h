@@ -37,5 +37,13 @@ public:
     void OnCustomPaint(wxPaintEvent& event);
     void OnResize(wxSizeEvent& event);
 
+    /**
+     * @brief Handle the keyboard key event for the button.
+     * This will append the button's data to the display.
+     * @note This is a virtual function that can be overridden in derived classes.
+     * For example the EqualButton will override this to calculate the result.
+     */
+    virtual void OnKeyboardKey();
+
     wxDECLARE_EVENT_TABLE();
 };

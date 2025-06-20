@@ -10,6 +10,11 @@ EqualButton::EqualButton(wxFrame* frame, const ButtonData& data, CalculatorDispl
 
 void EqualButton::OnClick(wxMouseEvent& event)
 {
+    OnKeyboardKey();
+}
+
+void EqualButton::OnKeyboardKey()
+{
     if (_display)
     {
         if (const wxString result = CalculatorProcessor::GetInstance()->EvaluateExpression() ; !result.IsEmpty())

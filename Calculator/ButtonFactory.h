@@ -12,12 +12,15 @@ struct ButtonLayoutData
 
 class ButtonFactory
 {
+private:
+    static std::map<wxString, CalcButtonBase*> _buttons;
 public:
     static void ApplyLayout(wxFrame* frame, CalculatorDisplay *display, wxBoxSizer* sizer, const std::vector<ButtonLayoutData>& layoutData);
     static void CreateColumn1Buttons(wxFrame* frame, CalculatorDisplay* display, wxBoxSizer* sizer);
     static void CreateColumn2Buttons(wxFrame* frame, CalculatorDisplay* display, wxBoxSizer* sizer);
     static void CreateColumn3Buttons(wxFrame* frame, CalculatorDisplay* display, wxBoxSizer* sizer);
     static void CreateColumn4Buttons(wxFrame* frame, CalculatorDisplay* display, wxBoxSizer* sizer);
-    static wxPanel* CreateButtonByName(wxFrame* frame, const wxString& name, CalculatorDisplay* display);
-    static wxPanel* CreateButton(wxFrame* frame, const ButtonData& buttonData, CalculatorDisplay* display);
+    static CalcButtonBase* CreateButtonByName(wxFrame* frame, const wxString& name, CalculatorDisplay* display);
+    static CalcButtonBase* CreateButton(wxFrame* frame, const ButtonData& buttonData, CalculatorDisplay* display);
+    static CalcButtonBase* FindButtonByName(const wxString& name);
 };
