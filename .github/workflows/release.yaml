@@ -72,14 +72,18 @@ jobs:
       - name: Zip Build Artifacts
         shell: pwsh
         run: |
-          $zipPath = "$env:GITHUB_WORKSPACE\Calculator\x64\Release\Calculator-${{ github.event.release.tag_name }}.zip"
-          $filesToZip = @(
-            "$env:GITHUB_WORKSPACE\Calculator\x64\Release\Data\*",
-            "$env:GITHUB_WORKSPACE\Calculator\x64\Release\Calculator.exe",
-            "$env:GITHUB_WORKSPACE\Calculator\x64\Release\wxmsw327u_core_vc_x64_custom.dll",
-            "$env:GITHUB_WORKSPACE\Calculator\x64\Release\wxbase327u_vc_x64_custom.dll"
-          )
-          Compress-Archive -Path $filesToZip -DestinationPath $zipPath -Force
+          $releaseDir = "$env:GITHUB_WORKSPACE\Calculator\x64\Release"
+          $zipPath = "$releaseDir\Calculator-${{ github.event.release.tag_name }}.zip"
+
+          $tempDir = "$env:TEMP\calc-release-temp"
+          New-Item -Path "$tempDir\Data" -ItemType Directory -Force | Out-Null
+          Copy-Item "$releaseDir\Data\*" -Destination "$tempDir\Data\" -Recurse
+          Copy-Item "$releaseDir\Calculator.exe" -Destination $tempDir
+          Copy-Item "$releaseDir\wxmsw327u_core_vc_x64_custom.dll" -Destination $tempDir
+          Copy-Item "$releaseDir\wxbase327u_vc_x64_custom.dll" -Destination $tempDir
+          Copy-Item "$releaseDir\wxmsw327u_html_vc_x64_custom.dll" -Destination $tempDir
+
+          Compress-Archive -Path "$tempDir\*" -DestinationPath $zipPath -Force
           Write-Host "Build artifacts zipped to $zipPath"
 
       - name: Upload Release Assets
