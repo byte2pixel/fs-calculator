@@ -71,6 +71,12 @@ jobs:
           msbuild Calculator\Calculator.vcxproj /t:Rebuild /p:Configuration=Release /p:Platform=x64
           msbuild CalculatorTests\CalculatorTests.vcxproj /t:Rebuild /p:Configuration=Release /p:Platform=x64
 
+      - name: Copy wxWidgets DLLs for Tests
+        shell: pwsh
+        run: |
+          Write-Host "Copying wxWidgets DLLs to test directory..."
+          Copy-Item "$env:GITHUB_WORKSPACE\wxWidgets\lib\vc_x64_dll\*.dll" "$env:GITHUB_WORKSPACE\CalculatorTests\x64\Release\" -Force
+
       - name: Run Unit Tests
         shell: pwsh
         run: |
@@ -80,7 +86,7 @@ jobs:
       - name: Copy wxWidgets DLLs
         shell: pwsh
         run: |
-          Write-Host "Copying wxWidgets DLLs..."
+          Write-Host "Copying wxWidgets DLLs to main project directory..."
           Copy-Item "$env:GITHUB_WORKSPACE\wxWidgets\lib\vc_x64_dll\*.dll" "$env:GITHUB_WORKSPACE\Calculator\x64\Release\" -Force
 
       - name: List build artifacts
