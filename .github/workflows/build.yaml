@@ -69,6 +69,13 @@ jobs:
           Write-Host "INCLUDE is: $env:INCLUDE"
           Write-Host "LIB is: $env:LIB"
           msbuild Calculator\Calculator.vcxproj /t:Rebuild /p:Configuration=Release /p:Platform=x64
+          msbuild CalculatorTests\CalculatorTests.vcxproj /t:Rebuild /p:Configuration=Release /p:Platform=x64
+
+      - name: Run Unit Tests
+        shell: pwsh
+        run: |
+          $vsTestPath = "C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\IDE\CommonExtensions\Microsoft\TestWindow\vstest.console.exe"
+          & "$vsTestPath" "$env:GITHUB_WORKSPACE\CalculatorTests\x64\Release\CalculatorTests.dll" /Logger:"console;verbosity=detailed"
 
       - name: Copy wxWidgets DLLs
         shell: pwsh

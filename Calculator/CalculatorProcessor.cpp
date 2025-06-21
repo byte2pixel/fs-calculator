@@ -318,7 +318,7 @@ wxString CalculatorProcessor::Solve()
                 }
                 else if (output.Value == "%") {
                     if (second == 0) return "Error"; // NOLINT(clang-diagnostic-float-equal)
-                    result = fmod(first, second);
+                    result = fmod(fmod(first, second) + second, second);
                 }
                 else return "Error: Invalid operator";
 
