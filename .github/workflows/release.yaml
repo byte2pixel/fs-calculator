@@ -74,6 +74,7 @@ jobs:
         run: |
           $zipPath = "$env:GITHUB_WORKSPACE\Calculator\x64\Release\Calculator-${{ github.event.release.tag_name }}.zip"
           $filesToZip = @(
+            "$env:GITHUB_WORKSPACE\Calculator\x64\Release\Data\*",
             "$env:GITHUB_WORKSPACE\Calculator\x64\Release\Calculator.exe",
             "$env:GITHUB_WORKSPACE\Calculator\x64\Release\wxmsw327u_core_vc_x64_custom.dll",
             "$env:GITHUB_WORKSPACE\Calculator\x64\Release\wxbase327u_vc_x64_custom.dll"

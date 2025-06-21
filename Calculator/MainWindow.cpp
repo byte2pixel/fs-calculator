@@ -2,9 +2,14 @@
 #include "ButtonFactory.h"
 #include "CalcButtonBase.h"
 #include "CalculatorDisplay.h"
+#include "resource.h"
 #include "utility.h"
+#include "wx/html/htmlwin.h"
 
 wxBEGIN_EVENT_TABLE(MainWindow, wxFrame)
+    EVT_MENU(wxID_EXIT, MainWindow::OnClose)
+    EVT_MENU(wxID_ABOUT, MainWindow::OnAbout)
+    EVT_MENU(wxID_HELP, MainWindow::OnHelp)
     EVT_MENU(MENU_OPTIONS_RADIANS, MainWindow::OnRadiansSelected)
     EVT_MENU(MENU_OPTIONS_DEGREES, MainWindow::OnDegreesSelected)
     EVT_MENU(MENU_OPTIONS_CLEAR, MainWindow::OnClearSelected)
@@ -31,7 +36,10 @@ void MainWindow::Initialize()
     this->SetBackgroundColour(wxColour(18,18,18));
     // Create the menu bar and options menu
     wxMenuBar* menuBar = new wxMenuBar();
+    wxMenu* fileMenu = new wxMenu();
     wxMenu* optionsMenu = new wxMenu();
+    wxMenu* helpMenu = new wxMenu();
+    wxMenuItem* exitMenuItem = new wxMenuItem(fileMenu, wxID_EXIT, "Exit\tCtrl+Q", "Exit the application", wxITEM_NORMAL);
     wxMenuItem* degreesMenuItem = new wxMenuItem(
         optionsMenu, MENU_OPTIONS_DEGREES, "Degrees\tD", "Use degrees for trigonometric functions", wxITEM_RADIO);
     wxMenuItem* radianMenuItem = new wxMenuItem(
@@ -39,12 +47,19 @@ void MainWindow::Initialize()
     wxMenuItem* clearMenuItem = new wxMenuItem(
         optionsMenu, MENU_OPTIONS_CLEAR, "Clear\tEsc", "Clear the display", wxITEM_NORMAL);
     wxMenuItem* deleteMenuItem = new wxMenuItem(optionsMenu, MENU_OPTIONS_DELETE, "Delete\tBackspace", "Delete the last character", wxITEM_NORMAL);
+    wxMenuItem* helpMenuItem = new wxMenuItem(helpMenu, wxID_HELP, "Help\tF1", "Show help information", wxITEM_NORMAL);
+    wxMenuItem* aboutMenuItem = new wxMenuItem(helpMenu, wxID_ABOUT, "About\tCtrl+A", "Show information about the calculator", wxITEM_NORMAL);
+    fileMenu->Append(exitMenuItem);
     optionsMenu->Append(degreesMenuItem);
     optionsMenu->Append(radianMenuItem);
     optionsMenu->AppendSeparator();
     optionsMenu->Append(clearMenuItem);
     optionsMenu->Append(deleteMenuItem);
+    helpMenu->Append(helpMenuItem);
+    helpMenu->Append(aboutMenuItem);
+    menuBar->Append(fileMenu, "File");
     menuBar->Append(optionsMenu, "Options");
+    menuBar->Append(helpMenu, "Help");
     radianMenuItem->Check(true);
     SetMenuBar(menuBar);
 
@@ -73,6 +88,67 @@ void MainWindow::Initialize()
     this->SetIcon(wxICON(IDI_ICON1));
     this->SetSizer(topSizer);
     this->Layout(); // <-- virtual function, can be bad to call in the constructor
+}
+
+void MainWindow::OnClose(wxCommandEvent& event)
+{
+    wxFrame::Close(true);
+}
+
+void MainWindow::OnAbout(wxCommandEvent& event)
+{
+    wxDialog dlg(this, wxID_ANY, wxString(_("About")));
+    wxBoxSizer* topSizer = new wxBoxSizer(wxVERTICAL);
+    wxHtmlWindow* html = new wxHtmlWindow(&dlg, wxID_ANY, wxDefaultPosition, wxSize(355, 280));
+    html->SetBorders(0);
+    if (const HRSRC resourceHandle = FindResource(nullptr, MAKEINTRESOURCE(IDR_ABOUT_HTML), RT_HTML))
+    {
+        if (const HGLOBAL dataHandle = LoadResource(nullptr, resourceHandle))
+        {
+            const auto data = static_cast<const char*>(LockResource(dataHandle));
+            html->SetPage(wxString(data));
+        }
+    }
+
+    html->SetInitialSize(wxSize(html->GetInternalRepresentation()->GetWidth(),
+                                  html->GetInternalRepresentation()->GetHeight()));
+
+    topSizer->Add(html, 1, wxEXPAND | wxALL, 10);
+
+    const auto bu1 = new wxButton(&dlg, wxID_OK, _("OK"));
+    bu1->SetDefault();
+
+    topSizer->Add(bu1, 0, wxALL | wxALIGN_RIGHT, 15);
+
+    dlg.SetSizer(topSizer);
+    topSizer->Fit(&dlg);
+    dlg.Center(wxBOTH);
+    dlg.ShowModal();
+}
+
+void MainWindow::OnHelp(wxCommandEvent& event)
+{
+    wxDialog dlg(this, wxID_ANY, wxString(_("Help")));
+    wxBoxSizer* topSizer = new wxBoxSizer(wxVERTICAL);
+    wxHtmlWindow* html = new wxHtmlWindow(&dlg, wxID_ANY, wxDefaultPosition, wxSize(560, 480));
+    html->SetBorders(0);
+    if (const HRSRC resourceHandle = FindResource(nullptr, MAKEINTRESOURCE(IDR_HELP_HTML), RT_HTML))
+    {
+        if (const HGLOBAL dataHandle = LoadResource(nullptr, resourceHandle))
+        {
+            const auto data = static_cast<const char*>(LockResource(dataHandle));
+            html->SetPage(wxString(data));
+        }
+    }
+    html->SetInitialSize(wxSize(html->GetInternalRepresentation()->GetWidth(), html->GetInternalRepresentation()->GetHeight()));
+    topSizer->Add(html, 1, wxEXPAND | wxALL, 10);
+    const auto bu1 = new wxButton(&dlg, wxID_OK, _("OK"));
+    bu1->SetDefault();
+    topSizer->Add(bu1, 0, wxALL | wxALIGN_RIGHT, 15);
+    dlg.SetSizer(topSizer);
+    topSizer->Fit(&dlg);
+    dlg.Center(wxBOTH);
+    dlg.ShowModal();
 }
 
 // ReSharper disable once CppMemberFunctionMayBeConst

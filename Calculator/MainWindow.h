@@ -21,6 +21,27 @@ public:
     void Initialize();
 
     /**
+     * Handles the close event.
+     * Fired when the menu item shortcut specified by `\tCtrl+Q`
+     * @param event the event that triggered this function
+     */
+    void OnClose(wxCommandEvent& event);
+
+    /**
+     * Handles the "about" event.
+     * Fired when the menu item shortcut specified by `\tCtrl+A`
+     * @param event the event that triggered this function
+     */
+    void OnAbout(wxCommandEvent& event);
+
+    /**
+     * Handles the help event.
+     * Fired when the menu item shortcut specified by `\tF1`
+     * @param event the event that triggered this function
+     */
+    void OnHelp(wxCommandEvent& event);
+
+    /**
      * Handles switching to radians mode.
      * Fired when R button from the menu item shortcut specified by `\tR`
      * @param event the event that triggered this function
