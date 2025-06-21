@@ -38,6 +38,12 @@ public:
     CalcButtonBase& operator=(CalcButtonBase&&) = delete;
 
     /**
+     * @brief Get the button data.
+     * @return The button data
+	 */
+    const ButtonData& GetButtonData() const { return _button; }
+
+    /**
      * @brief Handle the mouse enter event.
      * This will set the mouse over state and refresh the button.
      * @param event The mouse event

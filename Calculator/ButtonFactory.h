@@ -82,4 +82,10 @@ public:
      * @note This is used for keyboard shortcuts to allow the event to be routed to the correct button.
      */
     static CalcButtonBase* FindButtonByName(const wxString& name);
+
+    /**
+	 * @brief Resets the buttons map.
+	 * @note This is primarily used for testing purposes to ensure a clean state.
+	 */
+    static void Reset();
 };

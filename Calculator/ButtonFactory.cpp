@@ -131,3 +131,8 @@ CalcButtonBase* ButtonFactory::FindButtonByName(const wxString& name)
 {
     return _buttons.contains(name) ? _buttons.at(name) : nullptr;
 }
+
+void ButtonFactory::Reset()
+{
+	_buttons.clear();
+}

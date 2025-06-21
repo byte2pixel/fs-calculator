@@ -174,11 +174,24 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="..\Calculator\ButtonFactory.cpp" />
+    <ClCompile Include="..\Calculator\CalcButtonBase.cpp" />
+    <ClCompile Include="..\Calculator\CalculatorDisplay.cpp" />
     <ClCompile Include="..\Calculator\CalculatorProcessor.cpp" />
+    <ClCompile Include="..\Calculator\ClearButton.cpp" />
+    <ClCompile Include="..\Calculator\DeleteButton.cpp" />
+    <ClCompile Include="..\Calculator\EqualButton.cpp" />
+    <ClCompile Include="ButtonFactoryTests.cpp" />
     <ClCompile Include="CalculatorTests.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="..\Calculator\ButtonFactory.h" />
+    <ClInclude Include="..\Calculator\CalcButtonBase.h" />
+    <ClInclude Include="..\Calculator\CalculatorDisplay.h" />
     <ClInclude Include="..\Calculator\CalculatorProcessor.h" />
+    <ClInclude Include="..\Calculator\ClearButton.h" />
+    <ClInclude Include="..\Calculator\DeleteButton.h" />
+    <ClInclude Include="..\Calculator\EqualButton.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
