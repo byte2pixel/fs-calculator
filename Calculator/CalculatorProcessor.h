@@ -103,7 +103,17 @@ public:
     CalculatorProcessor(CalculatorProcessor&&) = delete;
     CalculatorProcessor& operator=(CalculatorProcessor&&) = delete;
 
+    /**
+     * Gets the singleton instance of the CalculatorProcessor.
+     * @return The singleton instance of the CalculatorProcessor.
+     */
     static CalculatorProcessor *GetInstance();
+
+    /**
+     * Destroys the singleton instance of the CalculatorProcessor.
+     * @note This is called when the application is closing.
+     */
+    static void DestroyInstance();
 
     /**
      * Adds a button's data to the current equation.

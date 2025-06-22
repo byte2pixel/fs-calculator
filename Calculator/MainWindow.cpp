@@ -29,6 +29,7 @@ MainWindow::~MainWindow()
         delete _display;
         _display = nullptr;
     }
+    CalculatorProcessor::DestroyInstance();
 }
 
 void MainWindow::Initialize()

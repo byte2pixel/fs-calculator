@@ -15,6 +15,16 @@ CalculatorProcessor* CalculatorProcessor::GetInstance()
     return _instance;
 }
 
+void CalculatorProcessor::DestroyInstance()
+{
+    std::lock_guard lock(_instanceMutex);
+    if (_instance)
+    {
+        delete _instance;
+        _instance = nullptr;
+    }
+}
+
 void CalculatorProcessor::HandleNumberOrDecimal(const ButtonData& data, std::deque<Token>& tokens)
 {
     if (tokens.empty() || tokens.back().IsOperator())
@@ -143,11 +153,6 @@ CalculatorProcessor::~CalculatorProcessor()
     _holdingQueue.clear();
     _equation.clear();
     _operatorMap.clear();
-    if (_instance)
-    {
-        delete _instance;
-        _instance = nullptr;
-    }
 }
 
 void CalculatorProcessor::AddToEquation(const ButtonData& data)
